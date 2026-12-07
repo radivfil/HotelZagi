@@ -11,3 +11,5 @@ Thumbs.db
 /Brosure/
 /hotelzagi_1118.svg
 test-results/
+# Izvorne fotografije klijenta se ne commitaju; u git idu samo optimizirane verzije koje stranica koristi
+brief/slike/originali/

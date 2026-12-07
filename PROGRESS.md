@@ -36,11 +36,23 @@ Početno stanje (`demo-v1`): check 0 grešaka, build 24 stranice, svi testovi pr
 
 ## Materijali u mapi brief/
 
-Vlasnik je 7. 12. 2026. dostavio `brief/izmjene.md` i `brief/admin.md`. Ostali materijali (`tekstovi.md`, `slike/`, `webbooking.md`, `chatbot.*`) stižu naknadno.
+Stiglo 7. 12. 2026.:
+
+- `brief/izmjene.md` i `brief/admin.md`.
+- `brief/email-klijent-2026-11-09.md`: doslovni tekst e-maila direktora od 9. 11. 2026. Zahtjevi iz njega razrađeni su u `brief/izmjene.md`.
+- `brief/podaci-tvrtke.md`: podaci tvrtke iz potpisa tog e-maila, popis onoga što nedostaje i usporedba sa stranicom (za Z7 i Z8).
+- `brief/slike/originali/`: 173 izvorne fotografije klijenta (oko 159 MB). Mapa je u `.gitignore` i postoji samo lokalno; u git idu samo optimizirane verzije koje stranica koristi.
+
+Još čeka:
+
+- privici e-maila: švedski stol 1–4, Zimski meni i dvije fotografije `*_n.jpg` nepoznate namjene
+- četiri slike za „Zagorje oko nas” s Google Drivea (nisu javno dostupne)
+- raspored slika po sobama (klijent šalje naknadno)
+- `tekstovi.md`, `webbooking.md`, `chatbot.*`
 
 Posljedice:
 
-- **Z3** (sadržaj i slike): izmjene iz `brief/izmjene.md` čekaju svoj red; novi tekstovi i fotografije čekaju materijale.
+- **Z3** (sadržaj i slike): izmjene iz `brief/izmjene.md` čekaju svoj red. Dio fotografija i tekst za teambuilding su stigli; ostalo čeka materijale s popisa iznad.
 - **Z4**: samo jedno mjesto u konfiguraciji za WebBooking, uz TODO.
 - **Z5** (admin): više nije preskočen; `brief/admin.md` je stigao i zadatak čeka svoj red.
 - **Z6**: samo kostur i primjer strukture baze znanja, jasno označen kao primjer.
@@ -125,6 +137,15 @@ TODO:
 
 - Pregled poljskog prijevoda (izvorni govornik).
 - Potvrda podržava li WebBooking poljski.
+- Privici e-maila od 9. 11. 2026. (švedski stol 1–4, Zimski meni, dvije fotografije `*_n.jpg`): dodati u `brief/slike/`.
+- Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
+- Slike za „Zagorje oko nas” (Park Vranyczany, DSC_0007, DSC_0176, DSC_0192) kao privitak ili javna poveznica.
+- Raspored slika po sobama.
+- Točan tekst i uloga stavke „Pečenica i krvavica / Pečenice, krvavice”.
+- Podaci za impressum: sudski registar (MBS, sud), temeljni kapital, uprava / ovlaštene osobe, službeni oblik naziva tvrtke.
+- Radno vrijeme recepcije i restorana.
+- Potvrda direktora prije bilo kakve objave njegova osobnog kontakta.
+- `tekstovi.md`, `webbooking.md` i `chatbot.*`.
 
 ## Prijedlozi (ne raditi bez odobrenja)
 
