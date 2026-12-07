@@ -2,6 +2,7 @@
 //  - korijen preusmjerava na /<base>/hr/
 //  - obilazak svih internih stranica: nijedan zahtjev prema istom poslužitelju ne vraća 4xx/5xx
 //  - svaki interni URL u href/src/srcset/data-* počinje s base
+//  - hr, en i pl: jednak broj stranica, ispravan <html lang>, hreflang za sve jezike + x-default
 //  - brošure (PDF) i sve slike iz lightboxa postoje
 //  - nepostojeća adresa vraća 404 stranicu sa stilovima
 // Pokretanje: build s BASE_PATH, `npm run preview`, zatim `BASE_PATH=/HotelZagi npm run test:paths`.
@@ -25,7 +26,9 @@ const seenAssets = new Set();
 }
 
 // 2) obilazak
-const queue = [`${ROOT}hr/`, `${ROOT}en/`];
+const LANGS = ['hr', 'en', 'pl'];
+const HREFLANGS = [...LANGS, 'x-default'].sort().join(',');
+const queue = LANGS.map((l) => `${ROOT}${l}/`);
 const visited = new Set();
 while (queue.length) {
   const url = queue.shift();
@@ -67,9 +70,15 @@ while (queue.length) {
       const h = a.getAttribute('href');
       if (h.startsWith('/') && !h.startsWith('//')) links.push(h);
     });
-    return { bad, links, assets };
+    const alternates = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => l.hreflang);
+    return { bad, links, assets, alternates, lang: document.documentElement.lang };
   }, BASE_PATH);
   found.bad.forEach((b) => errors.push(`Interni URL bez base-a na ${url}: ${b}`));
+  const urlLang = url.slice(ROOT.length).split('/')[0];
+  if (LANGS.includes(urlLang)) {
+    if (found.lang !== urlLang) errors.push(`<html lang="${found.lang}"> umjesto "${urlLang}" na ${url}`);
+    if (found.alternates.sort().join(',') !== HREFLANGS) errors.push(`hreflang na ${url}: ${found.alternates.join(',') || 'nema'} (očekivano ${HREFLANGS})`);
+  }
   for (const href of found.links) {
     const abs = new URL(href, ORIGIN).href.split('#')[0];
     if (abs.endsWith('/') && !visited.has(abs)) queue.push(abs);
@@ -79,6 +88,10 @@ while (queue.length) {
   for (const a of found.assets) seenAssets.add(`check:${new URL(a, ORIGIN).href}`);
   await page.close();
 }
+
+// svaki jezik ima jednak broj stranica
+const perLang = LANGS.map((l) => [...visited].filter((u) => u.startsWith(`${ROOT}${l}/`)).length);
+if (new Set(perLang).size !== 1) errors.push(`Različit broj stranica po jeziku: ${LANGS.map((l, i) => `${l} ${perLang[i]}`).join(', ')}`);
 
 // 3) PDF-ovi, slike iz lightboxa i odgođeni resursi
 const pending = [...seenAssets].filter((u) => u.startsWith('check:')).map((u) => u.slice(6));

@@ -19,19 +19,19 @@ Ključne riječi su prirodno u `<title>`, H1, uvodu, alt tekstovima i nazivima d
 **Tehnički**
 - Zaseban `<title>` (≤ 60 znakova) i meta opis (≤ 155–160) po stranici i jeziku, iz sadržajnih polja `seo` – shema ne dopušta preduge vrijednosti.
 - `canonical` na svakoj stranici; neprevedene (rezervne) stranice imaju canonical na izvornik + `noindex`.
-- `hreflang` hr, en i `x-default` (→ hr) u `<head>` i u sitemapu – generirano iz `src/i18n/config.ts`, prati samo uključene jezike.
+- `hreflang` hr, en, pl i `x-default` (→ hr) u `<head>` i u sitemapu – generirano iz `src/i18n/config.ts`, prati samo uključene jezike.
 - Open Graph i Twitter kartice s velikom slikom (WebP 1440 px) po stranici.
 - `sitemap-index.xml` (+ `sitemap-0.xml`) s `xhtml:link` jezičnim alternativama; stranice rezervacije i 404 isključene.
 - `robots.txt` s poveznicom na sitemap; uz `PUBLIC_NOINDEX=true` blokira sve (demo).
 - Lokalizirani čitljivi URL-ovi (`/hr/kongresna-dvorana/`, `/en/conference-hall/`), dosljedna završna kosa crta.
-- Ispravna `404.html` (statični hosting vraća status 404), na oba jezika, `noindex`.
+- Ispravna `404.html` (statični hosting vraća status 404), na svim jezicima, `noindex`.
 
 **Struktura**
 - Jedan H1 po stranici (na naslovnici skriven vizualno, jer slajdovi imaju vlastite H2 naslove; tekst H1 je stalan i sadrži „Hotel Zagi”, „Oroslavje”, „30 minuta od Zagreba”).
 - Semantički HTML: `header`, `nav`, `main`, `section` s `aria-labelledby`, `footer`, `address`, `dl` za činjenice.
 - Breadcrumbs na svim podstranicama (vizualno + JSON-LD).
 - Interno povezivanje: kartice na naslovnici, footer, poveznice među wellnessom, restoranom i dvoranom.
-- Opisni alt tekstovi na HR i EN za svaku fotografiju.
+- Opisni alt tekstovi na HR, EN i PL za svaku fotografiju.
 
 **Strukturirani podaci (JSON-LD, samo provjereni podaci)**
 - `Hotel` (naslovnica): naziv, pravni naziv, adresa, telefon, e-mail, geo (OpenStreetMap: 45,99221 / 15,91798), slike, `starRating` 3, `numberOfRooms` 60, `foundingDate` 1986, sadržaji, profili na društvenim mrežama.

@@ -1,0 +1,34 @@
+{
+  "order": 1,
+  "name": "Pokój dwuosobowy z łóżkiem małżeńskim i balkonem",
+  "summary": "Przestronny pokój z dużym łóżkiem małżeńskim i balkonem z widokiem na wzgórza Zagorja.",
+  "description": [
+    "Pokój dwuosobowy jest wyposażony w duże łóżko małżeńskie i ma własny balkon – idealny dla pary, która marzy o spokojnym poranku przy kawie na świeżym powietrzu."
+  ],
+  "beds": "Duże łóżko małżeńskie",
+  "maxGuests": 2,
+  "features": [
+    "Bezpłatne Wi-Fi",
+    "Telewizor LED z programami satelitarnymi",
+    "Biurko",
+    "Łazienka z prysznicem i suszarką do włosów",
+    "Klimatyzacja latem, ogrzewanie zimą",
+    "Telefon z bezpośrednim wybieraniem numerów",
+    "Obsługa pokoju na życzenie"
+  ],
+  "priceFrom": 48,
+  "image": {
+    "src": "/uploads/rooms/soba-dvokrevetna-bracni-krevet.jpg",
+    "alt": "Pokój dwuosobowy z łóżkiem małżeńskim, szlafrokami i drzwiami na balkon"
+  },
+  "gallery": [
+    {
+      "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg",
+      "alt": "Balkon pokoju z widokiem na Oroslavje i wzgórza Zagorja"
+    },
+    {
+      "src": "/uploads/rooms/soba-kupaonica.jpg",
+      "alt": "Łazienka z prysznicem, umywalką i ręcznikami"
+    }
+  ]
+}

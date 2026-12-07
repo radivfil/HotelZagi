@@ -10,6 +10,7 @@ import PracticalInfo from '@/components/PracticalInfo.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Lightbox from '@/components/Lightbox.astro';
 import { useTranslations } from '@/i18n';
+import { getLocale } from '@/i18n/config';
 import { pathFor } from '@/i18n/routes';
 import { getLocalized, getLocalizedList, getSettings } from '@/lib/content';
 import { bookingHref } from '@/lib/links';
@@ -29,7 +30,7 @@ const crumbs = [
   { label: t('nav.home'), href: pathFor('home', locale) },
   { label: t('nav.rooms'), href: pathFor('rooms', locale) },
 ];
-const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const price = new Intl.NumberFormat(getLocale(locale).intl,{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 ---
 
 <BaseLayout locale={locale} pageKey="rooms" seo={page.seo} contentLocale={contentLocale} transparentHeader={!!page.hero.image} crumbs={crumbs}>

@@ -1,0 +1,25 @@
+{
+  "order": 4,
+  "name": "Pokój czteroosobowy (rodzinny)",
+  "summary": "Pokój rodzinny z łóżkiem małżeńskim i dwoma pojedynczymi łóżkami – dla całej rodziny pod jednym dachem.",
+  "description": [
+    "Pokój czteroosobowy jest wyposażony w duże łóżko małżeńskie i dwa łóżka o szerokości 90 cm. Hotel Zagi jest przyjazny rodzinom – dzieci są u nas zawsze mile widziane."
+  ],
+  "beds": "Łóżko małżeńskie + 2 łóżka (90 cm)",
+  "maxGuests": 4,
+  "features": [
+    "Bezpłatne Wi-Fi",
+    "Telewizor LED z programami satelitarnymi",
+    "Biurko",
+    "Łazienka z prysznicem i suszarką do włosów",
+    "Klimatyzacja latem, ogrzewanie zimą",
+    "Telefon z bezpośrednim wybieraniem numerów",
+    "Obsługa pokoju na życzenie"
+  ],
+  "priceFrom": 74,
+  "image": {
+    "src": "/uploads/rooms/soba-cetverokrevetna.jpg",
+    "alt": "Pokój rodzinny z łóżkiem małżeńskim i dwoma oddzielnymi łóżkami"
+  },
+  "gallery": []
+}

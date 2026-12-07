@@ -1,5 +1,5 @@
 // Nevidljivi tipografski znakovi (NBSP, nerazdvojiva crtica, WORD JOINER, uski NBSP) smiju biti
-// samo u vidljivom tekstu. Test pregledava SVE izgrađene HTML stranice (oba jezika) u dist/ i
+// samo u vidljivom tekstu. Test pregledava SVE izgrađene HTML stranice (svi jezici) u dist/ i
 // javlja ih ako se nađu u <title>, meta oznakama, JSON-LD-u, alt tekstovima ili URL atributima.
 // Pokretanje: nakon `npm run build` → `npm run test:invisible`.
 import { readdir, readFile } from 'node:fs/promises';

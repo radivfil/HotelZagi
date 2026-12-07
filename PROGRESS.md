@@ -34,20 +34,64 @@ Testovi preglednika trebaju pokrenut statični poslužitelj za `dist/`, a njegov
 
 Početno stanje (`demo-v1`): check 0 grešaka, build 24 stranice, svi testovi prolaze.
 
-## Nedostaje mapa brief/
+## Materijali u mapi brief/
 
-U repozitoriju trenutačno nema mape `brief/` (`izmjene.md`, `tekstovi.md`, `slike/`, `admin.md`, `webbooking.md`, `chatbot.*`). Vlasnik je najavio da materijali stižu naknadno. 7. 12. 2026. vlasnik je dostavio brief/izmjene.md i brief/admin.md; ostali materijali (tekstovi, fotografije, webbooking.md, chatbot.*) stižu naknadno.
+Vlasnik je 7. 12. 2026. dostavio `brief/izmjene.md` i `brief/admin.md`. Ostali materijali (`tekstovi.md`, `slike/`, `webbooking.md`, `chatbot.*`) stižu naknadno.
 
 Posljedice:
 
-- **Z3** (sadržaj i slike): čeka materijale.
+- **Z3** (sadržaj i slike): izmjene iz `brief/izmjene.md` čekaju svoj red; novi tekstovi i fotografije čekaju materijale.
 - **Z4**: samo jedno mjesto u konfiguraciji za WebBooking, uz TODO.
-- **Z5**: preskočen dok ne stigne `admin.md`.
+- **Z5** (admin): više nije preskočen; `brief/admin.md` je stigao i zadatak čeka svoj red.
 - **Z6**: samo kostur i primjer strukture baze znanja, jasno označen kao primjer.
 
 ## Z2 – Poljski jezik
 
-Čeka.
+Datum: 7. 12. 2026. Commit: `feat(i18n): poljski jezik (pl) – rute, prijevodi, meta i hreflang (Z2)`.
+
+> **Poljski prijevod treba pregledati izvorni govornik prije objave.** Posebno: nazivi jela (štrukli, mlinci, buncek, zlevanka), wellness slogani, zdravstvene tvrdnje i pravni tekstovi.
+
+Napravljeno:
+
+- Poljski je uključen uz hrvatski i engleski: izbornik jezika, rute, `lang`, `hreflang` (hr, en, pl, `x-default` → hr), `og:locale` `pl_PL`, sitemap, robots.txt i tekst na 404 stranici.
+- Preveden je sav postojeći sadržaj (`src/content/*/pl/`) i sučelje (`src/i18n/ui/pl.ts`). Nijedna stranica ne koristi rezervni jezik.
+- Datumi, brojevi i valuta prate jezik (novo polje `intl` u `src/i18n/config.ts`); dodana su poljska pravila za kratke riječi i navodnike.
+- Izbornik jezika je sužen na zaslonima užim od 375 px da tri jezika stanu u zaglavlje.
+- Testovi: `test:paths` obilazi i `/pl/` te provjerava `lang`, `hreflang` i jednak broj stranica po jeziku; `test:dashes` ima tri poljske stranice; `test:hero` provjerava preklapanje i na `/pl/`.
+
+Poljske rute:
+
+| Stranica | Ruta |
+| --- | --- |
+| Naslovnica | `/pl/` |
+| Smještaj | `/pl/noclegi/` |
+| Wellness | `/pl/wellness/` |
+| Restoran | `/pl/restauracja/` |
+| Kongresna dvorana | `/pl/sala-konferencyjna/` |
+| O nama | `/pl/o-nas/` |
+| Galerija | `/pl/galeria/` |
+| Kontakt | `/pl/kontakt/` |
+| Privatnost | `/pl/polityka-prywatnosci/` |
+| Kolačići | `/pl/pliki-cookie/` |
+| Rezervacija | `/pl/rezerwacja/` |
+
+Provjereno:
+
+- `npm run check`: 0 grešaka, 0 upozorenja.
+- `npm run build` bez CI varijabli: 35 stranica, po 11 za svaki jezik. U HR i EN stranicama jedine su razlike dodani poljski jezik i novi naziv CSS datoteke.
+- `npm run test:invisible`: prolazi.
+
+Nije provjereno (radi nadzornik):
+
+- Build s `SITE_URL`, `BASE_PATH` i `DEMO_MODE=true`, i time `noindex` na svim stranicama. Izvršitelj nije imao dopuštenje za postavljanje varijabli okruženja. Logika za noindex nije mijenjana.
+- Testovi preglednika. Posebno pogledati zaglavlje na 320 px i na 1024 px: zbog trećeg jezika glavni izbornik na 1024 px može prijeći u hamburger i na HR/EN.
+
+TODO:
+
+- TODO: potvrditi s hotelom podržava li WebBooking poljski (parametar jezika). Do tada poljske stranice šalju `jez=en`.
+- TODO: potvrditi podržava li budući chatbot poljski. Do tada bi mu se za poljski slao `en` (`CHATBOT.languages`).
+- TODO: nema poljske brošure. Koriste se postojeći PDF-ovi koji sadrže engleski (HR/EN i HR/EN/DE), a jezik je naveden u opisu.
+- Cijene, nazivi soba i „OPG Čmarec” preneseni su kao u hrvatskom izvorniku. Izmjene iz `brief/izmjene.md` u Z3 treba napraviti i u `pl`.
 
 ## Z3
 
@@ -79,8 +123,10 @@ Posljedice:
 
 ## Čeka vlasnika / hotel
 
-Čeka.
+- Pregled poljskog prijevoda (izvorni govornik).
+- Potvrda podržava li WebBooking poljski.
 
 ## Prijedlozi (ne raditi bez odobrenja)
 
-Čeka.
+- Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
+- Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.

@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "title": "O nas | Hotel Zagi w Oroslavju od 1986 roku",
+    "description": "Hotel Zagi to rodzinny hotel trzygwiazdkowy w Oroslavju, wśród wzgórz Zagorja, 30 km od Zagrzebia. Gościnność i domowa kuchnia od 1986 roku.",
+    "ogImage": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg"
+  },
+  "hero": {
+    "eyebrow": "O nas",
+    "title": "Hotel Zagi – gościnność Zagorja od 1986 roku",
+    "lead": "Odetchnij Chorwackim Zagorjem, posmakuj go i dotknij – a ono poruszy Twoje serce.",
+    "image": { "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg", "alt": "Widok z hotelowego balkonu na Oroslavje i wzgórza Zagorja" }
+  },
+  "intro": {
+    "heading": "W ciszy łagodnych wzgórz Zagorja",
+    "paragraphs": [
+      "W Oroslavju, spokojnym miasteczku o bogatej historii, oddalonym od Zagrzebia o zaledwie około 30 kilometrów, czyli 30 minut jazdy, znajduje się Hotel Zagi. Jego oferta spełnia wysokie standardy gastronomiczne i hotelarskie.",
+      "Położony kilka minut od autostrady, na głównej trasie nad morze, jest idealny także na krótki postój w podróży. Od przypadkowych turystów po podróżnych, którzy trafiają tu celowo, od rodzinnych wycieczek po ważne spotkania biznesowe – Zagi to miejsce, do którego chętnie się wraca."
+    ],
+    "image": { "src": "/uploads/hotel/hotel-zagi-procelje.jpg", "alt": "Fasada Hotelu Zagi z szyldem, wejściem i parkingiem" }
+  },
+  "sections": [
+    {
+      "id": "hotel",
+      "eyebrow": "Hotel",
+      "heading": "Wszystko, czego trzeba do udanego pobytu",
+      "paragraphs": [
+        "Hotel dysponuje 60 nowocześnie urządzonymi pokojami (150 łóżek). W pokojach znajdują się telefon z bezpośrednim wybieraniem numerów, telewizja satelitarna i telewizor LCD, biurko z dostępem do internetu, łazienka z prysznicem, suszarka do włosów i niezbędne kosmetyki. Wszystkie są wyposażone w system „Smart room” i czujniki dymu.",
+        "Oprócz noclegów goście mają do dyspozycji restaurację à la carte, nowe centrum wellness, wielofunkcyjną salę na maksymalnie 60 osób i mniejszą salę na 30 osób oraz bezpłatny parking dla samochodów i autokarów."
+      ],
+      "image": { "src": "/uploads/rooms/soba-dvokrevetna-bracni-krevet.jpg", "alt": "Przygotowany pokój dwuosobowy ze szlafrokami na łóżku" }
+    },
+    {
+      "id": "restauracja",
+      "eyebrow": "Restauracja i przyjęcia",
+      "heading": "Domowo, szczerze i z serca",
+      "paragraphs": [
+        "Organizujemy przyjęcia i uroczystości, wesela, chrzciny, spotkania biznesowe i wiele innych wydarzeń. Z dumą polecamy bogatą ofertę specjałów kuchni domowej i międzynarodowej, wyselekcjonowane napoje oraz domowe wino z naszej winnicy OPG Čmarec.",
+        "Uprzejmy i profesjonalny personel sprawia, że przez cały rok chętnie wracają do nas goście z bliższych i dalszych okolic, firmy, stowarzyszenia i kluby sportowe."
+      ],
+      "image": { "src": "/uploads/restaurant/restoran-zagorska-plata.jpg", "alt": "Zagorski półmisek z domowymi wyrobami" }
+    },
+    {
+      "id": "zagorje",
+      "eyebrow": "Visit Zagorje",
+      "heading": "Zagorje wokół nas",
+      "paragraphs": [
+        "Chorwackie Zagorje kusi zamkami, wzgórzami, winnicami i termami. Hotel Zagi jest partnerem umownym w zakresie aktywnego wypoczynku i hotelem bike friendly – to idealny punkt wypadowy na wycieczki."
+      ],
+      "list": [
+        "Park Nauki w Oroslavju – gdzie nauka jest zabawą",
+        "Narodowe Sanktuarium Matki Bożej Bistrickiej",
+        "Muzeum Neandertalczyków w Krapinie",
+        "Trasy rowerowe Zagorje Bike",
+        "Terme Jezerčica, Terme Stubaki i park wodny Aqua Vivae"
+      ],
+      "image": { "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg", "alt": "Rowery zaparkowane przed restauracją Zagi" }
+    }
+  ],
+  "cta": {
+    "heading": "Przyjedź nas poznać",
+    "text": "Zarezerwuj pobyt lub zadzwoń do nas – chętnie pomożemy zaplanować wizytę w Zagorju.",
+    "primary": { "label": "Zarezerwuj", "href": "booking" },
+    "secondary": { "label": "Kontakt", "href": "contact" }
+  }
+}

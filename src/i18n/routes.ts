@@ -6,16 +6,16 @@ import { withBase, stripBase } from '../lib/url';
  * je slug po jeziku. Jezik bez sluga koristi engleski slug.
  */
 export const routes = {
-  home: { hr: '', en: '' },
-  rooms: { hr: 'smjestaj', en: 'accommodation', pl: 'zakwaterowanie', cs: 'ubytovani', nl: 'accommodatie' },
-  wellness: { hr: 'wellness', en: 'wellness' },
+  home: { hr: '', en: '', pl: '' },
+  rooms: { hr: 'smjestaj', en: 'accommodation', pl: 'noclegi', cs: 'ubytovani', nl: 'accommodatie' },
+  wellness: { hr: 'wellness', en: 'wellness', pl: 'wellness' },
   restaurant: { hr: 'restoran', en: 'restaurant', pl: 'restauracja', nl: 'restaurant' },
   conference: { hr: 'kongresna-dvorana', en: 'conference-hall', pl: 'sala-konferencyjna', cs: 'konferencni-sal', nl: 'congreszaal' },
   about: { hr: 'o-nama', en: 'about-us', pl: 'o-nas', cs: 'o-nas', nl: 'over-ons' },
   gallery: { hr: 'galerija', en: 'gallery', pl: 'galeria', cs: 'galerie', nl: 'galerij' },
   contact: { hr: 'kontakt', en: 'contact', pl: 'kontakt', cs: 'kontakt', nl: 'contact' },
-  privacy: { hr: 'privatnost', en: 'privacy', pl: 'prywatnosc', cs: 'soukromi', nl: 'privacy' },
-  cookies: { hr: 'kolacici', en: 'cookies', pl: 'ciasteczka', cs: 'cookies', nl: 'cookies' },
+  privacy: { hr: 'privatnost', en: 'privacy', pl: 'polityka-prywatnosci', cs: 'soukromi', nl: 'privacy' },
+  cookies: { hr: 'kolacici', en: 'cookies', pl: 'pliki-cookie', cs: 'cookies', nl: 'cookies' },
   booking: { hr: 'rezervacija', en: 'booking', pl: 'rezerwacja', cs: 'rezervace', nl: 'reserveren' },
 } satisfies Record<string, Record<string, string>>;
 

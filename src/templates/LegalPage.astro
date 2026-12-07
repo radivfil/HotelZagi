@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
 import { useTranslations } from '@/i18n';
+import { getLocale } from '@/i18n/config';
 import { pathFor } from '@/i18n/routes';
 import { getLocalized } from '@/lib/content';
 
@@ -18,7 +19,7 @@ const crumbs = [
   { label: t(pageKey === 'privacy' ? 'nav.privacy' : 'nav.cookies'), href: pathFor(pageKey, locale) },
 ];
 const updated = page.updated
-  ? new Intl.DateTimeFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { dateStyle: 'long' }).format(new Date(page.updated))
+  ? new Intl.DateTimeFormat(getLocale(locale).intl,{ dateStyle: 'long' }).format(new Date(page.updated))
   : undefined;
 ---
 

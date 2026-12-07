@@ -1,0 +1,42 @@
+{
+  "seo": {
+    "title": "Pliki cookie | Hotel Zagi",
+    "description": "Informacje o plikach cookie na stronie Hotelu Zagi: jakich plików używamy, w jakim celu i jak możesz nimi zarządzać w swojej przeglądarce."
+  },
+  "hero": {
+    "eyebrow": "Informacje prawne",
+    "title": "Pliki cookie"
+  },
+  "updated": "2026-10-27",
+  "sections": [
+    {
+      "id": "czym-sa",
+      "heading": "Czym są pliki cookie",
+      "paragraphs": [
+        "Pliki cookie to małe pliki tekstowe, które strona internetowa zapisuje w Twojej przeglądarce. Mogą być niezbędne do działania strony lub służyć do analityki, reklamy i usług zewnętrznych."
+      ]
+    },
+    {
+      "id": "jakich-uzywamy",
+      "heading": "Jakich plików cookie używamy",
+      "paragraphs": [
+        "Ta strona obecnie nie zapisuje plików cookie służących do śledzenia, analityki ani reklamy. Przeglądarka może lokalnie zapisać wyłącznie ustawienia techniczne (np. Twój wybór dotyczący plików cookie).",
+        "Po otwarciu strony rezerwacji system WebBookingPro może zapisać własne pliki cookie niezbędne do dokonania rezerwacji."
+      ]
+    },
+    {
+      "id": "zmiany",
+      "heading": "Przyszłe usługi",
+      "paragraphs": [
+        "Jeśli wprowadzimy usługi wymagające plików cookie (np. wirtualnego asystenta lub analitykę), przed ich załadowaniem poprosimy o Twoją zgodę, a w tym miejscu podamy każdy plik cookie, jego cel i okres przechowywania."
+      ]
+    },
+    {
+      "id": "zarzadzanie",
+      "heading": "Jak zarządzać plikami cookie",
+      "paragraphs": [
+        "Pliki cookie możesz przejrzeć i usunąć w ustawieniach swojej przeglądarki. Zablokowanie niezbędnych plików cookie może wpłynąć na działanie systemu rezerwacji."
+      ]
+    }
+  ]
+}

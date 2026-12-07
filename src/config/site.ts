@@ -31,7 +31,7 @@ export const BOOKING = {
   hotelId: env.PUBLIC_WBP_HOTEL_ID || '33419',
   /**
    * WBP_EMBED_ENABLED – jedna zastavica za uključivanje ugrađenog widgeta.
-   * false: gumbi vode na `url`. true: gumbi vode na /hr/rezervacija/ i /en/booking/.
+   * false: gumbi vode na `url`. true: gumbi vode na /hr/rezervacija/, /en/booking/ i /pl/rezerwacja/.
    */
   embedEnabled: flag(env.PUBLIC_WBP_EMBED_ENABLED, false),
   /** Manifest WBP skripte (isti način učitavanja kao na postojećoj booknow.php) */
@@ -62,6 +62,8 @@ export const CHATBOT = {
   provider: env.PUBLIC_CHATBOT_PROVIDER || '',
   scriptUrl: env.PUBLIC_CHATBOT_SCRIPT_URL || '',
   id: env.PUBLIC_CHATBOT_ID || '',
+  /** Jezici koji se šalju pružatelju; ostali (pl) idu na en dok se podrška ne potvrdi */
+  languages: ['hr', 'en'],
   /** Učitaj tek nakon interakcije ili nakon ove odgode (ms) */
   loadDelayMs: 8000,
   /** Traži pristanak na kolačiće prije učitavanja vanjske skripte */

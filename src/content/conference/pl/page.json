@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Sala konferencyjna koło Zagrzebia | Hotel Zagi Oroslavje",
+    "description": "Multimedialna sala konferencyjna do 60 osób i mniejsza na 30, noclegi, catering i bezpłatny parking – 30 minut od Zagrzebia. Wyślij zapytanie.",
+    "ogImage": "/uploads/conference/kongresna-dvorana-kino-raspored.jpg"
+  },
+  "hero": {
+    "eyebrow": "Sala konferencyjna",
+    "title": "Sala konferencyjna blisko Zagrzebia",
+    "lead": "Na konferencje, seminaria, warsztaty i spotkania biznesowe – z noclegami, restauracją i bezpłatnym parkingiem w tym samym miejscu.",
+    "image": { "src": "/uploads/conference/kongresna-dvorana-kino-raspored.jpg", "alt": "Sala konferencyjna z rzędami krzeseł ustawionych w stronę ekranu projekcyjnego" }
+  },
+  "intro": {
+    "heading": "Wystarczająco blisko, a jednak na uboczu",
+    "paragraphs": [
+      "Hotel Zagi ma doskonałe połączenie drogowe z Zagrzebiem i innymi miastami, a zarazem leży wystarczająco blisko dworca i lotniska w Zagrzebiu. Dobry dojazd, a jednocześnie położenie na uboczu czynią z niego oazę spokoju i zieleni – idealną na nieformalne spotkania i nawiązywanie kontaktów biznesowych.",
+      "Niezależnie od tego, czy organizujesz dużą konferencję, seminarium, warsztaty czy spotkanie biznesowe, wybierzesz salę o odpowiedniej liczbie miejsc. Sala wielofunkcyjna jest wyposażona w nowoczesny sprzęt audio-wideo i Wi-Fi oraz ma naturalne oświetlenie."
+    ]
+  },
+  "capacity": [
+    { "value": "60", "label": "osób w sali multimedialnej" },
+    { "value": "30", "label": "osób w mniejszej sali" },
+    { "value": "60", "label": "pokoi dla uczestników" }
+  ],
+  "equipment": ["Nowoczesny sprzęt audio-wideo", "Projektor i ekran projekcyjny", "Bezpłatne Wi-Fi", "Naturalne światło dzienne", "Bezpłatny parking dla samochodów i autokarów"],
+  "layouts": [
+    { "name": "Układ kinowy", "text": "Rzędy krzeseł ustawione w stronę ekranu – na wykłady i prezentacje.", "image": { "src": "/uploads/conference/kongresna-dvorana-kino-raspored.jpg", "alt": "Sala w układzie kinowym z rzędami krzeseł" } },
+    { "name": "Układ w kształcie litery U", "text": "Stoły ustawione w kształcie litery U – na warsztaty i dyskusje z kontaktem wzrokowym.", "image": { "src": "/uploads/conference/kongresna-dvorana-u-raspored.jpg", "alt": "Stoły ustawione w kształcie litery U na czerwonym dywanie" } },
+    { "name": "Układ szkolny", "text": "Stoły w rzędach – na seminaria i szkolenia z robieniem notatek.", "image": { "src": "/uploads/conference/kongresna-dvorana-ucionica.jpg", "alt": "Sala w układzie szkolnym ze stołami w rzędach" } },
+    { "name": "Spotkanie", "text": "Wspólny stół dla mniejszych grup i na spotkania biznesowe.", "image": { "src": "/uploads/conference/kongresna-dvorana-sastanak.jpg", "alt": "Stoły ustawione na spotkanie biznesowe w mniejszej sali" } }
+  ],
+  "purposes": [
+    { "title": "Konferencje i kongresy", "text": "Wykłady, prezentacje i panele z projekcją i nagłośnieniem." },
+    { "title": "Seminaria i warsztaty", "text": "Kilkudniowe szkolenia z noclegiem dla uczestników w tym samym hotelu." },
+    { "title": "Spotkania biznesowe", "text": "Posiedzenia zarządu, prezentacje produktów i spotkania zespołów." },
+    { "title": "Przyjęcia i wydarzenia", "text": "Bankiety, jubileusze firm i spotkania okolicznościowe z zapleczem restauracji." }
+  ],
+  "sections": [
+    {
+      "id": "gastronomia",
+      "eyebrow": "Oferta gastronomiczna",
+      "heading": "Kulinarne przeżycie, o którym się opowiada",
+      "paragraphs": [
+        "Zespół gastronomiczny zadba o wszystko – przerwy kawowe, bankiety, uroczyste kolacje i degustacje wina. W hotelu działa restauracja z domowymi i tradycyjnymi daniami Zagorja oraz uprzejmym personelem, który zawsze służy pomocą."
+      ],
+      "image": { "src": "/uploads/restaurant/restoran-svedski-stol-predjela.jpg", "alt": "Zimne przystawki ułożone na szwedzkim stole" }
+    },
+    {
+      "id": "noclegi",
+      "eyebrow": "Noclegi",
+      "heading": "Wszystko w jednym miejscu",
+      "paragraphs": [
+        "Uczestnicy cenią sobie, gdy wydarzenie odbywa się w hotelu, w którym nocują. Hotel oferuje bezpłatne Wi-Fi i parking dla wszystkich uczestników – to jeden z powodów, dla których Hotel Zagi jest chętnie wybieranym miejscem na konferencje."
+      ],
+      "image": { "src": "/uploads/rooms/soba-dvokrevetna-odvojeni-kreveti.jpg", "alt": "Pokój dwuosobowy z dwoma oddzielnymi łóżkami dla gości biznesowych" }
+    }
+  ]
+}

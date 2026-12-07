@@ -7,7 +7,7 @@
  * 2. crtica u složenicama i crta u rasponima bez razmaka (Wi-Fi, 30-ak, U-oblik, 6–12):
  *    iza crtice se umeće WORD JOINER (U+2060, nevidljiv) – nema prijeloma na crtici
  * 3. brojevi: telefonske skupine, datumi („20. 9. 2026.”) i broj + jedinica („28 €”, „11 h”)
- * 4. kratke riječi (hr: i, u, na, s, o, od, do, za, uz, je …; en: a, an, the …)
+ * 4. kratke riječi (hr: i, u, na, s, o, od, do, za, uz, je …; en: a, an, the …; pl: a, i, o, u, w, z …)
  *    vežu se uz sljedeću riječ da ne ostanu same na kraju retka
  *
  * Obrađuju se samo obični tekstovi (bez HTML-a); putanje, URL-ovi, e-mail adrese,
@@ -20,8 +20,9 @@ const DASH_SPACED = new RegExp(`[ ${NBSP}]+([–—])[ ${NBSP}]+`, 'g');
 const SHORT_WORDS: Record<string, string[]> = {
   hr: ['i', 'u', 'na', 's', 'sa', 'o', 'od', 'do', 'za', 'uz', 'je', 'a', 'k', 'iz', 'po', 'te', 'ili', 'ni', 'bez'],
   en: ['a', 'an', 'the', 'i', 'of', 'to', 'in', 'on', 'at', 'by'],
+  pl: ['a', 'i', 'o', 'u', 'w', 'z', 'we', 'ze', 'na', 'do', 'od', 'po', 'za', 'ku'],
 };
-const UNITS = ['h', '€', 'EUR', 'km', 'min', 'cm', 'm', 'm²', '%', 'kn', 'osoba', 'osobe', 'people', 'kreveta', 'beds'];
+const UNITS = ['h', '€', 'EUR', 'km', 'min', 'cm', 'm', 'm²', '%', 'kn', 'osoba', 'osobe', 'people', 'kreveta', 'beds', 'osób', 'osoby', 'łóżek'];
 
 /** Ključevi čije se vrijednosti nikad ne obrađuju */
 const SKIP_KEYS = new Set([

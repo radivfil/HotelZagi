@@ -1,0 +1,25 @@
+{
+  "order": 3,
+  "name": "Pokój trzyosobowy",
+  "summary": "Łóżko małżeńskie i dodatkowe łóżko – miejsce dla rodziny z dzieckiem lub trojga przyjaciół.",
+  "description": [
+    "Pokój trzyosobowy jest wyposażony w duże łóżko małżeńskie i jedno łóżko o szerokości 90 cm."
+  ],
+  "beds": "Łóżko małżeńskie + 1 łóżko (90 cm)",
+  "maxGuests": 3,
+  "features": [
+    "Bezpłatne Wi-Fi",
+    "Telewizor LED z programami satelitarnymi",
+    "Biurko",
+    "Łazienka z prysznicem i suszarką do włosów",
+    "Klimatyzacja latem, ogrzewanie zimą",
+    "Telefon z bezpośrednim wybieraniem numerów",
+    "Obsługa pokoju na życzenie"
+  ],
+  "priceFrom": 62,
+  "image": {
+    "src": "/uploads/rooms/soba-trokrevetna.jpg",
+    "alt": "Pokój trzyosobowy z łóżkiem małżeńskim, dodatkowym łóżkiem i drzwiami balkonowymi"
+  },
+  "gallery": []
+}

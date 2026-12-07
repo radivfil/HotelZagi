@@ -29,6 +29,11 @@ const crumbs = [
 const [leadDish, ...dishes] = r.dishes.items;
 const offers = (await getLocalizedList('restaurantOffers', locale)).entries.map((e) => e.data);
 const today = todayIso();
+const CUISINE: Record<string, string[]> = {
+  hr: ['Zagorska kuhinja', 'Hrvatska kuhinja', 'Međunarodna kuhinja'],
+  en: ['Zagorje cuisine', 'Croatian cuisine', 'International cuisine'],
+  pl: ['Kuchnia Zagorja', 'Kuchnia chorwacka', 'Kuchnia międzynarodowa'],
+};
 const jsonLd = [
   restaurantSchema(g, locale, {
     name: `Restoran ${g.hotelName}`,
@@ -36,7 +41,7 @@ const jsonLd = [
     image: r.hero.image?.src ?? '/uploads/restaurant/restoran-svecano-postavljen-stol.jpg',
     // Samo stvarne (ne probne) aktivne ponude s poznatom cijenom
     offers: offers.filter((o) => !o.example && offerPhase(o, today) === 'active'),
-    cuisine: locale === 'hr' ? ['Zagorska kuhinja', 'Hrvatska kuhinja', 'Međunarodna kuhinja'] : ['Zagorje cuisine', 'Croatian cuisine', 'International cuisine'],
+    cuisine: CUISINE[locale] ?? CUISINE.en,
   }),
 ];
 ---

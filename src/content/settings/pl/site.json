@@ -1,0 +1,23 @@
+{
+  "tagline": "Rodzinny hotel w sercu Chorwackiego Zagorja, od 1986 roku.",
+  "footerAbout": "Rodzinny trzygwiazdkowy hotel w Oroslavju, 30 minut od Zagrzebia. Noclegi, restauracja à la carte, centrum wellness i sala konferencyjna w jednym miejscu.",
+  "practicalInfo": [
+    { "icon": "parking", "title": "Bezpłatny parking", "text": "Dla samochodów i autokarów, tuż przy hotelu." },
+    { "icon": "ev", "title": "Ładowarka do pojazdów elektrycznych", "text": "Naładuj samochód, gdy Ty odpoczywasz." },
+    { "icon": "breakfast", "title": "Śniadanie", "text": "Śniadanie w formie bufetu, z możliwością śniadania bezglutenowego." },
+    { "icon": "car", "title": "30 minut od Zagrzebia", "text": "Kilka minut od autostrady A2 w kierunku morza i Europy." },
+    { "icon": "pet", "title": "Zwierzęta domowe", "text": "Mile widziane za dopłatą – prosimy o wcześniejszą informację." },
+    { "icon": "bike", "title": "Bike friendly", "text": "Wypożyczalnia rowerów i bezpieczna przechowalnia na Twój rower." }
+  ],
+  "brochures": [
+    { "file": "/uploads/brochures/hotel-zagi-wellness-brosura.pdf", "title": "Wellness w Hotelu Zagi", "description": "Sauny, jacuzzi, strefa relaksu i godziny otwarcia centrum wellness (broszura w językach HR/EN)." },
+    { "file": "/uploads/brochures/hotel-zagi-opca-brosura-2019.pdf", "title": "Hotel Zagi – broszura", "description": "Hotel, restauracja, niedzielny szwedzki stół i sala konferencyjna (broszura w językach HR/EN/DE)." }
+  ],
+  "phoneLabels": { "main": "Hotel", "mobile": "Telefon komórkowy", "reception": "Telefon komórkowy recepcji" },
+  "receptionNote": "W sprawie rezerwacji pokoi, stolików i terminów wellness najszybciej skontaktujesz się z nami telefonicznie lub mailowo: recepcija@zagi.hr.",
+  "directions": [
+    "Autostradą A2 (Zagrzeb – Macelj) do zjazdu Zabok, a następnie w kierunku Oroslavja – kilka minut jazdy.",
+    "Z centrum Zagrzebia około 30 km, czyli około 30 minut jazdy.",
+    "Na bezpłatnym parkingu przy hotelu mogą zatrzymać się także autokary z grupami."
+  ]
+}

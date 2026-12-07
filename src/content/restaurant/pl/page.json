@@ -1,0 +1,132 @@
+{
+  "seo": {
+    "title": "Restauracja Oroslavje | Kuchnia Zagorja i catering – Zagi",
+    "description": "Restauracja à la carte Hotelu Zagi: štrukli, indyczka z mlincami, niedzielny szwedzki stół, przyjęcia, wesela i catering w Zagorju. Zarezerwuj stolik.",
+    "ogImage": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg"
+  },
+  "hero": {
+    "eyebrow": "Restauracja à la carte",
+    "title": "Restauracja Zagi – smaki Chorwackiego Zagorja",
+    "lead": "Domowa kuchnia Zagorja i kuchnia międzynarodowa, wina z naszej winnicy i stół na każdą okazję.",
+    "image": {
+      "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+      "alt": "Odświętnie nakryty stół ze świecami, różą i kieliszkami do wina"
+    }
+  },
+  "story": {
+    "eyebrow": "Nasza historia",
+    "heading": "Gościnność, którą się pamięta",
+    "paragraphs": [
+      "W przyjemnych wnętrzach restauracji, na którą składają się dwie sale i dwa tarasy, organizujemy przyjęcia, wesela, chrzciny, spotkania biznesowe i wiele innych wydarzeń.",
+      "Dzięki uprzejmemu i profesjonalnemu personelowi restauracja Zagi jest chętnie odwiedzana przez cały rok – zarówno przez gości z bliższych i dalszych okolic, jak i przez liczne firmy, stowarzyszenia i kluby sportowe. Ofertę dań i napojów zawsze chętnie dostosujemy do Twoich potrzeb i życzeń."
+    ],
+    "image": {
+      "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+      "alt": "Detal stołu ze złożonymi serwetkami, kieliszkami i czerwonymi świecami"
+    }
+  },
+  "facts": [
+    {
+      "value": "150",
+      "label": "miejsc w restauracji"
+    },
+    {
+      "value": "2 + 2",
+      "label": "sale i tarasy"
+    },
+    {
+      "value": "1986",
+      "label": "gotujemy od roku"
+    }
+  ],
+  "dishes": {
+    "heading": "Polecane dania",
+    "lead": "Ze szczególną dumą polecamy różnorodną i bogatą ofertę domowych specjałów kuchni Zagorja.",
+    "items": [
+      {
+        "name": "Zagorskie štrukli",
+        "text": "Obowiązkowe – gotowane lub zapiekane, tak jak przygotowuje się je w Zagorju od pokoleń.",
+        "image": {
+          "src": "/uploads/restaurant/restoran-zapeceni-strukli.jpg",
+          "alt": "Zapiekane zagorskie štrukli w ceramicznym naczyniu na drewnianej desce"
+        }
+      },
+      {
+        "name": "Kaczka lub indyczka z mlincami",
+        "text": "Pieczony drób z domowymi mlincami – niedzielny obiad, jaki pamiętamy z dzieciństwa.",
+        "image": {
+          "src": "/uploads/restaurant/restoran-patka-s-mlincima.jpg",
+          "alt": "Pieczone udko kaczki z domowymi mlincami na białym talerzu"
+        }
+      },
+      {
+        "name": "Zupa zagorska",
+        "text": "Ciepła, gęsta i aromatyczna – albo zupa dyniowa, w zależności od sezonu.",
+        "image": {
+          "src": "/uploads/restaurant/restoran-zagorska-juha.jpg",
+          "alt": "Zupa zagorska w głębokim białym talerzu, udekorowana pietruszką"
+        }
+      },
+      {
+        "name": "Zagorski półmisek",
+        "text": "Domowe wędliny, sery i przetwory na dobry początek lub do wspólnego biesiadowania.",
+        "image": {
+          "src": "/uploads/restaurant/restoran-zagorska-plata.jpg",
+          "alt": "Zagorski półmisek z szynką dojrzewającą, serem i piklami na drewnianej desce"
+        }
+      }
+    ]
+  },
+  "specialities": [
+    "Zupa zagorska i zupa dyniowa",
+    "Indyczka lub kaczka z mlincami",
+    "Gotowana golonka (buncek)",
+    "Kiełbasy pečenica i krvavica",
+    "Wypieki bučnica i zlevanka",
+    "Strucla orzechowa i strucla makowa",
+    "Zagorskie štrukli – gotowane lub zapiekane"
+  ],
+  "offers": {
+    "eyebrow": "Co tydzień coś wyjątkowego",
+    "heading": "Aktualna oferta",
+    "lead": "Szwedzkie stoły i oferty sezonowe zmieniają się w ciągu roku – tutaj zawsze znajdziesz to, co serwujemy obecnie.",
+    "soonHeading": "Wkrótce",
+    "emptyText": "Obecnie nie mamy oferty specjalnej. Zadzwoń do nas lub wyślij zapytanie – chętnie przygotujemy stolik lub menu na miarę."
+  },
+  "catering": {
+    "eyebrow": "Przyjęcia i catering",
+    "heading": "Twoje przyjęcie, nasza troska",
+    "paragraphs": [
+      "Organizujemy wesela, chrzciny, urodziny, rocznice, spotkania biznesowe i bankiety – w restauracji, na tarasie lub w formie cateringu w wybranym przez Ciebie miejscu w Zagorju.",
+      "Menu, napoje i ustawienie stołów dostosujemy do liczby gości i okazji. Wyślij nam zapytanie z datą i liczbą osób."
+    ],
+    "list": [
+      "Wesela i chrzciny",
+      "Urodziny i rocznice",
+      "Obiady biznesowe i bankiety",
+      "Catering na wydarzenia zewnętrzne"
+    ],
+    "image": {
+      "src": "/uploads/restaurant/restoran-svedski-stol-predjela.jpg",
+      "alt": "Przystawki i zimne wędliny podane na szwedzkim stole podczas przyjęcia"
+    }
+  },
+  "wine": {
+    "eyebrow": "Wino",
+    "heading": "Wina z naszej winnicy OPG Čmarec",
+    "paragraphs": [
+      "Do domowych specjałów oferujemy szeroki wybór wyselekcjonowanych napojów i win z naszej winnicy OPG Čmarec – domowe produkty w kuchni i w kieliszku."
+    ]
+  },
+  "haccp": {
+    "heading": "Zdrowie i bezpieczeństwo żywności – HACCP",
+    "paragraphs": [
+      "Sukces restauracji Hotelu Zagi opiera się na wysokim poziomie systemu HACCP, który zapewnia zdrowie i bezpieczeństwo żywności. Utrzymanie i stałe doskonalenie tego systemu jest naszym priorytetem."
+    ]
+  },
+  "brochure": {
+    "file": "/uploads/brochures/hotel-zagi-opca-brosura-2019.pdf",
+    "title": "Hotel Zagi – broszura",
+    "description": "Restauracja, niedzielny szwedzki stół, pokoje i sala (broszura w językach HR/EN/DE)."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "order": 2,
+  "name": "Pokój dwuosobowy z dwoma oddzielnymi łóżkami",
+  "summary": "Praktyczny pokój z dwoma oddzielnymi łóżkami – dla przyjaciół, kolegów z pracy lub na podróż służbową.",
+  "description": [
+    "Pokój dwuosobowy jest wyposażony w dwa oddzielne łóżka o szerokości 90 cm. To doskonały wybór dla gości biznesowych, uczestników seminariów i przyjaciół w podróży."
+  ],
+  "beds": "Dwa oddzielne łóżka (90 cm)",
+  "maxGuests": 2,
+  "features": [
+    "Bezpłatne Wi-Fi",
+    "Telewizor LED z programami satelitarnymi",
+    "Biurko",
+    "Łazienka z prysznicem i suszarką do włosów",
+    "Klimatyzacja latem, ogrzewanie zimą",
+    "Telefon z bezpośrednim wybieraniem numerów",
+    "Obsługa pokoju na życzenie"
+  ],
+  "priceFrom": 48,
+  "image": {
+    "src": "/uploads/rooms/soba-dvokrevetna-odvojeni-kreveti.jpg",
+    "alt": "Pokój dwuosobowy z dwoma oddzielnymi łóżkami i oświetleniem ściennym"
+  },
+  "gallery": []
+}

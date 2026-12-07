@@ -83,4 +83,17 @@ const alternates = alternatesFor(pageKey);
   .lang--menu a {
     font-size: var(--step-0);
   }
+  /* Uski mobiteli (< 375 px): tri jezika, logo i izbornik moraju stati u jedan red */
+  @media (max-width: 23.4em) {
+    .lang--header ul {
+      gap: 0;
+    }
+    .lang--header li + li::before {
+      content: none;
+    }
+    .lang--header a {
+      min-width: 36px;
+      padding-inline: 0;
+    }
+  }
 </style>

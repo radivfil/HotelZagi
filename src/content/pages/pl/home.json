@@ -1,0 +1,145 @@
+{
+  "seo": {
+    "title": "Hotel Zagi Oroslavje | Hotel blisko Zagrzebia przy A2",
+    "description": "Rodzinny hotel 3-gwiazdkowy w Oroslavju, 30 min od Zagrzebia: pokoje, wellness z saunami, restauracja z kuchnią Zagorja i sala konferencyjna.",
+    "ogImage": "/uploads/wellness/wellness-relax-zona.jpg"
+  },
+  "hero": {
+    "title": "Hotel Zagi*** – rodzinny hotel w Oroslavju, 30 minut od Zagrzebia"
+  },
+  "heroSlides": [
+    {
+      "image": {
+        "src": "/uploads/wellness/wellness-relax-zona.jpg",
+        "alt": "Strefa relaksu centrum wellness z jacuzzi, leżankami i sauną w ciepłym świetle"
+      },
+      "eyebrow": "Nowość · Centrum wellness",
+      "title": "Wellness jak ze snu",
+      "subtitle": "Sauna fińska, biosauna i sauna na podczerwień, jacuzzi i strefa relaksu – miejsce, w którym czas się zatrzymuje.",
+      "cta": {
+        "label": "Odkryj wellness",
+        "href": "wellness"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/rooms/soba-dvokrevetna-bracni-krevet.jpg",
+        "alt": "Jasny pokój dwuosobowy z łóżkiem małżeńskim, szlafrokami i wyjściem na balkon"
+      },
+      "eyebrow": "Noclegi",
+      "title": "Odpoczynek w ciszy Zagorja",
+      "subtitle": "Nowocześnie wyposażone pokoje, 30 minut od Zagrzebia i kilka minut od autostrady A2.",
+      "cta": {
+        "label": "Zobacz pokoje",
+        "href": "rooms"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Odświętnie nakryty stół z czerwonymi świecami, różą i kryształowymi kieliszkami w restauracji"
+      },
+      "eyebrow": "Restauracja à la carte",
+      "title": "Smaki Zagorja",
+      "subtitle": "Štrukli, indyczka z mlincami i wina z naszej winnicy OPG Čmarec – na co dzień i na każdą uroczystość.",
+      "cta": {
+        "label": "Poznaj restaurację",
+        "href": "restaurant"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/conference/kongresna-dvorana-kino-raspored.jpg",
+        "alt": "Sala konferencyjna w układzie kinowym, z ekranem projekcyjnym i światłem dziennym"
+      },
+      "eyebrow": "Sala konferencyjna",
+      "title": "Spotkania z dala od miejskiego zgiełku",
+      "subtitle": "Sala multimedialna na maksymalnie 60 osób, a do tego noclegi, catering i bezpłatny parking.",
+      "cta": {
+        "label": "Wyślij zapytanie",
+        "href": "conference"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg",
+        "alt": "Widok z hotelowego balkonu na zielone wzgórza i dachy Oroslavja"
+      },
+      "eyebrow": "Chorwackie Zagorje",
+      "title": "Odetchnij Zagorjem",
+      "subtitle": "Odetchnij Chorwackim Zagorjem, posmakuj go i dotknij – a ono poruszy Twoje serce.",
+      "cta": {
+        "label": "Zarezerwuj pobyt",
+        "href": "booking"
+      }
+    }
+  ],
+  "featureCardsIntro": {
+    "eyebrow": "Hotel Zagi",
+    "heading": "Wszystko na czas pobytu w jednym miejscu",
+    "lead": "Noclegi, wellness, restauracja i sala konferencyjna – pod jednym dachem, około trzydziestu minut od Zagrzebia."
+  },
+  "featureCards": [
+    {
+      "page": "rooms",
+      "title": "Noclegi",
+      "text": "Pokoje dwuosobowe, trzyosobowe i rodzinne z klimatyzacją, Wi-Fi i własną łazienką.",
+      "image": {
+        "src": "/uploads/rooms/soba-trokrevetna.jpg",
+        "alt": "Pokój trzyosobowy z łóżkiem małżeńskim i dodatkowym łóżkiem przy oknie"
+      }
+    },
+    {
+      "page": "wellness",
+      "title": "Wellness",
+      "text": "Trzy sauny, jacuzzi, fontanna lodowa i strefa relaksu. Pakiety z noclegiem oraz dla gości spoza hotelu.",
+      "image": {
+        "src": "/uploads/wellness/wellness-whirlpool.jpg",
+        "alt": "Podświetlone jacuzzi z drewnianymi schodkami i świecami w centrum wellness"
+      }
+    },
+    {
+      "page": "restaurant",
+      "title": "Restauracja",
+      "text": "Domowa kuchnia Zagorja, niedzielny szwedzki stół, przyjęcia i catering.",
+      "image": {
+        "src": "/uploads/restaurant/restoran-zagorska-plata.jpg",
+        "alt": "Zagorski półmisek z szynką dojrzewającą, serem, kiełbasami i piklami na drewnianej desce"
+      }
+    },
+    {
+      "page": "conference",
+      "title": "Sala konferencyjna",
+      "text": "Sala multimedialna na maksymalnie 60 osób i mniejsza sala na 30 osób.",
+      "image": {
+        "src": "/uploads/conference/kongresna-dvorana-u-raspored.jpg",
+        "alt": "Sala konferencyjna ze stołami ustawionymi w kształcie litery U"
+      }
+    }
+  ],
+  "intro": {
+    "eyebrow": "Od 1986 roku",
+    "heading": "Miejsce, do którego się wraca",
+    "paragraphs": [
+      "Od przypadkowych turystów po podróżnych, którzy trafiają tu celowo, od rodzinnych wycieczek po ważne spotkania biznesowe – Zagi to miejsce, w którym często zatrzymujemy się przypadkiem, a jeszcze częściej wracamy do niego celowo.",
+      "W ciszy łagodnych wzgórz Zagorja, w Oroslavju, zaledwie około trzydziestu kilometrów od Zagrzebia, od 1986 roku gościmy rodziny, podróżnych i gości biznesowych."
+    ],
+    "image": {
+      "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg",
+      "alt": "Wejście do restauracji Zagi z zadaszonym tarasem i zaparkowanymi rowerami"
+    }
+  },
+  "sections": [],
+  "cta": {
+    "heading": "Zarezerwuj bezpośrednio u nas",
+    "text": "Rezerwując bezpośrednio, ustalasz pobyt z nami, bez pośredników. W sprawie grup, przyjęć i spotkań biznesowych wyślij nam zapytanie – odpowiadamy szybko.",
+    "primary": {
+      "label": "Zarezerwuj",
+      "href": "booking"
+    },
+    "secondary": {
+      "label": "Skontaktuj się z nami",
+      "href": "contact"
+    }
+  }
+}

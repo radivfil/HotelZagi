@@ -32,10 +32,11 @@ const VIEWPORTS = [
   { name: '1440 uz zoom 200 %', width: 720, height: 450, deviceScaleFactor: 2 },
   { name: '1920 uz zoom 200 %', width: 960, height: 540, deviceScaleFactor: 2 },
 ];
-for (const vp of VIEWPORTS) {
+// hr i pl (poljski natpisi su duži); snimke se spremaju samo za hr
+for (const { lang, ...vp } of ['hr', 'pl'].flatMap((lang) => VIEWPORTS.map((v) => ({ ...v, lang })))) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor ?? 1, reducedMotion: 'reduce' });
   const page = await context.newPage();
-  await page.goto(`${BASE}/hr/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/${lang}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(200);
   const r = await page.evaluate(() => {
     const controls = [...document.querySelectorAll('[data-controls] button')].filter((b) => b.offsetParent);
@@ -57,9 +58,9 @@ for (const vp of VIEWPORTS) {
     return { count: controls.length, hits, small, covered, gap: Math.round(barNow.top - Math.max(...controls.map((c) => c.getBoundingClientRect().bottom))) };
   });
   ok(r.count > 0 && r.hits.length === 0 && r.small.length === 0 && r.covered.length === 0,
-    `${vp.name}: ${r.count} kontrola, razmak do booking trake ${r.gap} px, presijecanja ${r.hits.length}, < 44 px ${r.small.length}, prekrivene ${r.covered.length}`);
+    `/${lang}/ ${vp.name}: ${r.count} kontrola, razmak do booking trake ${r.gap} px, presijecanja ${r.hits.length}, < 44 px ${r.small.length}, prekrivene ${r.covered.length}`);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: `${OUT}/hero-${vp.width}x${vp.height}${vp.deviceScaleFactor ? '@2x' : ''}.jpg`, type: 'jpeg', quality: 70 });
+  if (lang === 'hr') await page.screenshot({ path: `${OUT}/hero-${vp.width}x${vp.height}${vp.deviceScaleFactor ? '@2x' : ''}.jpg`, type: 'jpeg', quality: 70 });
   await context.close();
 }
 

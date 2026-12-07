@@ -1,0 +1,64 @@
+{
+  "seo": {
+    "title": "Polityka prywatności | Hotel Zagi",
+    "description": "Jak Zagi Grupa d.o.o. przetwarza dane osobowe użytkowników strony i gości Hotelu Zagi: zapytania, rezerwacje, prawa osób i kontakt w sprawie ochrony danych.",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "Informacje prawne",
+    "title": "Polityka prywatności"
+  },
+  "updated": "2026-10-27",
+  "sections": [
+    {
+      "id": "administrator",
+      "heading": "Administrator danych",
+      "paragraphs": [
+        "Administratorem danych osobowych jest Zagi Grupa d.o.o., Milana Prpića 46, 49243 Oroslavje, Chorwacja, OIB (chorwacki numer identyfikacyjny) 90507583878. We wszystkich sprawach dotyczących ochrony danych napisz na adres info@zagi.hr lub zadzwoń pod numer +385 49 284 666."
+      ]
+    },
+    {
+      "id": "dane",
+      "heading": "Jakie dane przetwarzamy",
+      "paragraphs": [
+        "Gdy wysyłasz do nas zapytanie za pomocą formularza, e-maila lub telefonicznie, przetwarzamy dane, które sam(a) nam podajesz: imię i nazwisko, adres e-mail, numer telefonu, preferowane daty, liczbę osób i treść wiadomości. Dane wykorzystujemy wyłącznie po to, aby odpowiedzieć na Twoje zapytanie i przygotować ofertę.",
+        "Podstawą prawną jest podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b) ogólnego rozporządzenia o ochronie danych – RODO) oraz Twoja zgoda (art. 6 ust. 1 lit. a))."
+      ]
+    },
+    {
+      "id": "rezerwacje",
+      "heading": "Rezerwacje online",
+      "paragraphs": [
+        "Rezerwacje pokoi odbywają się za pośrednictwem systemu WebBookingPro (Sigma Grupa), który przetwarza dane niezbędne do rezerwacji w imieniu hotelu. Dane dotyczące pobytu są przetwarzane także w celu wypełnienia obowiązków prawnych (meldunek gości, rachunki)."
+      ]
+    },
+    {
+      "id": "przechowywanie",
+      "heading": "Jak długo przechowujemy dane",
+      "paragraphs": [
+        "Dane z zapytań przechowujemy tak długo, jak jest to potrzebne do udzielenia odpowiedzi i ewentualnej rezerwacji, nie dłużej jednak niż 12 miesięcy, chyba że przepisy prawa przewidują dłuższy okres."
+      ]
+    },
+    {
+      "id": "prawa",
+      "heading": "Twoje prawa",
+      "paragraphs": [
+        "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia sprzeciwu, a także prawo do wycofania zgody w dowolnym momencie. Jeśli uważasz, że Twoje prawa zostały naruszone, możesz złożyć skargę do chorwackiej Agencji Ochrony Danych Osobowych (AZOP), www.azop.hr."
+      ]
+    },
+    {
+      "id": "pliki-cookie",
+      "heading": "Pliki cookie",
+      "paragraphs": [
+        "Ta strona obecnie nie używa plików cookie do śledzenia ani reklamy. Szczegóły znajdziesz na stronie o plikach cookie."
+      ]
+    },
+    {
+      "id": "chatbot",
+      "heading": "Wirtualny asystent (chatbot)",
+      "paragraphs": [
+        "Wirtualny asystent nie jest obecnie włączony. Jeśli go wprowadzimy, opublikujemy tutaj informacje o tym, kto świadczy tę usługę, jakie dane przetwarza, gdzie są one przechowywane i jak długo."
+      ]
+    }
+  ]
+}

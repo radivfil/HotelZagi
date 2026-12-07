@@ -2,6 +2,7 @@
 /** Značka recenzija (Google). Vrijednosti dolaze iz settings/global.json. */
 import Icon from './Icon.astro';
 import { useTranslations } from '@/i18n';
+import { getLocale } from '@/i18n/config';
 
 interface Props {
   locale: string;
@@ -12,8 +13,9 @@ interface Props {
 }
 const { locale, rating, count, url, source } = Astro.props;
 const t = useTranslations(locale);
-const fmt = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const countFmt = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : locale).format(count);
+const { intl } = getLocale(locale);
+const fmt = new Intl.NumberFormat(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const countFmt = new Intl.NumberFormat(intl).format(count);
 const full = Math.round(rating);
 ---
 

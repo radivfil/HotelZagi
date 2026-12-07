@@ -1,0 +1,14 @@
+{
+  "id": "primjer-sezonska-ponuda",
+  "type": "sezonski",
+  "title": "Przykład: Oferta sezonowa",
+  "summary": "Treść próbna – tutaj hotel wpisuje rzeczywistą ofertę sezonową, a dania, cenę, dni i okres obowiązywania tylko wtedy, gdy są znane.",
+  "image": {
+    "src": "/uploads/restaurant/restoran-patka-s-mlincima.jpg",
+    "alt": "Pieczone udko kaczki z domowymi mlincami na białym talerzu"
+  },
+  "status": "aktivno",
+  "featured": false,
+  "order": 2,
+  "example": true
+}

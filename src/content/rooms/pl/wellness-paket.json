@@ -1,0 +1,38 @@
+{
+  "order": 5,
+  "name": "Pokój dwuosobowy z pakietem wellness",
+  "summary": "Nocleg dla dwojga z niepełnym wyżywieniem i nieograniczonym wstępem do nowego centrum wellness.",
+  "description": [
+    "Pokój dwuosobowy jest wyposażony w duże łóżko małżeńskie „king size”. Wraz z noclegiem otrzymujesz niepełne wyżywienie i wstęp do nowo otwartego centrum wellness – także w dniu wyjazdu."
+  ],
+  "beds": "Łóżko małżeńskie king size",
+  "maxGuests": 2,
+  "features": [
+    "Bezpłatne Wi-Fi",
+    "Telewizor LED z programami satelitarnymi",
+    "Biurko",
+    "Łazienka z prysznicem i suszarką do włosów",
+    "Klimatyzacja latem, ogrzewanie zimą",
+    "Telefon z bezpośrednim wybieraniem numerów",
+    "Obsługa pokoju na życzenie"
+  ],
+  "includes": [
+    "Nocleg w pokoju dwuosobowym",
+    "Wstęp do centrum wellness (sauna fińska, biosauna, jacuzzi, sauna na podczerwień ze ścianą z soli himalajskiej, vital corner, fontanna lodowa…)",
+    "Szlafroki, kapcie, torba wellness, ręczniki i prześcieradło",
+    "Wstęp do centrum wellness także w dniu wyjazdu",
+    "Niepełne wyżywienie dla dwóch osób",
+    "Śniadanie w formie bufetu",
+    "Bezpłatne Wi-Fi i parking"
+  ],
+  "image": {
+    "src": "/uploads/rooms/soba-bracni-krevet-crveni-tonovi.jpg",
+    "alt": "Pokój dwuosobowy z łóżkiem małżeńskim w ciepłych odcieniach czerwieni"
+  },
+  "gallery": [
+    {
+      "src": "/uploads/wellness/wellness-relax-lezaljke.jpg",
+      "alt": "Drewniane leżanki z poduszkami w strefie relaksu centrum wellness"
+    }
+  ]
+}

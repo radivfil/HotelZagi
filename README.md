@@ -5,7 +5,7 @@ Astro (statični izlaz) + TypeScript + čisti CSS s custom properties. Bez tešk
 
 | | |
 |---|---|
-| Jezici | hrvatski (zadani, `/hr/`) i engleski (`/en/`); pl, cs, nl pripremljeni, isključeni |
+| Jezici | hrvatski (zadani, `/hr/`), engleski (`/en/`) i poljski (`/pl/`); cs, nl pripremljeni, isključeni |
 | Rezervacije | postojeći WebBookingPro (`booknow.php`), ugrađivanje pripremljeno iza jedne zastavice |
 | Sadržaj | Astro Content Collections (JSON + Zod sheme) – spremno za Keystatic |
 | Lighthouse (lokalno) | mobitel 98–99 / 100 / 100 / 100 · računalo 100 / 100 / 100 / 100 |
@@ -35,8 +35,8 @@ assets/                 izvorni materijali klijenta (logo, brošure, originalne 
 public/uploads/         slike po kategorijama + brošure (PDF); _gen/ = generirani AVIF/WebP
 scripts/                optimize-images.mjs (AVIF/WebP + manifest), screens.mjs (QA)
 src/config/site.ts      prekidači: WebBooking, obrasci, CMS, chatbot, noindex
-src/i18n/               config.ts (jezici), routes.ts (lokalizirani URL-ovi), ui/{hr,en}.ts (tekstovi sučelja)
-src/content/            {pages,rooms,restaurant,wellness,conference,gallery,settings}/{hr,en}/*.json
+src/i18n/               config.ts (jezici), routes.ts (lokalizirani URL-ovi), ui/{hr,en,pl}.ts (tekstovi sučelja)
+src/content/            {pages,rooms,restaurant,wellness,conference,gallery,settings}/{hr,en,pl}/*.json
 src/content.config.ts   Zod sheme (= buduća polja u admin panelu)
 src/components/         Header, HeroSlider, BookingBar, Lightbox, InquiryForm, ChatWidget …
 src/templates/          predlošci stranica
@@ -59,7 +59,7 @@ Pogrešan unos (npr. predug SEO naslov, slika bez alt teksta) zaustavlja build s
 
 ## Ponude restorana
 
-Svaka ponuda je zasebna datoteka (`src/content/restaurant-offers/hr/<oznaka>.json` i ista oznaka u `en/`) s poljima:
+Svaka ponuda je zasebna datoteka (`src/content/restaurant-offers/hr/<oznaka>.json` i ista oznaka u `en/` i `pl/`) s poljima:
 vrsta, naslov, kratki opis, opis ili popis jela, slika + alt, cijene (opcionalno), dani i vrijeme posluživanja (opcionalno),
 `validFrom` / `validTo` (GGGG-MM-DD, opcionalno), `status` (`aktivno` / `uskoro` / `arhivirano`), `featured`, `order`.
 
@@ -91,13 +91,13 @@ Napomena: `robots.txt` na project site adresi (`korisnik.github.io/repozitorij/`
 ## WebBooking (WebBookingPro, Sigma Grupa)
 
 Trenutačno (demo): svi gumbi „Rezerviraj” i booking traka vode na postojeću stranicu
-`https://www.zagi.hr/booknow.php?jez=hr|en` i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`.
+`https://www.zagi.hr/booknow.php?jez=hr|en` (poljski koristi `en`) i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`.
 Isti parametri datuma već se koriste na postojećem zagi.hr obrascu.
 
 Konfiguracija (`.env`): `PUBLIC_WEBBOOKING_URL`, `PUBLIC_WBP_HOTEL_ID` (pročitan s booknow.php: `33419`).
 
 **Uključivanje ugrađene rezervacije** (bez iframea): `PUBLIC_WBP_EMBED_ENABLED=true`. Tada:
-- svi gumbi vode na `/hr/rezervacija/` i `/en/booking/` (isti layout weba),
+- svi gumbi vode na `/hr/rezervacija/`, `/en/booking/` i `/pl/rezerwacja/` (isti layout weba),
 - stranica postavlja `window.wbpSettings = { hotelId, language, currency: 'EUR', showLogo: '0', showFooter: '0', source }` i učitava WBP skriptu istim mehanizmom kao postojeća booknow.php (asset-manifest),
 - parametri iz URL-a (`checkin_date`, `checkout_date`, `adults`, `children`, `roomId`, `promoCode`, `language`, `currency`, `source`) nadjačavaju `wbpSettings`,
 - stranice rezervacije uvijek su `noindex` i nisu u sitemapu.
@@ -106,7 +106,7 @@ Prije uključivanja od Sigme treba: potvrda hotelId-a, dopuštenje nove domene, 
 
 ## Obrasci
 
-Obrasci (kontakt, restoran, dvorana, wellness) imaju validaciju na oba jezika, sažetak grešaka, honeypot polje i privolu.
+Obrasci (kontakt, restoran, dvorana, wellness) imaju validaciju na svim jezicima, sažetak grešaka, honeypot polje i privolu.
 `PUBLIC_FORM_ACTION` = URL koji prima `POST` (Formspree, Netlify Forms, Web3Forms ili vlastiti endpoint). Prazno = **demo način**: nakon validacije nudi se slanje istog upita e-mailom (`mailto:`).
 
 ## Dodavanje jezika

@@ -1,4 +1,6 @@
-# Dodavanje novog jezika (pl, cs, nl …)
+# Dodavanje novog jezika (cs, nl …)
+
+Poljski je uključen u zadatku Z2 i služi kao primjer.
 
 Arhitektura je napravljena tako da novi jezik **ne traži promjene u komponentama ni predlošcima**.
 Rutiranje, prekidač jezika, hreflang, sitemap i canonical generiraju se iz konfiguracije.
@@ -8,14 +10,14 @@ Rutiranje, prekidač jezika, hreflang, sitemap i canonical generiraju se iz konf
 ### 1. Uključite jezik — `src/i18n/config.ts`
 
 ```ts
-{ code: 'pl', label: 'PL', name: 'Polski', hreflang: 'pl', ogLocale: 'pl_PL', enabled: true, fallback: 'en' },
+{ code: 'pl', label: 'PL', name: 'Polski', hreflang: 'pl', intl: 'pl-PL', ogLocale: 'pl_PL', enabled: true, fallback: 'en' },
 ```
 
 `fallback` određuje iz kojeg se jezika uzima sadržaj dok prijevod ne postoji (za strane goste preporučeno `en`).
 
 ### 2. Provjerite lokalizirane URL-ove — `src/i18n/routes.ts`
 
-Slugovi za pl, cs i nl već su upisani (npr. `/pl/zakwaterowanie/`, `/cs/konferencni-sal/`, `/nl/congreszaal/`).
+Slugovi za pl, cs i nl već su upisani (npr. `/pl/noclegi/`, `/cs/konferencni-sal/`, `/nl/congreszaal/`).
 Ako sluga za jezik nema, koristi se engleski.
 
 ### 3. Dodajte rječnik sučelja — `src/i18n/ui/pl.ts`
@@ -23,7 +25,7 @@ Ako sluga za jezik nema, koristi se engleski.
 ```ts
 import type { UiDict } from './hr';
 const pl: UiDict = {
-  'nav.rooms': 'Zakwaterowanie',
+  'nav.rooms': 'Noclegi',
   // … svi ključevi iz hr.ts
 };
 export default pl;
@@ -41,6 +43,7 @@ src/content/pages/pl/*.json
 src/content/rooms/pl/*.json
 src/content/wellness/pl/page.json
 src/content/restaurant/pl/page.json
+src/content/restaurant-offers/pl/*.json
 src/content/conference/pl/page.json
 src/content/gallery/pl/page.json
 src/content/settings/pl/site.json
@@ -56,12 +59,15 @@ Svaku datoteku možete dodavati zasebno. **Dok neka stranica nije prevedena**, p
 ```bash
 npm run build
 npm run preview
-PAGES=/pl/,/pl/zakwaterowanie/ npm run screens
+PAGES=/pl/,/pl/noclegi/ npm run screens
 ```
 
 ### 6. Ostalo
 
 - **WebBookingPro:** u `src/lib/links.ts` (`BOOKING_LANGUAGES`) dodajte kod jezika ako ga Sigma podržava; inače rezervacija ide na engleski.
+- **Tipografija:** kratke riječi jezika u `src/lib/typography.ts` (`SHORT_WORDS`).
+- **Strukturirani podaci:** vrste kuhinje u `src/templates/RestaurantPage.astro` (`CUISINE`).
+- **Testovi:** dodajte jezik u `scripts/test-paths.mjs` (`LANGS`) i `scripts/test-dashes.mjs` (`PAGES`).
 - **Keystatic:** `cms/keystatic.config.ts` automatski stvara unose za sve uključene jezike.
 - **Fontovi:** Figtree i Cormorant Garamond pokrivaju latin-ext (pl, cs, nl, hr). Za jezik s drugim pismom dodajte odgovarajući subset u `BaseLayout.astro`.
 

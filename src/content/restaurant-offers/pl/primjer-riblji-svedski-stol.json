@@ -1,0 +1,14 @@
+{
+  "id": "primjer-riblji-svedski-stol",
+  "type": "riblji",
+  "title": "Przykład: Rybny szwedzki stół",
+  "summary": "Treść próbna dla oferty o statusie „wkrótce” – do zastąpienia rzeczywistymi danymi z broszury hotelu.",
+  "image": {
+    "src": "/uploads/restaurant/restoran-svedski-stol-predjela.jpg",
+    "alt": "Przystawki i zimne wędliny podane na szwedzkim stole"
+  },
+  "status": "uskoro",
+  "featured": false,
+  "order": 3,
+  "example": true
+}
