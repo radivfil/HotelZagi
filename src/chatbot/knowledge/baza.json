@@ -1,0 +1,1977 @@
+[
+  {
+    "id": "q001",
+    "kategorija": "Lokacija",
+    "status": "Potvrditi s hotelom",
+    "izvor": "zagi.hr/o-nama; zagi.hr/kontakt",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Gdje se nalazi Hotel Zagi?",
+      "odgovor": "Hotel Zagi nalazi se u Oroslavju, na adresi Milana Prpića 46, 49243 Oroslavje, u Hrvatskom zagorju, nedaleko od autoceste A2. Od Zagreba je udaljen oko 30 km, što je otprilike pola sata vožnje.",
+      "kljucne_rijeci": [
+        "adresa",
+        "lokacija",
+        "udaljenost od Zagreba",
+        "koliko ste daleko od Zagreba",
+        "Oroslavje"
+      ]
+    },
+    "en": {
+      "pitanje": "Where is Hotel Zagi located?",
+      "odgovor": "Hotel Zagi is in Oroslavje, at Milana Prpića 46, 49243 Oroslavje, in the Hrvatsko zagorje region, not far from the A2 motorway. It is about 30 km from Zagreb, roughly half an hour by car.",
+      "kljucne_rijeci": [
+        "address",
+        "location",
+        "distance from Zagreb",
+        "how far from Zagreb",
+        "Oroslavje"
+      ]
+    },
+    "pl": {
+      "pitanje": "Gdzie znajduje się Hotel Zagi?",
+      "odgovor": "Hotel Zagi znajduje się w Oroslavju, pod adresem Milana Prpića 46, 49243 Oroslavje, w regionie Hrvatsko zagorje, niedaleko autostrady A2. Od Zagrzebia dzieli go około 30 km, czyli mniej więcej pół godziny jazdy.",
+      "kljucne_rijeci": [
+        "adres",
+        "lokalizacja",
+        "położenie",
+        "odległość od Zagrzebia",
+        "jak daleko od Zagrzebia",
+        "Oroslavje"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q002",
+    "kategorija": "Lokacija",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/smjestaj; zagi.hr/kongresna-dvorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kako doći do hotela i gdje se može parkirati?",
+      "odgovor": "Uz hotel je prostrano parkiralište, na kojem ima mjesta i za autobuse kad dolaze grupe. Parking i Wi-Fi za goste su besplatni. Hotel se nalazi uz autocestu A2 iz smjera Zagreba.",
+      "kljucne_rijeci": [
+        "parking",
+        "parkiralište",
+        "parking besplatan",
+        "cijena parkinga",
+        "parking za autobus",
+        "upute za dolazak",
+        "autocesta"
+      ]
+    },
+    "en": {
+      "pitanje": "How do I get to the hotel and where can I park?",
+      "odgovor": "There is a spacious car park next to the hotel, with room for coaches when groups arrive. Parking and Wi-Fi are free for guests. The hotel is by the A2 motorway coming from Zagreb.",
+      "kljucne_rijeci": [
+        "parking",
+        "car park",
+        "free parking",
+        "parking price",
+        "coach parking",
+        "bus parking",
+        "directions",
+        "motorway"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jak dojechać do hotelu i gdzie można zaparkować?",
+      "odgovor": "Przy hotelu jest duży parking, na którym mieszczą się także autokary, gdy przyjeżdżają grupy. Parking i Wi-Fi są dla gości bezpłatne. Hotel znajduje się przy autostradzie A2 od strony Zagrzebia.",
+      "kljucne_rijeci": [
+        "parking",
+        "parking bezpłatny",
+        "cena parkingu",
+        "darmowy parking",
+        "parking dla autokaru",
+        "dojazd",
+        "autostrada"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q003",
+    "kategorija": "Kontakt",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kontakt",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kako vas mogu kontaktirati?",
+      "odgovor": "Recepciju možete dobiti na +385 99 234 8086 ili e-mailom na recepcija@zagi.hr. Glavni broj hotela je +385 49 284 666, a opći e-mail info@zagi.hr. Restoran je dostupan na +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "kontakt",
+        "telefon",
+        "broj telefona",
+        "e-mail",
+        "mail",
+        "broj recepcije",
+        "nazvati"
+      ]
+    },
+    "en": {
+      "pitanje": "How can I contact you?",
+      "odgovor": "You can reach reception on +385 99 234 8086 or by email at recepcija@zagi.hr. The main hotel number is +385 49 284 666 and the general email address is info@zagi.hr. The restaurant can be reached on +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "contact",
+        "phone",
+        "phone number",
+        "telephone",
+        "email",
+        "reception number",
+        "call"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jak mogę się z Państwem skontaktować?",
+      "odgovor": "Z recepcją można się skontaktować pod numerem +385 99 234 8086 lub e-mailowo: recepcija@zagi.hr. Główny numer hotelu to +385 49 284 666, a ogólny adres e-mail to info@zagi.hr. Restauracja jest dostępna pod numerem +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "kontakt",
+        "telefon",
+        "numer telefonu",
+        "e-mail",
+        "mail",
+        "numer recepcji",
+        "zadzwonić"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q004",
+    "kategorija": "Smještaj",
+    "status": "Potvrditi s hotelom",
+    "izvor": "mail direktora, 9. 11. 2026. (vrste soba); zagi.hr/smjestaj; booknow (broj soba)",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Koliko soba ima hotel i koje vrste soba nudite?",
+      "odgovor": "Hotel ima oko 58 do 60 moderno opremljenih soba. Gostima su na raspolaganju:\n• „King“ dvokrevetna soba s bračnim krevetom i balkonom\n• Standard dvokrevetna soba s bračnim krevetom\n• Standard „Twin“ dvokrevetna soba s odvojenim krevetima\n• „King“ trokrevetna soba s balkonom\n• Standard trokrevetna soba\n• Obiteljska soba (Family room)\n• Apartman\nAko niste sigurni koja bi vam soba najviše odgovarala, recepcija će vam rado pomoći.",
+      "kljucne_rijeci": [
+        "sobe",
+        "vrste soba",
+        "tipovi soba",
+        "broj soba",
+        "apartman",
+        "obiteljska soba",
+        "trokrevetna soba",
+        "dvokrevetna soba",
+        "soba s balkonom",
+        "smještaj"
+      ]
+    },
+    "en": {
+      "pitanje": "How many rooms does the hotel have and what types of rooms do you offer?",
+      "odgovor": "The hotel has around 58 to 60 modern rooms. Guests can choose from:\n• “King” double room with a double bed and balcony\n• Standard double room with a double bed\n• Standard “Twin” room with separate beds\n• “King” triple room with a balcony\n• Standard triple room\n• Family room\n• Apartment\nIf you are not sure which room would suit you best, reception will be happy to help.",
+      "kljucne_rijeci": [
+        "rooms",
+        "room types",
+        "number of rooms",
+        "apartment",
+        "family room",
+        "triple room",
+        "double room",
+        "twin room",
+        "room with balcony",
+        "accommodation"
+      ]
+    },
+    "pl": {
+      "pitanje": "Ile pokoi ma hotel i jakie rodzaje pokoi są dostępne?",
+      "odgovor": "Hotel ma około 58–60 nowocześnie wyposażonych pokoi. Do dyspozycji gości są:\n• pokój dwuosobowy „King” z łóżkiem małżeńskim i balkonem\n• pokój dwuosobowy Standard z łóżkiem małżeńskim\n• pokój dwuosobowy Standard „Twin” z oddzielnymi łóżkami\n• pokój trzyosobowy „King” z balkonem\n• pokój trzyosobowy Standard\n• pokój rodzinny (Family room)\n• apartament\nJeśli nie są Państwo pewni, który pokój będzie najlepszy, recepcja chętnie pomoże.",
+      "kljucne_rijeci": [
+        "pokoje",
+        "rodzaje pokoi",
+        "typy pokoi",
+        "liczba pokoi",
+        "apartament",
+        "pokój rodzinny",
+        "pokój trzyosobowy",
+        "pokój dwuosobowy",
+        "pokój z balkonem",
+        "noclegi"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q005",
+    "kategorija": "Smještaj",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/smjestaj; zagi.hr/o-nama; mail direktora, 9. 11. 2026. (kuhalo za vodu i aparat za kavu)",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Što je u sobi?",
+      "odgovor": "Svaka soba ima vlastitu kupaonicu s tušem i sušilom za kosu, LED TV sa satelitskim programima, radni stol, besplatan Wi-Fi, telefon s izravnim biranjem i utičnice od 220 V. U svakoj sobi su i kuhalo za vodu i aparat za kavu. Ljeti sobe hladi klimatizacija, a zimi su grijane. Sobe imaju „Smart room“ sustav i detektor dima, a posluga u sobu dostupna je na upit.",
+      "kljucne_rijeci": [
+        "oprema sobe",
+        "sadržaj sobe",
+        "klima u sobi",
+        "klima",
+        "klimatizacija",
+        "televizor",
+        "sušilo za kosu",
+        "kuhalo za vodu",
+        "aparat za kavu",
+        "kupaonica u sobi",
+        "tuš u sobi"
+      ]
+    },
+    "en": {
+      "pitanje": "What is in the room?",
+      "odgovor": "Every room has its own bathroom with a shower and hairdryer, an LED TV with satellite channels, a desk, free Wi-Fi, a direct-dial telephone and 220 V sockets. Every room also has a kettle and a coffee machine. Rooms are air-conditioned in summer and heated in winter. They have a “Smart room” system and a smoke detector, and room service is available on request.",
+      "kljucne_rijeci": [
+        "room amenities",
+        "room equipment",
+        "air conditioning",
+        "air conditioned room",
+        "television",
+        "TV",
+        "hairdryer",
+        "kettle",
+        "coffee machine",
+        "bathroom in the room",
+        "shower in the room"
+      ]
+    },
+    "pl": {
+      "pitanje": "Co znajduje się w pokoju?",
+      "odgovor": "Każdy pokój ma własną łazienkę z prysznicem i suszarką do włosów, telewizor LED z kanałami satelitarnymi, biurko, bezpłatne Wi-Fi, telefon z bezpośrednim wybieraniem numerów i gniazdka 220 V. W każdym pokoju są także czajnik i ekspres do kawy. Latem pokoje są klimatyzowane, a zimą ogrzewane. Pokoje mają system „Smart room” i czujnik dymu, a obsługa pokoju jest dostępna na życzenie.",
+      "kljucne_rijeci": [
+        "co jest w pokoju",
+        "wyposażenie pokoju",
+        "klimatyzacja",
+        "klimatyzacja w pokoju",
+        "telewizor",
+        "suszarka do włosów",
+        "czajnik",
+        "ekspres do kawy",
+        "łazienka w pokoju",
+        "prysznic w pokoju"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q006",
+    "kategorija": "Smještaj",
+    "status": "Potvrditi s hotelom",
+    "izvor": "booknow; zagi.hr/o-nama (doručak bez glutena)",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Je li doručak uključen u cijenu?",
+      "odgovor": "Prema ponudi na stranici za rezervacije, doručak (buffet) uključen je u cijenu smještaja. Hotel nudi i doručak bez glutena, a alergije i druge posebne potrebe najbolje je unaprijed javiti recepciji.",
+      "kljucne_rijeci": [
+        "doručak",
+        "doručak u cijeni",
+        "doručak uključen u cijenu sobe",
+        "doručak bez glutena",
+        "bez glutena",
+        "buffet doručak"
+      ]
+    },
+    "en": {
+      "pitanje": "Is breakfast included in the price?",
+      "odgovor": "According to the offer on the booking page, breakfast (buffet) is included in the price of accommodation. The hotel also offers a gluten-free breakfast. Allergies and other special requirements are best reported to reception in advance.",
+      "kljucne_rijeci": [
+        "breakfast",
+        "breakfast included",
+        "breakfast included in the room price",
+        "gluten-free breakfast",
+        "gluten free",
+        "buffet breakfast"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy śniadanie jest wliczone w cenę?",
+      "odgovor": "Zgodnie z ofertą na stronie rezerwacji śniadanie (bufet) jest wliczone w cenę noclegu. Hotel oferuje także śniadanie bezglutenowe, a alergie i inne szczególne potrzeby najlepiej zgłosić wcześniej w recepcji.",
+      "kljucne_rijeci": [
+        "śniadanie",
+        "śniadanie w cenie",
+        "śniadanie wliczone w cenę pokoju",
+        "śniadanie bezglutenowe",
+        "bez glutenu",
+        "bufet śniadaniowy"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q007",
+    "kategorija": "Smještaj",
+    "status": "Potvrditi s hotelom",
+    "izvor": "booknow",
+    "datum_provjere": "2026-12-07",
+    "gumb_rezervacija": true,
+    "hr": {
+      "pitanje": "Kolika je cijena sobe?",
+      "odgovor": "Cijena ovisi o vrsti sobe, datumu i tarifi. Aktualne cijene i slobodne termine najlakše ćete provjeriti putem gumba „Rezerviraj“ na stranici hotela, a recepcija vam je na raspolaganju i na +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "cijena",
+        "cjenik",
+        "cijena noćenja",
+        "cijena dvokrevetne sobe",
+        "cijena apartmana",
+        "cijena smještaja",
+        "koliko košta soba",
+        "koliko košta noćenje",
+        "slobodne sobe",
+        "slobodna soba",
+        "slobodni termini",
+        "dostupnost sobe",
+        "popust"
+      ]
+    },
+    "en": {
+      "pitanje": "How much does a room cost?",
+      "odgovor": "The price depends on the room type, date and rate. The easiest way to check current prices and availability is the “Book now” button on the hotel website. Reception is also available on +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "price",
+        "prices",
+        "room price",
+        "price per night",
+        "price of a double room",
+        "apartment price",
+        "cost of a night",
+        "room rates",
+        "free rooms",
+        "vacancies",
+        "rooms available",
+        "availability",
+        "discount"
+      ]
+    },
+    "pl": {
+      "pitanje": "Ile kosztuje pokój?",
+      "odgovor": "Cena zależy od rodzaju pokoju, terminu i taryfy. Aktualne ceny i wolne terminy najłatwiej sprawdzić za pomocą przycisku „Zarezerwuj” na stronie hotelu. Recepcja jest też dostępna pod numerem +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "cena",
+        "cennik",
+        "cena pokoju",
+        "cena noclegu",
+        "cena pokoju dwuosobowego",
+        "cena apartamentu",
+        "koszt noclegu",
+        "wolne pokoje",
+        "wolny pokój",
+        "wolne terminy",
+        "dostępność pokoi",
+        "zniżka"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q008",
+    "kategorija": "Rezervacije",
+    "status": "Potvrđeno",
+    "izvor": "booknow",
+    "datum_provjere": "2026-12-07",
+    "gumb_rezervacija": true,
+    "hr": {
+      "pitanje": "Kako mogu rezervirati smještaj?",
+      "odgovor": "Smještaj možete rezervirati putem gumba „Rezerviraj“ na stranici hotela ili telefonom na recepciji: +385 99 234 8086. Ovdje u razgovoru rezervaciju nažalost ne mogu primiti, ali rado ću vam pomoći s drugim pitanjima.",
+      "kljucne_rijeci": [
+        "rezervacija",
+        "rezervacija sobe",
+        "rezervirati sobu",
+        "rezervirati noćenje",
+        "booking"
+      ]
+    },
+    "en": {
+      "pitanje": "How can I book accommodation?",
+      "odgovor": "You can book accommodation using the “Book now” button on the hotel website or by calling reception on +385 99 234 8086. Unfortunately, I cannot take bookings here in the chat, but I am happy to help with other questions.",
+      "kljucne_rijeci": [
+        "booking",
+        "reservation",
+        "book a room",
+        "reserve a room",
+        "room reservation",
+        "book a night"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jak mogę zarezerwować nocleg?",
+      "odgovor": "Nocleg można zarezerwować za pomocą przycisku „Zarezerwuj” na stronie hotelu lub telefonicznie w recepcji: +385 99 234 8086. Niestety tutaj, na czacie, nie mogę przyjąć rezerwacji, ale chętnie pomogę w innych sprawach.",
+      "kljucne_rijeci": [
+        "rezerwacja",
+        "rezerwacja pokoju",
+        "zarezerwować pokój",
+        "rezerwacja noclegu",
+        "booking"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q009",
+    "kategorija": "Rezervacije",
+    "status": "Potvrditi s hotelom",
+    "izvor": "različiti izvori",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "U koliko sati je prijava, a u koliko odjava?",
+      "odgovor": "Točno vrijeme prijave i odjave potvrdit će vam recepcija na +385 99 234 8086. Ako stižete kasnije, molimo vas da to javite unaprijed.",
+      "kljucne_rijeci": [
+        "check-in",
+        "check-out",
+        "prijava",
+        "odjava",
+        "vrijeme prijave",
+        "kasni dolazak",
+        "ulazak u sobu",
+        "napustiti sobu"
+      ]
+    },
+    "en": {
+      "pitanje": "What time is check-in and check-out?",
+      "odgovor": "Reception will confirm the exact check-in and check-out times on +385 99 234 8086. If you are arriving late, please let them know in advance.",
+      "kljucne_rijeci": [
+        "check-in",
+        "check-out",
+        "late arrival",
+        "late check-in",
+        "early check-in",
+        "leave the room"
+      ]
+    },
+    "pl": {
+      "pitanje": "O której godzinie jest zameldowanie, a o której wymeldowanie?",
+      "odgovor": "Dokładne godziny zameldowania i wymeldowania potwierdzi recepcja pod numerem +385 99 234 8086. W przypadku późniejszego przyjazdu prosimy o wcześniejszą informację.",
+      "kljucne_rijeci": [
+        "check-in",
+        "check-out",
+        "zameldowanie",
+        "wymeldowanie",
+        "doba hotelowa",
+        "późny przyjazd"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q010",
+    "kategorija": "Rezervacije",
+    "status": "Potvrditi s hotelom",
+    "izvor": "javne baze (booking portali)",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Mogu li dovesti kućnog ljubimca?",
+      "odgovor": "Ako želite doći s kućnim ljubimcem, javite se unaprijed recepciji (+385 99 234 8086). Ondje ćete saznati uvjete i iznos eventualne doplate.",
+      "kljucne_rijeci": [
+        "pas",
+        "psa",
+        "psom",
+        "psi",
+        "mačka",
+        "ljubimci",
+        "kućni ljubimci",
+        "životinje",
+        "doplata za psa",
+        "cijena za psa"
+      ]
+    },
+    "en": {
+      "pitanje": "Can I bring a pet?",
+      "odgovor": "If you would like to come with a pet, please contact reception in advance (+385 99 234 8086). They will tell you the conditions and the amount of any surcharge.",
+      "kljucne_rijeci": [
+        "pet",
+        "pets",
+        "dog",
+        "dogs",
+        "cat",
+        "animals",
+        "pet friendly",
+        "dog surcharge",
+        "price for a dog"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy mogę przyjechać ze zwierzęciem?",
+      "odgovor": "Jeśli chcą Państwo przyjechać ze zwierzęciem, prosimy o wcześniejszy kontakt z recepcją (+385 99 234 8086). Tam uzyskają Państwo informacje o warunkach i wysokości ewentualnej dopłaty.",
+      "kljucne_rijeci": [
+        "pies",
+        "psa",
+        "psem",
+        "psy",
+        "kot",
+        "kotem",
+        "zwierzęta",
+        "zwierzę domowe",
+        "dopłata za psa",
+        "cena za psa"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q011",
+    "kategorija": "Usluge",
+    "status": "Potvrditi s hotelom",
+    "izvor": "nije potvrđeno na zagi.hr",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Imate li punionicu za električna vozila?",
+      "odgovor": "Podatke o punjenju električnih vozila i dostupnosti punionice dobit ćete na recepciji: +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "punionica",
+        "električni auto",
+        "električni automobil",
+        "punjenje automobila",
+        "punjač za auto"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you have a charging station for electric vehicles?",
+      "odgovor": "For details about electric vehicle charging and the availability of a charging station, please contact reception on +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "EV charger",
+        "EV charging",
+        "electric car",
+        "charging station",
+        "charge a car",
+        "Tesla"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy mają Państwo stację ładowania pojazdów elektrycznych?",
+      "odgovor": "Informacje o ładowaniu pojazdów elektrycznych i dostępności stacji ładowania uzyskają Państwo w recepcji: +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "ładowarka",
+        "stacja ładowania",
+        "samochód elektryczny",
+        "auto elektryczne",
+        "ładowanie samochodu"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q012",
+    "kategorija": "Usluge",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kongresna-dvorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Imate li najam bicikala?",
+      "odgovor": "Da, hotel nudi najam bicikala, uz lokalnog vodiča ili bez njega. Detalje i termine dogovorit ćete s recepcijom.",
+      "kljucne_rijeci": [
+        "bicikl",
+        "bicikli",
+        "najam bicikla",
+        "iznajmiti bicikl",
+        "biciklizam",
+        "vodič za bicikle"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you rent bicycles?",
+      "odgovor": "Yes, the hotel offers bicycle hire, with or without a local guide. You can arrange the details and times with reception.",
+      "kljucne_rijeci": [
+        "bike",
+        "bikes",
+        "bicycle",
+        "bike rental",
+        "bike hire",
+        "cycling"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy można wypożyczyć rowery?",
+      "odgovor": "Tak, hotel oferuje wypożyczenie rowerów, z lokalnym przewodnikiem lub bez niego. Szczegóły i terminy można ustalić z recepcją.",
+      "kljucne_rijeci": [
+        "rower",
+        "rowery",
+        "wypożyczalnia rowerów",
+        "wynajem rowerów",
+        "wycieczka rowerowa"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q013",
+    "kategorija": "Usluge",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/smjestaj",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Imate li besplatan Wi-Fi?",
+      "odgovor": "Da, Wi-Fi je besplatan i dostupan u sobama i u cijelom objektu.",
+      "kljucne_rijeci": [
+        "wifi",
+        "internet",
+        "bežični internet",
+        "internet u sobi"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you have free Wi-Fi?",
+      "odgovor": "Yes, Wi-Fi is free and available in the rooms and throughout the property.",
+      "kljucne_rijeci": [
+        "wifi",
+        "internet",
+        "wireless internet",
+        "internet in the room"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy mają Państwo bezpłatne Wi-Fi?",
+      "odgovor": "Tak, Wi-Fi jest bezpłatne i dostępne w pokojach oraz w całym obiekcie.",
+      "kljucne_rijeci": [
+        "wifi",
+        "internet",
+        "internet bezprzewodowy",
+        "internet w pokoju"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q014",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Što sadrži wellness centar?",
+      "odgovor": "Novootvoreni wellness centar ima bio saunu, infra saunu sa zidom od himalajske soli, finsku saunu, whirlpool sa zračnom i vodenom masažom, grijane klupe, relax zonu, ledenu fontanu, vital corner i tuševe za osvježenje.",
+      "kljucne_rijeci": [
+        "wellness",
+        "wellness centar",
+        "sadržaj wellnessa",
+        "whirlpool",
+        "jacuzzi",
+        "spa",
+        "saune",
+        "ledena fontana",
+        "relax zona"
+      ]
+    },
+    "en": {
+      "pitanje": "What does the wellness centre include?",
+      "odgovor": "The newly opened wellness centre has a bio sauna, an infrared sauna with a Himalayan salt wall, a Finnish sauna, a whirlpool with air and water massage, heated benches, a relax zone, an ice fountain, a vital corner and refreshing showers.",
+      "kljucne_rijeci": [
+        "wellness",
+        "wellness centre",
+        "wellness center",
+        "wellness facilities",
+        "whirlpool",
+        "jacuzzi",
+        "hot tub",
+        "spa",
+        "saunas",
+        "ice fountain",
+        "relax zone"
+      ]
+    },
+    "pl": {
+      "pitanje": "Co oferuje centrum wellness?",
+      "odgovor": "Nowo otwarte centrum wellness ma saunę bio, saunę na podczerwień ze ścianą z soli himalajskiej, saunę fińską, whirlpool z masażem powietrznym i wodnym, podgrzewane ławki, strefę relaksu, fontannę lodową, vital corner i prysznice orzeźwiające.",
+      "kljucne_rijeci": [
+        "wellness",
+        "centrum wellness",
+        "atrakcje wellness",
+        "whirlpool",
+        "jacuzzi",
+        "spa",
+        "sauny",
+        "fontanna lodowa",
+        "strefa relaksu"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q015",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kakvo je radno vrijeme wellnessa?",
+      "odgovor": "Wellness radi od ponedjeljka do četvrtka od 11:00 do 22:00, petkom od 11:00 do 23:00, subotom od 10:00 do 23:00, a nedjeljom od 10:00 do 21:00. Preporučujemo da termin rezervirate unaprijed.",
+      "kljucne_rijeci": [
+        "radno vrijeme wellness",
+        "do kada radi wellness",
+        "wellness otvoren",
+        "sauna otvorena",
+        "wellness nedjeljom",
+        "wellness subotom",
+        "wellness petkom"
+      ]
+    },
+    "en": {
+      "pitanje": "What are the wellness opening hours?",
+      "odgovor": "The wellness centre is open Monday to Thursday from 11:00 to 22:00, Friday from 11:00 to 23:00, Saturday from 10:00 to 23:00 and Sunday from 10:00 to 21:00. We recommend booking your slot in advance.",
+      "kljucne_rijeci": [
+        "wellness open",
+        "wellness hours",
+        "spa opening hours",
+        "sauna open",
+        "wellness close",
+        "wellness Sunday",
+        "wellness Saturday",
+        "wellness Friday"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jakie są godziny otwarcia wellness?",
+      "odgovor": "Wellness jest czynne od poniedziałku do czwartku w godz. 11:00–22:00, w piątek 11:00–23:00, w sobotę 10:00–23:00, a w niedzielę 10:00–21:00. Zalecamy wcześniejszą rezerwację terminu.",
+      "kljucne_rijeci": [
+        "godziny wellness",
+        "wellness otwarte",
+        "wellness czynne",
+        "do której czynne wellness",
+        "sauna czynna",
+        "wellness w niedzielę",
+        "wellness w sobotę",
+        "wellness w piątek"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q016",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Koje wellness pakete imate?",
+      "odgovor": "Hotel nudi wellness pakete s noćenjem, vikend pakete, „Private SPA“, pakete „Girls wanna relax“ te pakete za vanjske goste. Aktualni sadržaj paketa i cijene potvrdit će vam recepcija: +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "wellness paketi",
+        "paketi",
+        "cijena wellnessa",
+        "koliko košta wellness",
+        "koliko košta sauna",
+        "private spa",
+        "girls wanna relax",
+        "vikend paket"
+      ]
+    },
+    "en": {
+      "pitanje": "What wellness packages do you have?",
+      "odgovor": "The hotel offers wellness packages with an overnight stay, weekend packages, “Private SPA”, “Girls wanna relax” packages and packages for non-resident guests. Reception will confirm the current contents and prices: +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "wellness packages",
+        "packages",
+        "wellness price",
+        "wellness cost",
+        "sauna cost",
+        "spa price",
+        "private spa",
+        "girls wanna relax",
+        "weekend package"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jakie pakiety wellness są dostępne?",
+      "odgovor": "Hotel oferuje pakiety wellness z noclegiem, pakiety weekendowe, „Private SPA”, pakiety „Girls wanna relax” oraz pakiety dla gości z zewnątrz. Aktualną zawartość pakietów i ceny potwierdzi recepcja: +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "pakiety wellness",
+        "pakiety",
+        "cena wellness",
+        "kosztuje wellness",
+        "kosztuje sauna",
+        "private spa",
+        "girls wanna relax",
+        "pakiet weekendowy"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q017",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Mogu li koristiti wellness ako nisam gost hotela?",
+      "odgovor": "Da, postoje paketi namijenjeni vanjskim gostima. Za informacije i rezervaciju termina pišite na recepcija@zagi.hr ili nazovite +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "wellness za vanjske goste",
+        "vanjski gosti",
+        "wellness bez noćenja",
+        "samo wellness",
+        "nisam gost hotela"
+      ]
+    },
+    "en": {
+      "pitanje": "Can I use the wellness centre if I am not staying at the hotel?",
+      "odgovor": "Yes, there are packages for non-resident guests. For information and to book a slot, write to recepcija@zagi.hr or call +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "wellness for non-residents",
+        "non-resident guests",
+        "external guests",
+        "wellness without staying",
+        "wellness day visit",
+        "only wellness"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy mogę korzystać z wellness, jeśli nie jestem gościem hotelu?",
+      "odgovor": "Tak, są pakiety przeznaczone dla gości z zewnątrz. Aby uzyskać informacje i zarezerwować termin, prosimy pisać na recepcija@zagi.hr lub dzwonić pod numer +385 99 234 8086.",
+      "kljucne_rijeci": [
+        "wellness dla gości z zewnątrz",
+        "goście z zewnątrz",
+        "wellness bez noclegu",
+        "tylko wellness"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q018",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kako rezervirati termin u wellnessu?",
+      "odgovor": "Termin možete rezervirati e-mailom na recepcija@zagi.hr ili telefonom na +385 99 234 8086 ili +385 49 284 666.",
+      "kljucne_rijeci": [
+        "rezervacija wellnessa",
+        "rezervirati wellness",
+        "termin wellness",
+        "rezervirati saunu",
+        "termin za saunu"
+      ]
+    },
+    "en": {
+      "pitanje": "How do I book a wellness slot?",
+      "odgovor": "You can book a slot by email at recepcija@zagi.hr or by phone on +385 99 234 8086 or +385 49 284 666.",
+      "kljucne_rijeci": [
+        "book wellness",
+        "wellness booking",
+        "wellness reservation",
+        "reserve wellness",
+        "book sauna",
+        "sauna appointment"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jak zarezerwować termin w wellness?",
+      "odgovor": "Termin można zarezerwować e-mailowo: recepcija@zagi.hr lub telefonicznie pod numerem +385 99 234 8086 albo +385 49 284 666.",
+      "kljucne_rijeci": [
+        "rezerwacja wellness",
+        "zarezerwować wellness",
+        "termin wellness",
+        "rezerwacja sauny",
+        "zarezerwować saunę"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q019",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Što je infra sauna sa zidom od himalajske soli?",
+      "odgovor": "U infra sauni infracrveni grijači zagrijavaju manji prostor, a toplina nježno prodire duboko u tkivo. Zid od himalajske soli obogaćuje zrak negativnim ionima soli. Ova se sauna preporučuje za opuštanje; ako imate zdravstvenih tegoba, prije korištenja se posavjetujte s liječnikom.",
+      "kljucne_rijeci": [
+        "infra sauna",
+        "infracrvena sauna",
+        "himalajska sol",
+        "slana soba",
+        "sauna i zdravlje"
+      ]
+    },
+    "en": {
+      "pitanje": "What is the infrared sauna with a Himalayan salt wall?",
+      "odgovor": "In the infrared sauna, infrared heaters warm a smaller space and the heat gently penetrates deep into the tissue. The Himalayan salt wall enriches the air with negative salt ions. This sauna is recommended for relaxation; if you have any health problems, consult a doctor before using it.",
+      "kljucne_rijeci": [
+        "infrared sauna",
+        "infra sauna",
+        "himalayan salt",
+        "salt wall",
+        "salt room",
+        "sauna and health"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czym jest sauna na podczerwień ze ścianą z soli himalajskiej?",
+      "odgovor": "W saunie na podczerwień promienniki ogrzewają mniejszą przestrzeń, a ciepło delikatnie przenika w głąb tkanek. Ściana z soli himalajskiej wzbogaca powietrze ujemnymi jonami soli. Sauna ta jest polecana dla relaksu; w przypadku dolegliwości zdrowotnych przed skorzystaniem należy skonsultować się z lekarzem.",
+      "kljucne_rijeci": [
+        "sauna na podczerwień",
+        "sauna infra",
+        "sól himalajska",
+        "ściana solna",
+        "sauna a zdrowie"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q020",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/wellness-centar",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Po čemu se razlikuju bio sauna i finska sauna?",
+      "odgovor": "Bio sauna ima ugodniju temperaturu i umjerenu vlažnost, a para se oplemenjuje eteričnim uljima, pa se u njoj preporučuje duboko i umjereno disanje. Finska sauna je suha i toplija. Odlična je za opuštanje mišića, a uz hladan tuš nakon saune i za osvježenje.",
+      "kljucne_rijeci": [
+        "bio sauna",
+        "finska sauna",
+        "razlika između sauna",
+        "razlika bio i finska"
+      ]
+    },
+    "en": {
+      "pitanje": "What is the difference between the bio sauna and the Finnish sauna?",
+      "odgovor": "The bio sauna has a milder temperature and moderate humidity, and the steam is enriched with essential oils, so deep, moderate breathing is recommended. The Finnish sauna is dry and hotter. It is excellent for relaxing the muscles and, with a cold shower afterwards, for refreshment.",
+      "kljucne_rijeci": [
+        "bio sauna",
+        "finnish sauna",
+        "difference between saunas"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czym różni się sauna bio od sauny fińskiej?",
+      "odgovor": "Sauna bio ma przyjemniejszą temperaturę i umiarkowaną wilgotność, a para jest wzbogacona olejkami eterycznymi, dlatego zaleca się w niej głębokie i spokojne oddychanie. Sauna fińska jest sucha i gorętsza. Doskonale rozluźnia mięśnie, a w połączeniu z zimnym prysznicem po saunie także orzeźwia.",
+      "kljucne_rijeci": [
+        "sauna bio",
+        "sauna fińska",
+        "różnica między saunami"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q021",
+    "kategorija": "Wellness",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/smjestaj; zagi.hr/kongresna-dvorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Imate li bazen ili toplice u blizini?",
+      "odgovor": "Wellness paket sa smještajem uključuje neograničeno korištenje bazena u obližnjim toplicama. Stubičke Toplice udaljene su od Oroslavja oko 2 km.",
+      "kljucne_rijeci": [
+        "bazen",
+        "bazeni",
+        "toplice",
+        "kupanje",
+        "Stubičke Toplice"
+      ]
+    },
+    "en": {
+      "pitanje": "Is there a pool or a thermal spa nearby?",
+      "odgovor": "The wellness package with accommodation includes unlimited use of the pools at the nearby thermal spa. Stubičke Toplice is about 2 km from Oroslavje.",
+      "kljucne_rijeci": [
+        "pool",
+        "swimming pool",
+        "swimming",
+        "thermal spa",
+        "thermal baths",
+        "Stubičke Toplice"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy w pobliżu jest basen lub termy?",
+      "odgovor": "Pakiet wellness z noclegiem obejmuje nieograniczone korzystanie z basenów w pobliskich termach. Stubičke Toplice są oddalone od Oroslavja o około 2 km.",
+      "kljucne_rijeci": [
+        "basen",
+        "baseny",
+        "termy",
+        "pływanie",
+        "Stubičke Toplice"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q022",
+    "kategorija": "Restoran",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/o-nama",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Što nudi hotelski restoran?",
+      "odgovor": "Hotel ima à la carte restoran s 220 mjesta, u kojem se poslužuju domaći i internacionalni specijaliteti uz izbor pića i domaćih vina. Od zagorskih jela posebno se ističu zagorska juha, zagorski štrukli i bučnica.",
+      "kljucne_rijeci": [
+        "restoran",
+        "hrana",
+        "zagorska jela",
+        "štrukli",
+        "domaća jela",
+        "ručak",
+        "večera",
+        "vino",
+        "domaća vina",
+        "a la carte"
+      ]
+    },
+    "en": {
+      "pitanje": "What does the hotel restaurant offer?",
+      "odgovor": "The hotel has an à la carte restaurant with 220 seats, serving local and international specialities with a choice of drinks and local wines. Among the Zagorje dishes, the highlights are Zagorje soup, Zagorje štrukli and bučnica (pumpkin strudel).",
+      "kljucne_rijeci": [
+        "restaurant",
+        "food",
+        "local food",
+        "local dishes",
+        "štrukli",
+        "lunch",
+        "dinner",
+        "wine",
+        "a la carte"
+      ]
+    },
+    "pl": {
+      "pitanje": "Co oferuje restauracja hotelowa?",
+      "odgovor": "Hotel ma restaurację à la carte z 220 miejscami, w której serwowane są specjały kuchni lokalnej i międzynarodowej oraz wybór napojów i lokalnych win. Wśród dań regionu Zagorje szczególnie wyróżniają się zupa zagorska, zagorskie štrukli i bučnica (strudel z dynią).",
+      "kljucne_rijeci": [
+        "restauracja",
+        "jedzenie",
+        "dania regionalne",
+        "lokalne dania",
+        "štrukli",
+        "obiad",
+        "kolacja",
+        "wino",
+        "a la carte"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q023",
+    "kategorija": "Restoran",
+    "status": "Potvrditi s hotelom",
+    "izvor": "zagi.hr/nedjeljni-rucak; ponude restorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Imate li nedjeljni švedski stol?",
+      "odgovor": "Da. Nedjeljni ručak „Švedski stol“ vratio se u ponudu 20. 9. 2026. i održava se sezonski, a ponuda se mijenja. Aktualne dane, vrijeme i cijenu provjerite u restoranu: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "švedski stol",
+        "nedjeljni ručak",
+        "ručak nedjeljom",
+        "cijena švedskog stola",
+        "koliko košta švedski stol",
+        "koliko košta nedjeljni ručak"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you have a Sunday buffet?",
+      "odgovor": "Yes. The Sunday buffet lunch returned to the menu on 20 September 2026. It is seasonal and the selection changes. Please check the current days, times and price with the restaurant: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "sunday lunch",
+        "sunday buffet",
+        "buffet lunch",
+        "buffet",
+        "buffet price",
+        "buffet cost",
+        "sunday lunch cost"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy w niedzielę jest szwedzki stół?",
+      "odgovor": "Tak. Niedzielny obiad w formie szwedzkiego stołu wrócił do oferty 20 września 2026 r. Odbywa się sezonowo, a oferta się zmienia. Aktualne dni, godziny i cenę prosimy sprawdzić w restauracji: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "szwedzki stół",
+        "niedzielny obiad",
+        "obiad w niedzielę",
+        "cena szwedzkiego stołu",
+        "kosztuje szwedzki stół",
+        "kosztuje niedzielny obiad"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q024",
+    "kategorija": "Restoran",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kontakt",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kako rezervirati stol?",
+      "odgovor": "Stol možete rezervirati telefonom na +385 99 228 3919 (restoran) ili +385 49 284 666. Za veće grupe i nedjeljni ručak preporučujemo rezervaciju unaprijed.",
+      "kljucne_rijeci": [
+        "rezervacija stola",
+        "rezervirati stol",
+        "stol za večeru",
+        "stol za ručak",
+        "rezervacija restorana"
+      ]
+    },
+    "en": {
+      "pitanje": "How do I reserve a table?",
+      "odgovor": "You can reserve a table by phone on +385 99 228 3919 (restaurant) or +385 49 284 666. We recommend booking in advance for larger groups and Sunday lunch.",
+      "kljucne_rijeci": [
+        "table reservation",
+        "book a table",
+        "table for dinner",
+        "table for lunch",
+        "restaurant reservation",
+        "restaurant booking"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jak zarezerwować stolik?",
+      "odgovor": "Stolik można zarezerwować telefonicznie pod numerem +385 99 228 3919 (restauracja) lub +385 49 284 666. W przypadku większych grup i niedzielnego obiadu zalecamy wcześniejszą rezerwację.",
+      "kljucne_rijeci": [
+        "rezerwacja stolika",
+        "stolik na kolację",
+        "stolik na obiad",
+        "rezerwacja w restauracji"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q025",
+    "kategorija": "Restoran",
+    "status": "Potvrditi s hotelom",
+    "izvor": "nije na zagi.hr",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Koje je radno vrijeme restorana?",
+      "odgovor": "Radno vrijeme restorana može se mijenjati ovisno o sezoni i danu u tjednu, pa ga je najbolje provjeriti telefonom: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "radno vrijeme restoran",
+        "restoran otvoren",
+        "do kada radi restoran",
+        "kada radi restoran",
+        "radi li restoran",
+        "kuhinja radi"
+      ]
+    },
+    "en": {
+      "pitanje": "What are the restaurant opening hours?",
+      "odgovor": "The restaurant opening hours may vary by season and day of the week, so it is best to check by phone: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "restaurant open",
+        "restaurant hours",
+        "restaurant close",
+        "kitchen open"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jakie są godziny otwarcia restauracji?",
+      "odgovor": "Godziny otwarcia restauracji mogą się zmieniać w zależności od sezonu i dnia tygodnia, dlatego najlepiej sprawdzić je telefonicznie: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "restauracja otwarta",
+        "restauracja czynna",
+        "godziny restauracji",
+        "do której czynna restauracja",
+        "kuchnia czynna"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q026",
+    "kategorija": "Restoran",
+    "status": "Potvrđeno",
+    "izvor": "mail direktora, 9. 11. 2026.",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Organizirate li proslave i catering?",
+      "odgovor": "Da, hotel organizira proslave i svečanosti: krizme, pričesti, krštenja, rođendane i obljetnice, kao i poslovne ručkove i domjenke. Nudi i catering za vanjske događaje, u restoranu, na terasi ili na vašoj lokaciji u Zagorju. Za ponudu po mjeri javite se restoranu: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "proslava",
+        "proslave",
+        "krštenje",
+        "krizma",
+        "pričest",
+        "rođendan",
+        "obljetnica",
+        "catering",
+        "domjenak",
+        "svečanost"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you organise celebrations and catering?",
+      "odgovor": "Yes, the hotel organises celebrations and special occasions: confirmations, first communions, christenings, birthdays and anniversaries, as well as business lunches and receptions. It also offers catering for external events, in the restaurant, on the terrace or at your venue in Zagorje. For a tailored offer, contact the restaurant: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "celebration",
+        "party",
+        "christening",
+        "baptism",
+        "confirmation party",
+        "communion",
+        "birthday",
+        "anniversary",
+        "catering"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy organizują Państwo przyjęcia i catering?",
+      "odgovor": "Tak, hotel organizuje przyjęcia i uroczystości: bierzmowania, komunie, chrzciny, urodziny i rocznice, a także obiady biznesowe i bankiety. Oferuje również catering na imprezy zewnętrzne: w restauracji, na tarasie lub w wybranym przez Państwa miejscu w regionie Zagorje. Aby otrzymać ofertę dopasowaną do potrzeb, prosimy o kontakt z restauracją: +385 99 228 3919.",
+      "kljucne_rijeci": [
+        "przyjęcie",
+        "uroczystość",
+        "chrzciny",
+        "bierzmowanie",
+        "komunia",
+        "urodziny",
+        "rocznica",
+        "catering",
+        "impreza"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q027",
+    "kategorija": "Kongresna dvorana",
+    "status": "Potvrditi s hotelom",
+    "izvor": "zagi.hr/kongresna-dvorana (55); zagi.hr/o-nama (60)",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Koliki je kapacitet kongresne dvorane?",
+      "odgovor": "Multifunkcionalna dvorana prima oko 55 do 60 osoba. Točan broj za raspored sjedenja koji vam odgovara hotel će potvrditi na upit.",
+      "kljucne_rijeci": [
+        "kapacitet dvorane",
+        "koliko osoba stane u dvoranu",
+        "veličina dvorane",
+        "kongresna dvorana",
+        "dvorana",
+        "konferencijska dvorana"
+      ]
+    },
+    "en": {
+      "pitanje": "What is the capacity of the conference hall?",
+      "odgovor": "The multifunctional hall holds around 55 to 60 people. The hotel will confirm the exact number for your preferred seating layout on request.",
+      "kljucne_rijeci": [
+        "hall capacity",
+        "people in the hall",
+        "size of the hall",
+        "conference hall",
+        "conference room",
+        "meeting room",
+        "hall"
+      ]
+    },
+    "pl": {
+      "pitanje": "Ile osób mieści sala konferencyjna?",
+      "odgovor": "Wielofunkcyjna sala mieści około 55–60 osób. Dokładną liczbę dla wybranego ustawienia miejsc hotel potwierdzi na zapytanie.",
+      "kljucne_rijeci": [
+        "pojemność sali",
+        "ile osób w sali",
+        "wielkość sali",
+        "sala konferencyjna",
+        "sala"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q028",
+    "kategorija": "Kongresna dvorana",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kongresna-dvorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kakva je oprema u dvorani?",
+      "odgovor": "Dvorana ima suvremenu audio-video opremu i Wi-Fi te prirodno svjetlo.",
+      "kljucne_rijeci": [
+        "oprema dvorane",
+        "projektor",
+        "projektor u dvorani",
+        "audio video oprema",
+        "ozvučenje"
+      ]
+    },
+    "en": {
+      "pitanje": "What equipment does the hall have?",
+      "odgovor": "The hall has modern audio-video equipment, Wi-Fi and natural light.",
+      "kljucne_rijeci": [
+        "hall equipment",
+        "conference equipment",
+        "projector",
+        "projector in the hall",
+        "audio video equipment",
+        "sound system"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jakie wyposażenie ma sala?",
+      "odgovor": "Sala ma nowoczesny sprzęt audio-wideo, Wi-Fi i naturalne światło.",
+      "kljucne_rijeci": [
+        "wyposażenie sali",
+        "projektor",
+        "projektor w sali",
+        "sprzęt audio wideo",
+        "nagłośnienie"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q029",
+    "kategorija": "Kongresna dvorana",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kongresna-dvorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Nudite li catering i smještaj za poslovne skupove?",
+      "odgovor": "Da. Ugostiteljski tim pobrinut će se za pauze za kavu, bankete, svečane večere i degustacije vina, a sudionici mogu odsjesti u hotelu. Wi-Fi i parking za sudionike su besplatni.",
+      "kljucne_rijeci": [
+        "poslovni skup",
+        "seminar",
+        "konferencija",
+        "kongres",
+        "teambuilding",
+        "pauza za kavu",
+        "banket",
+        "smještaj za sudionike"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you offer catering and accommodation for business events?",
+      "odgovor": "Yes. The catering team will take care of coffee breaks, banquets, gala dinners and wine tastings, and participants can stay at the hotel. Wi-Fi and parking are free for participants.",
+      "kljucne_rijeci": [
+        "business event",
+        "seminar",
+        "conference",
+        "congress",
+        "team building",
+        "teambuilding",
+        "coffee break",
+        "banquet",
+        "accommodation for participants"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy oferują Państwo catering i noclegi na spotkania biznesowe?",
+      "odgovor": "Tak. Zespół gastronomiczny zadba o przerwy kawowe, bankiety, uroczyste kolacje i degustacje win, a uczestnicy mogą zatrzymać się w hotelu. Wi-Fi i parking są dla uczestników bezpłatne.",
+      "kljucne_rijeci": [
+        "spotkanie biznesowe",
+        "seminarium",
+        "konferencja",
+        "kongres",
+        "teambuilding",
+        "przerwa kawowa",
+        "bankiet",
+        "noclegi dla uczestników"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q030",
+    "kategorija": "Kongresna dvorana",
+    "status": "Potvrditi s hotelom",
+    "izvor": "zagi.hr/kontakt",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Kako dobiti ponudu za dvoranu?",
+      "odgovor": "Pošaljite upit na recepcija@zagi.hr ili nazovite +385 99 234 8086. Navedite datum, broj osoba i vrstu događaja, a hotel će vam poslati ponudu.",
+      "kljucne_rijeci": [
+        "ponuda za dvoranu",
+        "cijena dvorane",
+        "koliko košta dvorana",
+        "najam dvorane",
+        "rezervacija dvorane",
+        "upit za dvoranu"
+      ]
+    },
+    "en": {
+      "pitanje": "How do I get a quote for the hall?",
+      "odgovor": "Send an enquiry to recepcija@zagi.hr or call +385 99 234 8086. State the date, number of people and type of event, and the hotel will send you a quote.",
+      "kljucne_rijeci": [
+        "hall quote",
+        "hall price",
+        "hall cost",
+        "conference hall price",
+        "rent the hall",
+        "hire the hall",
+        "book the hall"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jak otrzymać ofertę na salę?",
+      "odgovor": "Prosimy wysłać zapytanie na recepcija@zagi.hr lub zadzwonić pod numer +385 99 234 8086. Prosimy podać datę, liczbę osób i rodzaj wydarzenia, a hotel prześle ofertę.",
+      "kljucne_rijeci": [
+        "oferta na salę",
+        "cena sali",
+        "kosztuje sala",
+        "wynajem sali",
+        "rezerwacja sali",
+        "zapytanie o salę"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q031",
+    "kategorija": "Okolica",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kongresna-dvorana",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Što mogu posjetiti u blizini?",
+      "odgovor": "U blizini su Stubičke Toplice (oko 2 km), Sljeme te Hrvatsko zagorje sa svojom bogatom kulturom i prirodom. Okolicu možete istražiti i biciklom, jer hotel nudi najam bicikala. Više prijedloga naći ćete na turističkoj stranici Zagorja.",
+      "kljucne_rijeci": [
+        "izleti",
+        "znamenitosti",
+        "okolica",
+        "što vidjeti",
+        "što posjetiti u okolici",
+        "Sljeme",
+        "Zagorje"
+      ]
+    },
+    "en": {
+      "pitanje": "What can I visit nearby?",
+      "odgovor": "Nearby are Stubičke Toplice (about 2 km), Sljeme and the Hrvatsko zagorje region with its rich culture and nature. You can also explore the area by bike, as the hotel offers bicycle hire. You will find more suggestions on the Zagorje tourism website.",
+      "kljucne_rijeci": [
+        "trips",
+        "sights",
+        "sightseeing",
+        "attractions",
+        "things to see",
+        "things to do",
+        "surroundings",
+        "Sljeme",
+        "Zagorje"
+      ]
+    },
+    "pl": {
+      "pitanje": "Co można zwiedzić w okolicy?",
+      "odgovor": "W pobliżu są Stubičke Toplice (około 2 km), Sljeme oraz region Hrvatsko zagorje z bogatą kulturą i przyrodą. Okolicę można też poznawać na rowerze, ponieważ hotel oferuje wypożyczenie rowerów. Więcej propozycji znajdą Państwo na stronie turystycznej regionu Zagorje.",
+      "kljucne_rijeci": [
+        "wycieczki",
+        "atrakcje",
+        "zabytki",
+        "okolica",
+        "co zobaczyć",
+        "zwiedzanie",
+        "Sljeme",
+        "Zagorje"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q032",
+    "kategorija": "Općenito",
+    "status": "Potvrđeno",
+    "izvor": "pravilo chatbota",
+    "datum_provjere": "2026-12-07",
+    "gumb_rezervacija": true,
+    "hr": {
+      "pitanje": "Možete li mi sami napraviti rezervaciju ili poslati ponudu?",
+      "odgovor": "To nažalost ne mogu učiniti ovdje u razgovoru, ali rado ću vas uputiti. Smještaj možete rezervirati putem gumba „Rezerviraj“ na stranici, a za sve ostalo obratite se recepciji: +385 99 234 8086 ili recepcija@zagi.hr.",
+      "kljucne_rijeci": [
+        "rezerviraj mi sobu",
+        "napravi rezervaciju",
+        "pošalji mi ponudu",
+        "potvrdi rezervaciju"
+      ]
+    },
+    "en": {
+      "pitanje": "Can you make a booking for me or send me an offer?",
+      "odgovor": "Unfortunately, I cannot do that here in the chat, but I am happy to point you in the right direction. You can book accommodation using the “Book now” button on the website. For everything else, contact reception: +385 99 234 8086 or recepcija@zagi.hr.",
+      "kljucne_rijeci": [
+        "make a booking",
+        "make a reservation for me",
+        "send me an offer",
+        "confirm my booking"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy możesz dokonać rezerwacji za mnie lub wysłać ofertę?",
+      "odgovor": "Niestety nie mogę tego zrobić tutaj, na czacie, ale chętnie wskażę, gdzie to załatwić. Nocleg można zarezerwować za pomocą przycisku „Zarezerwuj” na stronie, a w pozostałych sprawach prosimy o kontakt z recepcją: +385 99 234 8086 lub recepcija@zagi.hr.",
+      "kljucne_rijeci": [
+        "zrób rezerwację",
+        "zarezerwuj mi pokój",
+        "wyślij mi ofertę",
+        "potwierdź rezerwację"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q033",
+    "kategorija": "Općenito",
+    "status": "Potvrđeno",
+    "izvor": "pravilo chatbota",
+    "datum_provjere": "2026-12-07",
+    "hr": {
+      "pitanje": "Pitanje na koje chatbot nema odgovor",
+      "odgovor": "O tome nažalost nemam pouzdanu informaciju. Najbolje je da nazovete recepciju na +385 99 234 8086 ili pošaljete e-mail na recepcija@zagi.hr, gdje će vam rado pomoći.",
+      "kljucne_rijeci": []
+    },
+    "en": {
+      "pitanje": "A question the chatbot cannot answer",
+      "odgovor": "Unfortunately, I do not have reliable information about that. It is best to call reception on +385 99 234 8086 or send an email to recepcija@zagi.hr, where they will be happy to help.",
+      "kljucne_rijeci": []
+    },
+    "pl": {
+      "pitanje": "Pytanie, na które chatbot nie zna odpowiedzi",
+      "odgovor": "Niestety nie mam na ten temat pewnych informacji. Najlepiej zadzwonić do recepcji pod numer +385 99 234 8086 lub wysłać e-mail na adres recepcija@zagi.hr, gdzie chętnie Państwu pomogą.",
+      "kljucne_rijeci": []
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q034",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Gdje se nalazi jelovnik i je li dostupan kao PDF ili na stranici?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "jelovnik",
+        "meni",
+        "jelovnik restorana",
+        "jelovnik PDF",
+        "cijene u restoranu",
+        "vegetarijanska jela",
+        "veganska jela"
+      ]
+    },
+    "en": {
+      "pitanje": "Where can I find the menu, and is it available as a PDF or on the website?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "menu",
+        "restaurant menu",
+        "menu PDF",
+        "restaurant prices",
+        "vegetarian dishes",
+        "vegan dishes"
+      ]
+    },
+    "pl": {
+      "pitanje": "Gdzie znajdę menu i czy jest dostępne w formacie PDF lub na stronie?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "menu",
+        "menu restauracji",
+        "jadłospis",
+        "menu PDF",
+        "ceny w restauracji",
+        "dania wegetariańskie",
+        "dania wegańskie"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q035",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Radi li recepcija 24 sata? Ako ne, u koje je vrijeme zatvorena?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "radno vrijeme recepcije",
+        "recepcija noću",
+        "recepcija 24 sata",
+        "recepcija otvorena",
+        "kada radi recepcija"
+      ]
+    },
+    "en": {
+      "pitanje": "Is reception open 24 hours? If not, when is it closed?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "reception hours",
+        "reception open",
+        "reception at night",
+        "24 hour reception"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy recepcja jest czynna całą dobę? Jeśli nie, w jakich godzinach jest zamknięta?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "godziny recepcji",
+        "recepcja czynna",
+        "recepcja w nocy",
+        "recepcja całodobowa"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q036",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Koji su uvjeti otkazivanja i izmjene rezervacije?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "otkazivanje",
+        "otkazati rezervaciju",
+        "otkaz rezervacije",
+        "storno",
+        "promijeniti rezervaciju",
+        "promjena datuma",
+        "povrat novca"
+      ]
+    },
+    "en": {
+      "pitanje": "What are the terms for cancelling or changing a booking?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "cancellation",
+        "cancel booking",
+        "cancel reservation",
+        "cancellation policy",
+        "change booking",
+        "change dates",
+        "refund"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jakie są warunki anulowania i zmiany rezerwacji?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "anulowanie",
+        "anulować rezerwację",
+        "odwołać rezerwację",
+        "zmiana rezerwacji",
+        "zmiana terminu",
+        "zwrot pieniędzy"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q037",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Koje načine plaćanja hotel prihvaća (gotovina, kartice, virman)?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "plaćanje",
+        "platiti karticom",
+        "kartica",
+        "kreditna kartica",
+        "gotovina",
+        "virman"
+      ]
+    },
+    "en": {
+      "pitanje": "Which payment methods does the hotel accept (cash, cards, bank transfer)?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "payment",
+        "pay by card",
+        "credit card",
+        "cash",
+        "bank transfer",
+        "visa",
+        "mastercard"
+      ]
+    },
+    "pl": {
+      "pitanje": "Jakie formy płatności akceptuje hotel (gotówka, karty, przelew)?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "płatność",
+        "płacić kartą",
+        "zapłacić kartą",
+        "karta kredytowa",
+        "gotówka",
+        "przelew"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q038",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Može li se dodati dječji krevetić ili pomoćni ležaj i uz koju naknadu?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "dječji krevetić",
+        "krevetić za bebu",
+        "pomoćni ležaj",
+        "dodatni krevet",
+        "beba"
+      ]
+    },
+    "en": {
+      "pitanje": "Can a cot or an extra bed be added, and at what charge?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "baby cot",
+        "cot",
+        "crib",
+        "extra bed",
+        "baby"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy można dostawić łóżeczko dziecięce lub dodatkowe łóżko i za jaką opłatą?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "łóżeczko dziecięce",
+        "łóżeczko",
+        "dostawka",
+        "dodatkowe łóżko",
+        "niemowlę"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q039",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Ima li hotel sobe prilagođene osobama s invaliditetom?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "invaliditet",
+        "invalidska kolica",
+        "pristup za invalide",
+        "pristupačnost",
+        "lift",
+        "dizalo"
+      ]
+    },
+    "en": {
+      "pitanje": "Does the hotel have rooms adapted for people with disabilities?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "disabled access",
+        "wheelchair",
+        "wheelchair access",
+        "accessible room",
+        "accessibility",
+        "lift",
+        "elevator"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy hotel ma pokoje przystosowane dla osób z niepełnosprawnościami?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "niepełnosprawni",
+        "wózek inwalidzki",
+        "dostęp dla wózków",
+        "dostępność dla niepełnosprawnych",
+        "winda"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q040",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Izdaje li hotel račun na tvrtku (R1) i koje podatke gost treba poslati?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "R1 račun",
+        "R1",
+        "račun na tvrtku",
+        "račun za firmu"
+      ]
+    },
+    "en": {
+      "pitanje": "Does the hotel issue company invoices (R1), and what details does the guest need to send?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "company invoice",
+        "invoice",
+        "business invoice",
+        "VAT invoice",
+        "R1"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy hotel wystawia faktury na firmę (R1) i jakie dane należy przesłać?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "faktura na firmę",
+        "faktura",
+        "faktura VAT",
+        "R1"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q041",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Označava li restoran alergene u jelovniku i kako gost može dobiti te informacije?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "alergeni",
+        "alergija",
+        "alergija na orašaste plodove",
+        "alergeni u jelovniku"
+      ]
+    },
+    "en": {
+      "pitanje": "Does the restaurant mark allergens on the menu, and how can guests get this information?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "allergens",
+        "allergy",
+        "nut allergy",
+        "food allergies"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy restauracja oznacza alergeny w menu i jak uzyskać te informacje?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "alergeny",
+        "alergia",
+        "alergia na orzechy",
+        "alergeny w menu"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  }
+]

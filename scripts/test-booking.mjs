@@ -6,21 +6,9 @@
 // Pokretanje: `npm run test:booking` uz dev poslužitelj ili poslužen dist/. Podmapa se zadaje
 // kroz BASE_PATH=/HotelZagi ili izravno u BASE_URL=http://localhost:4331/HotelZagi/.
 import { chromium } from 'playwright';
+import { BASE, hideDevToolbar, requireServer } from './lib/base.mjs';
 
-const ORIGIN = (process.env.BASE_URL ?? 'http://localhost:4321').replace(/\/+$/, '');
-// Git Bash na Windowsima pretvara /HotelZagi u C:/Program Files/Git/HotelZagi – vrati izvornu podmapu
-const BASE_PATH = (process.env.BASE_PATH ?? '').replace(/^[a-z]:[\\/].*[\\/]Git(?=[\\/])/i, '').replace(/^[\\/]+|[\\/]+$/g, '');
-const BASE = !BASE_PATH || new URL(ORIGIN).pathname === `/${BASE_PATH}` ? ORIGIN : `${ORIGIN}/${BASE_PATH}`;
-
-// Bez ispravnog poslužitelja sve bi provjere tiho gledale 404 stranicu
-for (const lang of ['hr', 'en', 'pl']) {
-  const status = await fetch(`${BASE}/${lang}/`).then((r) => r.status, (e) => e.cause?.code ?? e.message);
-  if (status !== 200) {
-    console.error(`✗ ${BASE}/${lang}/ vraća ${status} umjesto 200 – problem je u poslužitelju ili podmapi, ne u gumbima.`);
-    console.error('  Provjerite BASE_URL i BASE_PATH te je li dist/ izgrađen s istom podmapom. Za serve.mjs zadajte punu putanju do dist/.');
-    process.exit(1);
-  }
-}
+await requireServer();
 const BOOKING_URL = process.env.PUBLIC_WEBBOOKING_URL || 'https://www.zagi.hr/booknow.php';
 // Jezik koji WebBooking prima; pl ide na en dok hotel ne potvrdi podršku (BOOKING.languages)
 const LANGS = { hr: 'hr', en: 'en', pl: 'en' };
@@ -43,12 +31,7 @@ const isBooking = (url) => url.href.startsWith(BOOKING_URL);
 
 for (const { name, ...options } of VIEWPORTS) {
   const context = await browser.newContext({ ...options, reducedMotion: 'reduce' });
-  // Astrova razvojna traka postoji samo uz `npm run dev` i na mobitelu prekriva donju traku
-  await context.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
-    const style = document.createElement('style');
-    style.textContent = 'astro-dev-toolbar { display: none !important; }';
-    document.head.append(style);
-  }));
+  await hideDevToolbar(context);
   await context.route(isBooking,(route) => route.fulfill({ contentType: 'text/html', body: '<title>WebBooking</title>' }));
 
   for (const [lang, bookingLang] of Object.entries(LANGS)) {

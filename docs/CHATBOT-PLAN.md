@@ -1,5 +1,7 @@
 # Plan AI chatbota
 
+> **Stanje od 7. 12. 2026. (Z6):** faza 1 je izrađena bez AI-ja i vanjskih usluga; upute su u [src/chatbot/README.md](../src/chatbot/README.md). Odjeljci „Stanje” i „Uključivanje” ispod opisuju raniju pripremu za vanjski widget, koja je uklonjena. Ostatak je koristan za fazu 2.
+
 U ovom koraku chatbot se **ne gradi** – pripremljeno je samo mjesto.
 
 ## Stanje

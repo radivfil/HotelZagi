@@ -161,11 +161,6 @@ const en: UiDict = {
   'consent.accept': 'Accept',
   'consent.reject': 'Decline',
   'consent.more': 'About cookies',
-  'chat.open': 'Open the virtual assistant',
-  'chat.close': 'Close the virtual assistant',
-  'chat.title': 'Virtual assistant',
-  'chat.greeting': 'Hello! How can I help you with your stay, the restaurant or the wellness centre?',
-  'chat.consentNeeded': 'Please accept cookies to chat with the assistant.',
 
   'legal.updated': 'Last updated',
 

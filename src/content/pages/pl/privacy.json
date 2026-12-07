@@ -57,7 +57,8 @@
       "id": "chatbot",
       "heading": "Wirtualny asystent (chatbot)",
       "paragraphs": [
-        "Wirtualny asystent nie jest obecnie włączony. Jeśli go wprowadzimy, opublikujemy tutaj informacje o tym, kto świadczy tę usługę, jakie dane przetwarza, gdzie są one przechowywane i jak długo."
+        "Wirtualny asystent udziela automatycznych odpowiedzi z przygotowanej bazy pytań i odpowiedzi. Nie korzysta ze sztucznej inteligencji ani z usług zewnętrznych.",
+        "Odpowiedź jest wyszukiwana w Twojej przeglądarce. Wpisanych pytań nie wysyłamy ani nie zapisujemy, a asystent nie używa plików cookie. Rozmowa znika po opuszczeniu lub odświeżeniu strony. Prosimy nie podawać na czacie danych osobowych."
       ]
     }
   ]

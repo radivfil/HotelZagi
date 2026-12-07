@@ -16,6 +16,7 @@ import { createServer } from '../admin/server.mjs';
 const REPO = path.resolve(import.meta.dirname, '..');
 const root = mkdtempSync(path.join(tmpdir(), 'zagi-admin-'));
 cpSync(path.join(REPO, 'src', 'content'), path.join(root, 'src', 'content'), { recursive: true });
+cpSync(path.join(REPO, 'src', 'chatbot', 'knowledge'), path.join(root, 'src', 'chatbot', 'knowledge'), { recursive: true });
 mkdirSync(path.join(root, 'public', 'uploads'), { recursive: true });
 
 let failed = 0;
@@ -37,7 +38,7 @@ let browser;
 let server;
 try {
   // ---------------------------------------------------------------- 1) pravila
-  ok(model.overview().map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,jelovnik', 'panel ima točno pet cjelina iz brief/admin.md');
+  ok(model.overview().map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,jelovnik,chatbot', 'panel ima pet cjelina iz brief/admin.md i bazu znanja chatbota');
   ok(model.overview().flatMap((s) => s.entries).every((e) => !e.status.en.missing && !e.status.pl.missing && !e.status.en.stale.length && !e.status.pl.stale.length), 'početno stanje: svi prijevodi postoje i usklađeni su');
 
   const oldEn = read('restaurant/en/page.json').story.heading;
@@ -88,6 +89,19 @@ try {
   await rejects(save('wellness', { images: { 'hero.image': (await photo(300)).toString('base64') } }), 'premala', 'premala slika se odbija');
   await save('soba/apartman', { images: { image: jpeg }, texts: { hr: { 'image.alt': 'Opis' }, en: { 'image.alt': 'Text' }, pl: { 'image.alt': 'Opis pl' } }, confirm: { en: ['image.alt'], pl: ['image.alt'] } });
   ok(read('rooms/pl/apartman.json').image.alt === 'Opis pl' && !stale('soba/apartman', 'pl').length, 'prva fotografija sobe s opisom na tri jezika');
+
+  // baza znanja chatbota: ista pravila za prijevode
+  const kb = (id) => JSON.parse(readFileSync(path.join(root, 'src', 'chatbot', 'knowledge', 'baza.json'), 'utf8')).find((e) => e.id === id);
+  const oldAnswer = kb('q013').en.odgovor;
+  await save('pitanje/q013', { texts: { hr: { odgovor: 'Prvi red.\n• Drugi red.' } } });
+  ok(kb('q013').hr.odgovor === 'Prvi red.\n• Drugi red.' && kb('q013').en.odgovor === oldAnswer && stale('pitanje/q013', 'en').join() === 'odgovor' && kb('q013').pregled.pl === 'treba pregled', 'chatbot: izmjena HR odgovora označava EN i PL, a stari prijevod ostaje');
+  await rejects(save('pitanje/q013', { texts: { en: { odgovor: 'New.' } } }), 'provjerili', 'chatbot: prijevod bez potvrde se odbija');
+  await save('pitanje/q013', { texts: { en: { odgovor: 'New.' } }, confirm: { en: ['odgovor'] } });
+  ok(kb('q013').en.odgovor === 'New.' && kb('q013').pregled.en === 'pregledano' && kb('q013').pregled.pl === 'treba pregled', 'chatbot: potvrda skida oznaku samo s tog jezika');
+  await rejects(save('pitanje/q013', { texts: { hr: { odgovor: 'Nazovite +385 91 000 0000.' } } }), 'službeni', 'chatbot: neslužbeni telefon se odbija');
+  await rejects(save('pitanje/q035', { texts: { hr: { odgovor: 'Da.' } } }), 'status', 'chatbot: odgovor traži i promjenu statusa');
+  await save('pitanje/q035', { texts: { hr: { odgovor: 'Da.' }, pl: { kljucne_rijeci: 'nocna recepcja' } }, neutral: { status: 'Potvrđeno', datum_provjere: '2026-12-08' } });
+  ok(kb('q035').status === 'Potvrđeno' && kb('q035').en.odgovor === '' && kb('q035').pl.kljucne_rijeci.join() === 'nocna recepcja' && stale('pitanje/q035', 'pl').join() === 'odgovor', 'chatbot: odgovor hotela objavljuje se na HR, a EN i PL čekaju prijevod');
 
   // ---------------------------------------------------------------- 2) zaštita
   server = createServer({ root, onImages: async () => {} });

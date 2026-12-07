@@ -80,7 +80,7 @@ function sectionPage(section) {
       el('a', { href: entryHref(e.id) }, e.title),
       e.offerStatus && badge(OFFER_STATUS[e.offerStatus], e.offerStatus === 'aktivno' ? 'ok' : 'plain'),
       ['en', 'pl'].map((l) => e.status[l].missing ? badge(`${l.toUpperCase()}: nema prijevoda`) : e.status[l].stale.length > 0 && badge(`${l.toUpperCase()}: ažurirati ${e.status[l].stale.length}`))));
-  return [el('h1', {}, section.title), el('p', { className: 'lead' }, `Mjesta za fotografije u ovoj cjelini: ${section.images}`), el('ul', { className: 'entries' }, rows), section.id === 'ponude' && newOfferForm()].filter(Boolean);
+  return [el('h1', {}, section.title), section.images > 0 && el('p', { className: 'lead' }, `Mjesta za fotografije u ovoj cjelini: ${section.images}`), el('ul', { className: 'entries' }, rows), section.id === 'ponude' && newOfferForm()].filter(Boolean);
 }
 
 function newOfferForm() {
@@ -150,7 +150,8 @@ function entryPage(entry) {
         update();
         touch();
       });
-      if (lang !== 'hr' && !missing) {
+      const tracked = lang !== 'hr' && !missing && !f.untracked;
+      if (tracked) {
         refresh.push(() => {
           const needs = f.stale.includes(lang) || sourceChanged || f.path in change.texts.hr;
           const show = needs || f.path in change.texts[lang];
@@ -162,7 +163,7 @@ function entryPage(entry) {
           }
         });
       }
-      return el('div', { className: 'cell' }, el('span', { className: 'lang', 'aria-hidden': 'true' }, LANG[lang]), input, lang !== 'hr' && !missing && [mark, checkLabel]);
+      return el('div', { className: 'cell' }, el('span', { className: 'lang', 'aria-hidden': 'true' }, LANG[lang]), input, ...(tracked ? [mark, checkLabel] : []));
     };
     const row = el('div', { className: 'field', role: 'group', 'aria-label': f.label },
       el('p', { className: 'field__label' }, f.label, f.lines && el('span', { className: 'hint' }, ' (svaka stavka u svom retku)')),

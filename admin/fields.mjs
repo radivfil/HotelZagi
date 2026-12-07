@@ -6,7 +6,10 @@
  *   text    – prevodi se (hr, en, pl); `lines` = popis, jedna stavka po retku
  *   neutral – ista vrijednost na svim jezicima (datum, status, broj …)
  *   image   – fiksno mjesto za fotografiju: slika je zajednička, opis (alt) se prevodi
+ * Uz zahtjeve iz briefa tu je i baza znanja chatbota (master prompt, Z5 e).
  */
+import { STATUSES } from '../src/chatbot/knowledge/validate.ts';
+
 export const LANGS = ['hr', 'en', 'pl'];
 export const TRANSLATIONS = ['en', 'pl'];
 
@@ -115,6 +118,21 @@ const wellness = (d) => [
   group('Rezervacija termina', text('booking.heading', 'Naslov'), long('booking.text', 'Tekst')),
 ].filter(Boolean);
 
+const question = () => [
+  group(
+    'Podaci',
+    neutral('status', 'Status potvrde', 'select', { options: Object.fromEntries(STATUSES.map((s) => [s, s])) }),
+    neutral('datum_provjere', 'Datum provjere', 'date', { optional: true }),
+    neutral('gumb_rezervacija', 'Uz odgovor prikaži gumb za rezervaciju', 'checkbox'),
+  ),
+  group(
+    'Pitanje i odgovor',
+    text('pitanje', 'Pitanje'),
+    long('odgovor', 'Odgovor', { optional: true, multiline: true }),
+    lines('kljucne_rijeci', 'Ključni izrazi po kojima se pitanje prepoznaje', { optional: true, keepEmpty: true, untracked: true }),
+  ),
+];
+
 /** Cjeline u izborniku. `file` je putanja unutar src/content; {lang} se zamjenjuje jezikom, * = više unosa. */
 export const SECTIONS = [
   { id: 'restoran', title: 'Restoran', sources: [{ id: 'restoran', title: 'Stranica Restoran', file: 'restaurant/{lang}/page.json', spec: restaurant }] },
@@ -136,6 +154,8 @@ export const SECTIONS = [
     ],
   },
   { id: 'jelovnik', title: 'Jelovnik', sources: [{ id: 'jelovnik', title: 'Jela i specijaliteti', file: 'restaurant/{lang}/page.json', spec: menu }] },
+  // Sva pitanja su u jednoj datoteci, a jezici unutar svake stavke
+  { id: 'chatbot', title: 'Chatbot', sources: [{ id: 'pitanje', titlePath: 'pitanje', items: 'src/chatbot/knowledge/baza.json', spec: question }] },
 ];
 
 const clock12 = (t) => {

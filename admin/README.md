@@ -1,6 +1,6 @@
 # Admin panel
 
-Uređuje pet cjelina iz `brief/admin.md`: Restoran, Smještaj, Wellness, Aktualne ponude i Jelovnik.
+Uređuje pet cjelina iz `brief/admin.md` (Restoran, Smještaj, Wellness, Aktualne ponude i Jelovnik) te bazu znanja chatbota. Kako dodati novo pitanje piše u `src/chatbot/README.md`.
 
 ```bash
 npm run admin          # http://localhost:4500 (drugi port: ADMIN_PORT)
@@ -17,7 +17,7 @@ Panel radi samo na računalu na kojem je pokrenut i zapisuje u `src/content/` i 
 3. Kad prijevod ispravite, označite **Prijevod je provjeren** i spremite. Bez te oznake panel odbija izmjenu prijevoda.
 4. **Treba ažurirati** u izborniku prikazuje sva označena polja, po jeziku.
 
-Nakon uređivanja pregledajte stranicu (`npm run dev`), pa commitajte izmjene u `src/content/`, `public/uploads/`, `src/data/images.json` i `admin/prijevodi.json`.
+Nakon uređivanja pregledajte stranicu (`npm run dev`), pa commitajte izmjene u `src/content/`, `src/chatbot/knowledge/`, `public/uploads/`, `src/data/images.json` i `admin/prijevodi.json`.
 
 - **Nova ponuda** nastaje arhivirana i samo na hrvatskom. Vidljiva je kad joj promijenite status, i to samo na jezicima na kojima je cijela prevedena i potvrđena.
 - **Fotografije** imaju fiksna mjesta: postojeća se zamjenjuje, a soba ili ponuda bez fotografije može dobiti glavnu. Prima se JPG, PNG ili WebP širine barem 600 px. Nova slika traži provjeru opisa na svim jezicima.

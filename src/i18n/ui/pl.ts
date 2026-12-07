@@ -161,11 +161,6 @@ const pl: UiDict = {
   'consent.accept': 'Akceptuję',
   'consent.reject': 'Odrzucam',
   'consent.more': 'Więcej o plikach cookie',
-  'chat.open': 'Otwórz wirtualnego asystenta',
-  'chat.close': 'Zamknij wirtualnego asystenta',
-  'chat.title': 'Wirtualny asystent',
-  'chat.greeting': 'Dzień dobry! W czym mogę pomóc – w sprawie pobytu, restauracji czy wellness?',
-  'chat.consentNeeded': 'Aby rozmawiać z asystentem, należy zaakceptować pliki cookie.',
 
   'legal.updated': 'Ostatnia aktualizacja',
 

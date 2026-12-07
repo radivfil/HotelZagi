@@ -1,0 +1,235 @@
+/** Ponašanje prozorčića. Razgovor postoji samo u otvorenoj stranici: ništa se ne sprema i ne šalje. */
+import { createBot, type Item } from './engine';
+import type { Texts } from './texts';
+
+interface Config {
+  lang: string;
+  data: string;
+  booking: { href: string; target?: string; rel?: string };
+  suggested: string[];
+  texts: Texts;
+}
+interface Data {
+  fallback: string;
+  items: Item[];
+}
+
+const root = document.querySelector<HTMLElement>('[data-chat]');
+if (root) init(root);
+
+function init(root: HTMLElement) {
+  const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-chat-${name}]`)!;
+  const { lang, data, booking, suggested, texts }: Config = JSON.parse(root.dataset.chat!);
+  const toggle = $<HTMLButtonElement>('toggle');
+  const dialog = $<HTMLDialogElement>('dialog');
+  const log = $('log');
+  const form = $<HTMLFormElement>('form');
+  const input = $<HTMLInputElement>('input');
+  const small = window.matchMedia('(max-width: 47.99em)');
+  let ready: Promise<{ bot: ReturnType<typeof createBot>; data: Data }> | undefined;
+
+  // ---------------------------------------------------------------- razgovor
+
+  const load = () =>
+    (ready ??= fetch(data)
+      .then((r) => (r.ok ? (r.json() as Promise<Data>) : Promise.reject(new Error(String(r.status)))))
+      .then((d) => ({ bot: createBot(d.items, lang), data: d }))
+      .catch((e) => {
+        ready = undefined; // sljedeći pokušaj učitava ponovno
+        throw e;
+      }));
+
+  const toEnd = () => (log.scrollTop = log.scrollHeight);
+
+  /** Telefoni i e-mailovi u odgovoru postaju poveznice; sve ostalo je običan tekst. */
+  function linked(text: string) {
+    const out = document.createDocumentFragment();
+    let last = 0;
+    for (const m of text.matchAll(/\+385[\d ]{8,}\d|[\w.+-]+@[\w-]+\.\w+/g)) {
+      const a = document.createElement('a');
+      a.textContent = m[0];
+      a.href = m[0].includes('@') ? `mailto:${m[0]}` : `tel:${m[0].replace(/ /g, '')}`;
+      out.append(text.slice(last, m.index), a);
+      last = m.index + m[0].length;
+    }
+    out.append(text.slice(last));
+    return out;
+  }
+
+  function say(who: 'you' | 'bot', text: string, ...extra: (Node | false | undefined)[]) {
+    const msg = document.createElement('div');
+    msg.className = `chat__msg chat__msg--${who}`;
+    const name = document.createElement('span');
+    name.className = 'visually-hidden';
+    name.textContent = `${texts[who]} `;
+    const p = document.createElement('p');
+    p.append(name, who === 'bot' ? linked(text) : text);
+    msg.append(p, ...extra.filter((n) => !!n));
+    log.append(msg);
+    toEnd();
+  }
+
+  function questions(title: string, items: Item[]) {
+    const box = document.createElement('div');
+    box.className = 'chat__questions';
+    const p = document.createElement('p');
+    p.textContent = title;
+    box.append(
+      p,
+      ...items.map((item) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.q;
+        b.addEventListener('click', () => {
+          void ask(item.q);
+          // Gumb ostaje u razgovoru; na mobitelu fokus ne ide u polje da se ne otvori tipkovnica
+          if (!small.matches) input.focus();
+        });
+        return b;
+      }),
+    );
+    return box;
+  }
+
+  function bookButton() {
+    const a = document.createElement('a');
+    a.className = 'chat__book';
+    a.textContent = texts.book;
+    Object.assign(a, booking);
+    return a;
+  }
+
+  async function ask(question: string) {
+    say('you', question);
+    try {
+      const { bot, data } = await load();
+      const reply = bot.ask(question);
+      if (reply.type === 'answer') say('bot', reply.item.a!, reply.item.book && bookButton());
+      else if (reply.type === 'greeting' || reply.type === 'thanks') say('bot', texts[reply.type]);
+      else say('bot', data.fallback, reply.type === 'unknown' && reply.similar.length > 0 && questions(texts.similar, reply.similar));
+    } catch {
+      say('bot', texts.error);
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    void ask(question);
+  });
+
+  // ---------------------------------------------------------------- otvaranje i zatvaranje
+
+  /** Na mobitelu prozor prati vidljivi dio zaslona, pa polje za unos ostaje iznad tipkovnice. */
+  function fit() {
+    const vv = window.visualViewport;
+    if (!vv || !dialog.open) return;
+    dialog.style.setProperty('--chat-top', `${vv.offsetTop}px`);
+    dialog.style.setProperty('--chat-height', `${vv.height}px`);
+    // Dok je tipkovnica otvorena, mjesto napomene o privatnosti dobiva razgovor
+    dialog.toggleAttribute('data-keyboard', small.matches && window.innerHeight - vv.height > 150);
+    if (small.matches) toEnd();
+  }
+
+  function show() {
+    // Preko cijelog zaslona je modalan (ostatak stranice miruje), a na računalu nije
+    if (small.matches) dialog.showModal();
+    else dialog.show();
+    document.documentElement.classList.toggle('chat-fullscreen', small.matches);
+    toggle.setAttribute('aria-expanded', 'true');
+    fit();
+    (small.matches ? $('close') : input).focus();
+    if (!log.childElementCount) {
+      say('bot', texts.greeting);
+      load().then(
+        ({ data }) => {
+          const items = suggested.flatMap((id) => data.items.find((i) => i.id === id && i.a) ?? []);
+          // Ako je gost već nešto pitao, prijedlozi više ne trebaju
+          if (log.childElementCount === 1) {
+            log.append(questions(texts.suggested, items));
+            toEnd();
+          }
+        },
+        () => {},
+      );
+    }
+  }
+
+  function restore() {
+    document.documentElement.classList.remove('chat-fullscreen');
+    toggle.setAttribute('aria-expanded', 'false'); // time gumb opet postaje vidljiv i može primiti fokus
+    toggle.focus();
+  }
+  function hide() {
+    dialog.close();
+    restore();
+  }
+
+  toggle.addEventListener('click', show);
+  $('close').addEventListener('click', hide);
+  // Zatvaranje mimo naših gumba (npr. tipka „natrag” na Androidu); događaj stiže s odgodom
+  dialog.addEventListener('close', () => toggle.getAttribute('aria-expanded') === 'true' && !dialog.open && restore());
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    hide();
+  });
+  small.addEventListener('change', () => {
+    // Okretanje uređaja: ponovno otvori u odgovarajućem načinu, razgovor ostaje
+    if (!dialog.open) return;
+    const typing = document.activeElement === input;
+    hide();
+    show();
+    if (typing) input.focus();
+  });
+  window.visualViewport?.addEventListener('resize', fit);
+  window.visualViewport?.addEventListener('scroll', fit);
+
+  // ---------------------------------------------------------------- gumb ne smije prekriti rezervaciju
+
+  const GAP = 12;
+  const critical = [...document.querySelectorAll<HTMLElement>('.booking-bar, [data-controls], main [data-booking-link], main form [type="submit"]')];
+  let queued = false;
+  function avoid() {
+    queued = false;
+    if (dialog.open) {
+      // Otvoren prozor stoji iznad trake za rezervaciju kad je ona pri dnu zaslona
+      const bar = document.querySelector('.booking-bar')?.getBoundingClientRect();
+      const raise = bar && bar.top > window.innerHeight * 0.6 && bar.top < window.innerHeight ? window.innerHeight - bar.top - 4 : 0;
+      dialog.style.setProperty('--chat-raise', `${Math.max(0, raise)}px`);
+      return;
+    }
+    const size = toggle.offsetHeight;
+    const style = getComputedStyle(root);
+    // Na mobitelu je gumb dio donje trake, koja ionako ima svoje mjesto
+    if (style.getPropertyValue('--chat-docked').trim() === '1') {
+      root.removeAttribute('data-away');
+      root.style.removeProperty('--chat-lift');
+      return;
+    }
+    const bottom = window.innerHeight - parseFloat(style.bottom);
+    const left = toggle.getBoundingClientRect().left;
+    const rects = critical.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.right > left - GAP && r.bottom > 0 && r.top < bottom + GAP);
+    let lift = 0;
+    for (const r of rects.sort((a, b) => b.top - a.top)) {
+      if (r.top < bottom - lift + GAP && r.bottom > bottom - lift - size - GAP) lift = bottom - r.top + GAP;
+    }
+    // Obrazac za rezervaciju na uskom zaslonu može ispuniti sve: gumb se tada skloni dok se ne oslobodi mjesto
+    const fits = lift <= bottom - size - 100;
+    root.toggleAttribute('data-away', !fits);
+    if (fits) root.style.setProperty('--chat-lift', `${lift}px`);
+  }
+  const queue = () => {
+    if (!queued) requestAnimationFrame(avoid);
+    queued = true;
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  toggle.addEventListener('click', queue);
+  dialog.addEventListener('close', queue);
+  queue();
+}

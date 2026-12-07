@@ -60,20 +60,11 @@ export const FORMS = {
 /** CMS_ENABLED – priprema za Keystatic (vidi docs/CMS-PLAN.md). */
 export const CMS_ENABLED = flag(env.PUBLIC_CMS_ENABLED, false);
 
-/** AI chatbot – samo rezervirano mjesto (vidi docs/CHATBOT-PLAN.md). */
+/** Chatbot, faza 1: odgovara iz vlastite baze, u pregledniku (vidi src/chatbot/README.md). */
 export const CHATBOT = {
-  /** CHATBOT_ENABLED – kad je false, ne učitava se nikakav kod, stil ni skripta */
-  enabled: flag(env.PUBLIC_CHATBOT_ENABLED, false),
-  provider: env.PUBLIC_CHATBOT_PROVIDER || '',
-  scriptUrl: env.PUBLIC_CHATBOT_SCRIPT_URL || '',
-  id: env.PUBLIC_CHATBOT_ID || '',
-  /** Jezici koji se šalju pružatelju; ostali (pl) idu na en dok se podrška ne potvrdi */
-  languages: ['hr', 'en'],
-  /** Učitaj tek nakon interakcije ili nakon ove odgode (ms) */
-  loadDelayMs: 8000,
-  /** Traži pristanak na kolačiće prije učitavanja vanjske skripte */
-  requiresConsent: true,
+  /** CHATBOT_ENABLED – false uklanja gumb, prozor, skriptu i bazu znanja sa stranice */
+  enabled: flag(env.PUBLIC_CHATBOT_ENABLED, true),
 };
 
-/** Banner pristanka prikazuje se samo kad postoji nešto što ga traži. */
-export const CONSENT_REQUIRED = CHATBOT.enabled && CHATBOT.requiresConsent;
+/** Banner pristanka prikazuje se samo kad postoji nešto što ga traži. Chatbot faze 1 nema kolačiće ni vanjske skripte. */
+export const CONSENT_REQUIRED: boolean = false;

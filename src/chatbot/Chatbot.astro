@@ -1,0 +1,304 @@
+---
+/**
+ * Prozorčić chatbota (faza 1). Upute: src/chatbot/README.md.
+ * - računalo: plutajući gumb dolje desno i prozor iznad njega; gumb se pomakne ako bi prekrio rezervaciju
+ * - mobitel: gumb je na desnom kraju donje trake, a prozor se otvara preko cijelog zaslona
+ * - baza znanja učitava se tek pri otvaranju; nema vanjskih skripti, kolačića ni spremanja
+ */
+import Icon from '@/components/Icon.astro';
+import { pathFor } from '@/i18n/routes';
+import { bookingHref, bookingTarget } from '@/lib/links';
+import { withBase } from '@/lib/url';
+import { SUGGESTED, TEXTS } from './texts';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const lang = (locale in TEXTS ? locale : 'en') as keyof typeof TEXTS;
+const t = TEXTS[lang];
+const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href: bookingHref(locale), ...bookingTarget }, suggested: SUGGESTED, texts: t };
+---
+
+<div class="chat" data-chat={JSON.stringify(config)}>
+  <button type="button" class="chat__toggle" aria-label={t.open} aria-expanded="false" aria-controls="chat-dialog" aria-haspopup="dialog" data-chat-toggle>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 5h16v11H9l-5 4V5Z"></path>
+      <path d="M8 9h8M8 12h5"></path>
+    </svg>
+  </button>
+  <dialog id="chat-dialog" class="chat__dialog" aria-labelledby="chat-title" data-chat-dialog>
+    <div class="chat__head">
+      <h2 id="chat-title">{t.title}</h2>
+      <button type="button" class="chat__close" aria-label={t.close} data-chat-close><Icon name="close" size={24} /></button>
+    </div>
+    <div class="chat__log" role="log" aria-label={t.log} tabindex="0" data-chat-log></div>
+    <form class="chat__form" data-chat-form>
+      <label class="visually-hidden" for="chat-input">{t.label}</label>
+      <input id="chat-input" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder={t.placeholder} data-chat-input />
+      <button type="submit">{t.send}</button>
+    </form>
+    <p class="chat__privacy">{t.privacy} <a href={pathFor('privacy', locale, '#chatbot')}>{t.privacyLink}</a></p>
+  </dialog>
+</div>
+
+<script>
+  import './client';
+</script>
+
+<style is:global>
+  .chat {
+    --chat-lift: 0px;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 45;
+  }
+  .chat__toggle {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 2px solid var(--c-bg);
+    border-radius: 50%;
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+    box-shadow: var(--shadow-m);
+    transform: translateY(calc(-1 * var(--chat-lift)));
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+  .chat[data-away] .chat__toggle,
+  .chat__toggle[aria-expanded='true'] {
+    visibility: hidden;
+  }
+  .chat__toggle:hover {
+    background: var(--c-accent-hover);
+  }
+  .chat__dialog {
+    position: fixed;
+    /* --chat-raise: traka za rezervaciju na dnu zaslona ostaje vidljiva; gore ostaje zaglavlje */
+    inset: auto max(1rem, env(safe-area-inset-right)) calc(1rem + var(--chat-raise, 0px)) auto;
+    width: 24rem;
+    height: min(36rem, calc(100dvh - var(--header-h) - 1.5rem - var(--chat-raise, 0px)));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-l);
+    background: var(--c-bg);
+    color: var(--c-text);
+    box-shadow: var(--shadow-m);
+  }
+  .chat__dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .chat__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+  }
+  .chat__head h2 {
+    font-size: 1.5rem;
+  }
+  .chat__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+  .chat__head :focus-visible {
+    outline-color: var(--c-on-dark);
+  }
+  .chat__log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .chat__log:focus-visible {
+    outline-offset: -3px;
+  }
+  .chat__msg {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    max-width: 90%;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .chat__msg > p {
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-m);
+    white-space: pre-line;
+  }
+  .chat__msg--bot > p {
+    background: var(--c-surface-2);
+  }
+  .chat__msg--you {
+    align-self: flex-end;
+  }
+  .chat__msg--you > p {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+  .chat__msg a {
+    white-space: nowrap;
+  }
+  .chat__questions {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    font-size: 1rem;
+  }
+  .chat__questions p {
+    color: var(--c-text-muted);
+    font-size: 0.9rem;
+  }
+  .chat__questions button {
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--c-accent);
+    border-radius: var(--radius-m);
+    background: transparent;
+    color: var(--c-accent);
+    text-align: left;
+    line-height: 1.35;
+  }
+  .chat__questions button:hover {
+    background: var(--c-accent-soft);
+  }
+  .chat__msg .chat__book {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .chat__msg .chat__book:hover {
+    background: var(--c-accent-hover);
+  }
+  .chat__form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 0.5rem;
+    border-top: 1px solid var(--c-line);
+  }
+  /* 16 px: iOS inače zumira stranicu pri unosu */
+  .chat__form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 0.8rem;
+    border: 1px solid #94877b;
+    border-radius: var(--radius-m);
+    background: #fff;
+    color: var(--c-text);
+    font-size: 16px;
+  }
+  .chat__form button {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: var(--radius-m);
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .chat__form button:hover {
+    background: var(--c-accent-hover);
+  }
+  .chat__privacy {
+    padding: 0 1rem 0.75rem;
+    color: var(--c-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 47.99em) {
+    /* Gumb na desnom kraju donje trake (Nazovi / Rezerviraj), pa ne prekriva sadržaj */
+    body:has(.mobile-cta) .chat {
+      --chat-docked: 1;
+      right: var(--gutter);
+      bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+    body:has(.mobile-cta) .chat__toggle {
+      width: 48px;
+      height: 48px;
+      border: 0;
+      box-shadow: none;
+    }
+    body:has(.chat) .mobile-cta {
+      padding-right: calc(var(--gutter) + 56px);
+    }
+    .chat__dialog {
+      inset: var(--chat-top, 0) 0 auto 0;
+      width: 100%;
+      height: var(--chat-height, 100dvh);
+      border: 0;
+      border-radius: 0;
+    }
+    .chat__head {
+      padding-top: calc(0.5rem + env(safe-area-inset-top));
+    }
+    .chat__privacy {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+    .chat__dialog[data-keyboard] .chat__privacy {
+      display: none;
+    }
+    .chat-fullscreen,
+    .chat-fullscreen body {
+      overflow: hidden;
+    }
+  }
+  /* Uska traka: uz poziv ostaje samo ikona (naziv je i dalje dostupan čitačima zaslona) */
+  @media (max-width: 29.99em) {
+    body:has(.chat) .mobile-cta__call span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Niski zaslon (tipkovnica, pejzaž): više mjesta za razgovor */
+  @media (max-height: 30em) {
+    .chat__privacy {
+      font-size: 0.75rem;
+      padding-bottom: 0.4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chat__toggle {
+      transition: none;
+    }
+  }
+  @media print {
+    .chat {
+      display: none;
+    }
+  }
+</style>

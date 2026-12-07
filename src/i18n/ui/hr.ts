@@ -173,16 +173,11 @@ const hr = {
   'footer.chatbotNotice': 'Informacije o obradi podataka virtualnog asistenta bit će objavljene ovdje kad usluga bude uključena.',
   'footer.demo': 'Demo inačica novog weba.',
 
-  // Kolačići i chatbot
+  // Kolačići (tekstovi chatbota su u src/chatbot/texts.ts)
   'consent.text': 'Koristimo kolačiće za rad virtualnog asistenta. Možete ih prihvatiti ili odbiti.',
   'consent.accept': 'Prihvaćam',
   'consent.reject': 'Odbijam',
   'consent.more': 'Više o kolačićima',
-  'chat.open': 'Otvori virtualnog asistenta',
-  'chat.close': 'Zatvori virtualnog asistenta',
-  'chat.title': 'Virtualni asistent',
-  'chat.greeting': 'Dobar dan! Kako vam mogu pomoći s boravkom, restoranom ili wellnessom?',
-  'chat.consentNeeded': 'Za razgovor s asistentom potrebno je prihvatiti kolačiće.',
 
   'legal.updated': 'Zadnja izmjena',
 

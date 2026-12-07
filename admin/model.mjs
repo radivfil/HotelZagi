@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { validate } from '../src/chatbot/knowledge/validate.ts';
 import { LANGS, SECTIONS, TRANSLATIONS, formatHours } from './fields.mjs';
 
 /** Greška koju korisnik može ispraviti; poruka se prikazuje u panelu. */
@@ -55,7 +56,7 @@ const PRICE = /\d\s*(€|eur\b|eura\b|kn\b)|€\s*\d/i;
 
 function parseText(field, raw) {
   if (typeof raw !== 'string' || raw.length > 20000) throw new UserError(`${field.label}: neispravan unos.`);
-  const value = field.lines ? raw.split(/\r?\n/).map(clean).filter(Boolean) : clean(raw.replace(/\s*\r?\n\s*/g, ' '));
+  const value = field.lines ? raw.split(/\r?\n/).map(clean).filter(Boolean) : clean(raw.replace(/\s*\r?\n\s*/g, field.multiline ? '\n' : ' '));
   if (PRICE.test([value].flat().join('\n'))) throw new UserError(`${field.label}: cijene se ne objavljuju na stranici bez potvrde vlasnika.`);
   return value;
 }
@@ -101,10 +102,29 @@ export function createModel(root) {
   };
   const writeJson = (file, data) => write(file, `${JSON.stringify(data, null, 2)}\n`);
 
+  // Baza znanja chatbota: jedna datoteka s popisom stavki { id, status …, hr: {}, en: {}, pl: {} }
+  const readItems = (source) => JSON.parse(readText(path.join(root, source.items)) ?? '[]');
+  const itemDoc = ({ status, datum_provjere, gumb_rezervacija, ...item }, lang) => ({ status, datum_provjere, gumb_rezervacija, ...item[lang] });
+  function updatedItems(entry, stale) {
+    const items = readItems(entry.source);
+    const item = items.find((i) => i.id === entry.name);
+    const { status, datum_provjere, gumb_rezervacija } = entry.docs.hr;
+    Object.assign(item, { status, datum_provjere: datum_provjere ?? '' });
+    if (gumb_rezervacija) item.gumb_rezervacija = true;
+    else delete item.gumb_rezervacija;
+    for (const l of LANGS) item[l] = { pitanje: entry.docs[l].pitanje ?? '', odgovor: entry.docs[l].odgovor ?? '', kljucne_rijeci: entry.docs[l].kljucne_rijeci ?? [] };
+    for (const l of TRANSLATIONS) item.pregled[l] = stale(l) ? 'treba pregled' : 'pregledano';
+    const { phones, emails } = JSON.parse(readText(path.join(contentDir, 'settings', 'global.json')));
+    const problem = validate(items, { phones: Object.values(phones), emails: Object.values(emails) }).find((p) => p.startsWith(`${entry.name}:`));
+    if (problem) throw new UserError(`Pitanje ${problem}.`);
+    return items;
+  }
+
   /** Svi unosi. Oznake dolaze samo s popisa datoteka, pa zahtjev ne može zadati proizvoljnu putanju. */
   function entries() {
     return SECTIONS.flatMap((section) =>
       section.sources.flatMap((source) => {
+        if (source.items) return readItems(source).map((i) => ({ id: `${source.id}/${i.id}`, name: i.id, section, source }));
         if (!source.file.includes('*')) return [{ id: source.id, section, source }];
         const dir = path.dirname(fileFor(source, 'x', 'hr'));
         return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ id: `${source.id}/${f.slice(0, -5)}`, name: f.slice(0, -5), section, source }));
@@ -115,9 +135,13 @@ export function createModel(root) {
   function load(id) {
     const entry = entries().find((e) => e.id === id);
     if (!entry) throw new UserError('Unos ne postoji.', 404);
+    const confirmed = readState()[id] ?? {};
+    if (entry.source.items) {
+      const item = readItems(entry.source).find((i) => i.id === entry.name);
+      return { ...entry, docs: Object.fromEntries(LANGS.map((l) => [l, itemDoc(item, l)])), confirmed, version: hash([item, confirmed]) };
+    }
     const raw = Object.fromEntries(LANGS.map((l) => [l, readText(fileFor(entry.source, entry.name, l))]));
     const docs = Object.fromEntries(LANGS.map((l) => [l, raw[l] === undefined ? undefined : JSON.parse(raw[l])]));
-    const confirmed = readState()[id] ?? {};
     return { ...entry, docs, confirmed, version: hash([raw, confirmed]) };
   }
 
@@ -132,6 +156,7 @@ export function createModel(root) {
     return hash([isEmpty(value) ? null : value, f.image ? (get(doc, `${f.image}.src`) ?? null) : null]);
   };
   const isStale = (entry, lang, f) => {
+    if (f.untracked) return false; // ključni izrazi nisu prijevod
     const bothEmpty = isEmpty(get(entry.docs.hr, f.path)) && isEmpty(get(entry.docs[lang], f.path));
     return !bothEmpty && entry.confirmed[lang]?.[f.path] !== sourceHash(entry.docs.hr, f);
   };
@@ -221,7 +246,7 @@ export function createModel(root) {
           const value = parseText(f, raw);
           const old = get(docs[l], p);
           if (same(value, old) || (isEmpty(value) && isEmpty(old))) continue;
-          if (l !== 'hr' && !confirmed[l].has(p)) throw new UserError(`${f.label} (${NAMES[l]}): označite da ste prijevod provjerili.`);
+          if (l !== 'hr' && !f.untracked && !confirmed[l].has(p)) throw new UserError(`${f.label} (${NAMES[l]}): označite da ste prijevod provjerili.`);
           set(docs[l], p, isEmpty(value) && !f.keepEmpty ? undefined : value);
         }
       }
@@ -277,8 +302,12 @@ export function createModel(root) {
       const marks = structuredClone(state[id] ?? {});
       for (const l of TRANSLATIONS) for (const p of confirmed[l]) (marks[l] ??= {})[p] = sourceHash(docs.hr, pick(fields, p));
 
+      if (entry.source.items) {
+        const after = { ...entry, confirmed: marks };
+        writeJson(path.join(root, entry.source.items), updatedItems(entry, (l) => fields.some((f) => isStale(after, l, f))));
+      }
       for (const [file, data] of uploads) write(file, data);
-      for (const l of active) if (!same(docs[l], before[l])) writeJson(fileFor(entry.source, entry.name, l), docs[l]);
+      for (const l of active) if (!entry.source.items && !same(docs[l], before[l])) writeJson(fileFor(entry.source, entry.name, l), docs[l]);
       if (!same(marks, state[id] ?? {})) writeJson(stateFile, { ...state, [id]: marks });
       return { images: uploads.length };
     },

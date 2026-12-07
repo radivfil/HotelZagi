@@ -24,6 +24,7 @@ npm run test:dashes    # nijedna crtica na početku/kraju retka (375/768/1024/14
 npm run test:paths     # obilazak svih stranica: nijedan 404, svi interni URL-ovi s base-om
 npm run test:invisible # nema NBSP/WJ u title, meta, JSON-LD, alt i URL-ovima (čita dist/)
 npm run test:booking   # gumbi „Rezerviraj” i booking traka: adresa, jezik, nova kartica, mobitel
+npm run test:chatbot   # baza znanja, testna pitanja i prozorčić (računalo, iPhone, Android)
 npm run test:admin     # admin panel na privremenoj kopiji sadržaja (ne treba poslužitelj)
 npm test               # sve provjere (potreban build + preview)
 ```
@@ -121,9 +122,9 @@ Ukratko: `enabled: true` u `src/i18n/config.ts`, rječnik `src/i18n/ui/<kod>.ts`
 
 `npm run admin` → `http://localhost:4500`. Uređuje restoran, smještaj, wellness, ponude i jelovnik na tri jezika i označava prijevode koje treba ažurirati. Radi samo lokalno i nije dio objavljene stranice. Upute: [admin/README.md](admin/README.md). Raniji plan s Keystaticom: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
 
-## AI chatbot
+## Chatbot
 
-Samo rezervirano mjesto. `PUBLIC_CHATBOT_ENABLED=false` → ne učitava se nikakav kod. Detaljno: [docs/CHATBOT-PLAN.md](docs/CHATBOT-PLAN.md).
+Odgovara iz vlastite baze znanja na tri jezika, u pregledniku, bez AI-ja i vanjskih usluga. Isključuje se s `PUBLIC_CHATBOT_ENABLED=false`. Kako dodati pitanje: [src/chatbot/README.md](src/chatbot/README.md). Plan za AI: [docs/CHATBOT-PLAN.md](docs/CHATBOT-PLAN.md).
 
 ## Kvaliteta
 

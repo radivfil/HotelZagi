@@ -57,7 +57,8 @@
       "id": "chatbot",
       "heading": "Virtual assistant (chatbot)",
       "paragraphs": [
-        "The virtual assistant is not currently enabled. If we introduce it, we will publish here who provides it, what data it processes, where the data is stored and how long it is kept."
+        "The virtual assistant gives automatic answers from a prepared set of questions and answers. It does not use artificial intelligence or external services.",
+        "The answer is looked up in your browser. We do not send or store the questions you type, and the assistant does not set cookies. The conversation disappears when you leave or refresh the page. Please do not enter personal data in the chat."
       ]
     }
   ]
