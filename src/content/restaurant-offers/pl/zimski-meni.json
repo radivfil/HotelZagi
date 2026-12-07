@@ -1,0 +1,24 @@
+{
+  "id": "zimski-meni",
+  "type": "sezonski",
+  "title": "Menu zimowe",
+  "summary": "Zimowe dania z naszej kuchni – od zupy zagorskiej po knedle ze śliwkami.",
+  "details": [
+    "Zupa zagorska",
+    "Kaszanki (krvavice)",
+    "Pieczone kiełbasy (pečenice)",
+    "Gotowana golonka (buncek)",
+    "Duszona kiszona kapusta",
+    "Podsmażane ziemniaki",
+    "Pieczona papryka z czosnkiem",
+    "Knedle ze śliwkami"
+  ],
+  "image": {
+    "src": "/uploads/restaurant/restoran-zimski-meni.jpg",
+    "alt": "Plakat menu zimowego Hotelu Zagi w języku chorwackim: kaszanki z kiszoną kapustą i ziemniakami, lista dań i zimowe dekoracje"
+  },
+  "status": "aktivno",
+  "featured": false,
+  "order": 2,
+  "example": false
+}

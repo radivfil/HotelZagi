@@ -258,6 +258,17 @@
     ],
     "gen": "/uploads/_gen/restaurant/restoran-zapeceni-strukli"
   },
+  "/uploads/restaurant/restoran-zimski-meni.jpg": {
+    "width": 1440,
+    "height": 1800,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-zimski-meni"
+  },
   "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg": {
     "width": 1900,
     "height": 1266,

@@ -41,11 +41,11 @@ Stiglo 7. 12. 2026.:
 - `brief/izmjene.md` i `brief/admin.md`.
 - `brief/email-klijent-2026-11-09.md`: doslovni tekst e-maila direktora od 9. 11. 2026. Zahtjevi iz njega razrađeni su u `brief/izmjene.md`.
 - `brief/podaci-tvrtke.md`: podaci tvrtke iz potpisa tog e-maila, popis onoga što nedostaje i usporedba sa stranicom (za Z7 i Z8).
+- `brief/slike/originali/mail/`: privici e-maila (švedski stol 1–4, Zimski meni i dvije fotografije `*_n.jpg` nepoznate namjene).
 - `brief/slike/originali/`: 173 izvorne fotografije klijenta (oko 159 MB). Mapa je u `.gitignore` i postoji samo lokalno; u git idu samo optimizirane verzije koje stranica koristi.
 
 Još čeka:
 
-- privici e-maila: švedski stol 1–4, Zimski meni i dvije fotografije `*_n.jpg` nepoznate namjene
 - četiri slike za „Zagorje oko nas” s Google Drivea (nisu javno dostupne)
 - raspored slika po sobama (klijent šalje naknadno)
 - `tekstovi.md`, `webbooking.md`, `chatbot.*`
@@ -128,6 +128,15 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - `zagi43` je nova i stoji u odjeljku „Naša priča” umjesto `zagi45`. `zagi45` ostaje u galeriji.
 - `z-4` je u odjeljku „Vaša proslava, naša briga” umjesto slike predjela.
 - `zagi43` i `z-1` do `z-5` dodane su u galeriju, u kategoriju Restoran. Stranica Restoran nema vlastitu galeriju, a nove sekcije nisu dodavane.
+- Commit: `9e7d971`.
+
+**2. Sezonska ponuda „Zimski meni”** – `content(restoran): sezonska ponuda Zimski meni`
+
+- Nova ponuda `zimski-meni` u „Aktualnoj ponudi”, s osam jela točno iz maila i slikom iz privitka. Nema cijena ni datuma.
+- Slika je plakat s hrvatskim tekstom. Kartice ponuda režu slike na 4:3, pa se uspravne slike sada prikazuju cijele (`RestaurantOffers.astro`). Na EN i PL jela su prevedena u tekstu uz plakat.
+- Obje probne ponude (`primjer-sezonska-ponuda`, `primjer-riblji-svedski-stol`) dosad su se prikazivale s oznakom „Primjer”. Sada su arhivirane na sva tri jezika i ne prikazuju se.
+- TODO: potvrditi s hotelom razdoblje Zimskog menija. Dok nema krajnjeg datuma, ponuda se ne skriva sama.
+- Pitanje: na plakatu je za rezervacije naveden 099/2348-086 (recepcija), a ponuda švedskog stola navodi 099 228 3919 (restoran). Koji broj vrijedi za restoran?
 
 ## Z4
 
@@ -157,7 +166,8 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 
 - Pregled poljskog prijevoda (izvorni govornik).
 - Potvrda podržava li WebBooking poljski.
-- Privici e-maila od 9. 11. 2026. (švedski stol 1–4, Zimski meni, dvije fotografije `*_n.jpg`): dodati u `brief/slike/`.
+- Razdoblje Zimskog menija (od – do).
+- Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola).
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Slike za „Zagorje oko nas” (Park Vranyczany, DSC_0007, DSC_0176, DSC_0192) kao privitak ili javna poveznica.
 - Raspored slika po sobama.

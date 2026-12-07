@@ -34,7 +34,8 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 
 ## 2a. Ponude restorana (nova kolekcija)
 
-- [ ] **Probne ponude – ZAMIJENITI stvarnima** (podaci iz brošure / od hotela): `src/content/restaurant-offers/{hr,en}/primjer-sezonska-ponuda.json` („Primjer: Sezonska ponuda”, status aktivno) i `primjer-riblji-svedski-stol.json` („Primjer: Riblji švedski stol”, status uskoro). Nemaju jela, cijene ni datume – namjerno. Na webu imaju oznaku „Primjer”.
+- [x] **Probne ponude** `primjer-sezonska-ponuda.json` i `primjer-riblji-svedski-stol.json` (hr, en, pl) arhivirane su i ne prikazuju se na webu. Stvarna sezonska ponuda je `zimski-meni.json`.
+- [ ] **Zimski meni** – potvrditi s hotelom razdoblje (`validFrom`, `validTo`). Do tada je ponuda aktivna bez datuma.
 - [ ] **Nedjeljni švedski stol** premješten je iz stranice Restoran u kolekciju kao stvarna ponuda (cijene 28 € / 16 € / besplatno i početak 20. 9. 2026. sa zagi.hr). Nedostaje **vrijeme posluživanja** i **datum završetka sezone** (`validTo`).
 - [x] Dnevni build: na GitHub Pages ga radi `schedule` u `deploy.yml`. Pri prelasku na Cloudflare/Netlify postaviti deploy hook (docs/OBJAVA.md).
 - [ ] JSON-LD: `Restaurant.makesOffer` sadrži samo stvarne aktivne ponude s potvrđenom cijenom; `Menu` nije dodan dok jelovnik nije potvrđen.

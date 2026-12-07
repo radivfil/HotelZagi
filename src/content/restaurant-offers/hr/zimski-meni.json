@@ -1,0 +1,24 @@
+{
+  "id": "zimski-meni",
+  "type": "sezonski",
+  "title": "Zimski meni",
+  "summary": "Zimska jela iz naše kuhinje – od zagorske juhe do knedli sa šljivama.",
+  "details": [
+    "Zagorska juha",
+    "Krvavice",
+    "Pečenice",
+    "Kuhani buncek",
+    "Dinstani kiseli kupus",
+    "Restani krumpir",
+    "Pečena paprika s češnjakom",
+    "Knedle sa šljivama"
+  ],
+  "image": {
+    "src": "/uploads/restaurant/restoran-zimski-meni.jpg",
+    "alt": "Plakat za Zimski meni Hotela Zagi: krvavice s kiselim kupusom i krumpirom, popis jela i zimski ukrasi"
+  },
+  "status": "aktivno",
+  "featured": false,
+  "order": 2,
+  "example": false
+}
