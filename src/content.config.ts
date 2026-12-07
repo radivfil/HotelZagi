@@ -96,7 +96,6 @@ const rooms = defineCollection({
     maxGuests: z.number().int().min(1),
     features: z.array(z.string()).describe('Sadržaji u sobi'),
     includes: z.array(z.string()).optional().describe('Što ponuda uključuje (paketi)'),
-    priceFrom: z.number().positive().optional().describe('Cijena od (EUR po noćenju) – samo potvrđene cijene'),
     image,
     gallery: z.array(image).default([]),
     /** ID tipa sobe u WebBookingPro (za izravnu poveznicu kad integracija bude aktivna) */

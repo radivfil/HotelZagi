@@ -29,8 +29,8 @@ Prilagodba konkretnom pružatelju radi se samo u funkciji `load()` u `ChatWidget
 
 ## Što bot treba znati (izvor: `src/content/**`)
 
-- **Sobe:** tipovi, kreveti, broj gostiju, sadržaji, cijene „od” (uz napomenu da je točna cijena u rezervaciji).
-- **Restoran:** ponuda, zagorski specijaliteti, nedjeljni švedski stol (cijene, rezervacija stola), proslave, catering.
+- **Sobe:** tipovi, kreveti, broj gostiju, sadržaji; bez cijena (cijene su samo u rezervaciji na WebBookingu).
+- **Restoran:** ponuda, zagorski specijaliteti, nedjeljni švedski stol (rezervacija stola; bez cijena), proslave, catering.
 - **Wellness:** sadržaji (saune, whirlpool, relax zona), radno vrijeme, paketi, rezervacija termina.
 - **Kongresna dvorana:** kapacitet (60 + 30), oprema, rasporedi, upit.
 - **Praktično:** besplatan parking (i autobusi), EV punionica, doručak, kućni ljubimci uz doplatu, bike friendly, udaljenost od Zagreba i A2, upute za dolazak.

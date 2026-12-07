@@ -12,7 +12,6 @@ const en: UiDict = {
   'common.sendInquiry': 'Send an enquiry',
   'common.download': 'Download',
   'common.from': 'from',
-  'common.perNight': 'per night',
   'common.persons': 'people',
   'common.upTo': 'up to',
   'common.newWindow': '(opens in a new window)',
@@ -76,8 +75,7 @@ const en: UiDict = {
   'rooms.features': 'In the room',
   'rooms.beds': 'Beds',
   'rooms.maxGuests': 'Max. guests',
-  'rooms.priceFrom': 'Price from',
-  'rooms.priceNote': 'Indicative price; the exact rate for your dates is shown when you book.',
+  'rooms.priceNote': 'You will see the price and availability for your dates when you book.',
   'rooms.includes': 'The offer includes',
 
   'wellness.hours': 'Opening hours',

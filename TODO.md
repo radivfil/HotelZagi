@@ -20,7 +20,7 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 
 - [ ] **Google ocjena 4,4 / 1.800+ recenzija** – iz briefa, nije provjereno u izvorima. Dostaviti **Place ID** za izravnu poveznicu na recenzije (sada je poveznica na pretragu Google karata).
 - [ ] **EV punionica, najam bicikala, kućni ljubimci uz doplatu** – samo u briefu; na zagi.hr ni u brošurama nema potvrde (bike friendly je potvrđen: „Bike Professional”, partner za aktivni odmor). Iznos doplate za ljubimce, uvjeti, broj punjača i snaga.
-- [ ] **Cijene soba „od”** (33 / 48 / 62 / 74 / 120 €) preuzete s naslovnice zagi.hr – nisu u brošurama. Potvrditi ili isključiti (polje `priceFrom` u `src/content/rooms`).
+- [x] **Cijene soba „od”** uklonjene su s weba (Z3c), zajedno s poljem `priceFrom`. Cijene se vide samo u rezervaciji na WebBookingu.
 - [ ] **Nedjeljni švedski stol** – cijene su uklonjene s weba (Z3b); **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
 - [ ] **Radno vrijeme restorana i recepcije** – nije nigdje navedeno; nije prikazano.
 - [ ] **Check-in / check-out**, doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.

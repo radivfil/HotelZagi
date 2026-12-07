@@ -10,7 +10,6 @@ import PracticalInfo from '@/components/PracticalInfo.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Lightbox from '@/components/Lightbox.astro';
 import { useTranslations } from '@/i18n';
-import { getLocale } from '@/i18n/config';
 import { pathFor } from '@/i18n/routes';
 import { getLocalized, getLocalizedList, getSettings } from '@/lib/content';
 import { bookingHref } from '@/lib/links';
@@ -30,7 +29,6 @@ const crumbs = [
   { label: t('nav.home'), href: pathFor('home', locale) },
   { label: t('nav.rooms'), href: pathFor('rooms', locale) },
 ];
-const price = new Intl.NumberFormat(getLocale(locale).intl,{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 ---
 
 <BaseLayout locale={locale} pageKey="rooms" seo={page.seo} contentLocale={contentLocale} transparentHeader={!!page.hero.image} crumbs={crumbs}>
@@ -126,19 +124,12 @@ const price = new Intl.NumberFormat(getLocale(locale).intl,{ style: 'currency', 
                 </div>
               )}
               <div class="room__book">
-                {room.priceFrom && (
-                  <p class="room__price">
-                    <span>{t('rooms.priceFrom')}</span>
-                    <strong>{price.format(room.priceFrom)}</strong>
-                    <span>{t('common.perNight')}</span>
-                  </p>
-                )}
                 <Button href={bookingHref(locale)} size="l" icon="arrowRight" data-booking-link>
                   {t('book.room')}
                   <span class="visually-hidden">: {room.name}</span>
                 </Button>
               </div>
-              {room.priceFrom && <p class="room__note">{t('rooms.priceNote')}</p>}
+              <p class="room__note">{t('rooms.priceNote')}</p>
             </div>
           </div>
         </section>
@@ -259,19 +250,6 @@ const price = new Intl.NumberFormat(getLocale(locale).intl,{ style: 'currency', 
     align-items: center;
     gap: var(--s-2) var(--s-4);
     margin-top: var(--s-1);
-  }
-  .room__price {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    color: var(--c-text-muted);
-    font-size: var(--step--1);
-  }
-  .room__price strong {
-    font-family: var(--font-serif);
-    font-size: var(--step-3);
-    font-weight: 600;
-    color: var(--c-text);
   }
   .room__note {
     font-size: var(--step--1);

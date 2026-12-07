@@ -167,6 +167,23 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Build je rađen bez varijabli `SITE_URL`, `BASE_PATH` i `DEMO_MODE`, jer izvršitelj nema dopuštenje za njihovo postavljanje. Build kao u CI-ju i testove preglednika pokreće nadzornik.
 - Pogledati u pregledniku: karticu Zimski meni (cijeli plakat), veliki blok švedskog stola i izrez slike u „Našoj priči”.
 
+### Z3c – Smještaj, O nama i Zagorje oko nas
+
+Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise slika treba pregledati izvorni govornik.
+
+**1. Telefonski brojevi** – bez izmjene
+
+- Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
+
+**2. Cijene smještaja** – `content(smjestaj): uklonjene cijene smještaja`
+
+- Uklonjene su sve cijene „od” sa stranice Smještaj: 48 € (obje dvokrevetne sobe), 62 € (trokrevetna), 74 € (četverokrevetna), 33 € (jednokrevetna) i 120 € (obiteljska soba s balkonom).
+- Uz gumb „Rezerviraj sobu” svaka soba sada ima rečenicu „Cijenu i dostupnost za vaše datume vidite u rezervaciji.”
+- Uklonjeno je i polje `priceFrom` iz sheme sadržaja i plana za admin, pa se cijena sobe više ne može slučajno upisati.
+- Wellness paket, naslovnica, meta opisi i JSON-LD nisu imali cijene. Cijena restorana i wellnessa na stranici nema (švedski stol je riješen u Z3b).
+- U tekstu izrađenih stranica (`dist/`) nema iznosa u €, EUR ni kn.
+- Nije provjereno: sadrže li PDF brošure za preuzimanje (opća iz 2019. i wellness) cijene. Alat za čitanje PDF-a nije dostupan izvršitelju.
+
 ## Z4
 
 Čeka.
@@ -197,7 +214,8 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Potvrda podržava li WebBooking poljski.
 - Razdoblje Zimskog menija (od – do).
 - Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.
-- Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola).
+- Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
+- Sadrže li PDF brošure za preuzimanje cijene i smiju li takve ostati na stranici?
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Slike za „Zagorje oko nas” (Park Vranyczany, DSC_0007, DSC_0176, DSC_0192) kao privitak ili javna poveznica.
 - Raspored slika po sobama.

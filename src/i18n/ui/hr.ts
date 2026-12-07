@@ -14,7 +14,6 @@ const hr = {
   'common.sendInquiry': 'Pošaljite upit',
   'common.download': 'Preuzmi',
   'common.from': 'od',
-  'common.perNight': 'po noćenju',
   'common.persons': 'osoba',
   'common.upTo': 'do',
   'common.newWindow': '(otvara se u novom prozoru)',
@@ -84,8 +83,7 @@ const hr = {
   'rooms.features': 'U sobi',
   'rooms.beds': 'Kreveti',
   'rooms.maxGuests': 'Najviše gostiju',
-  'rooms.priceFrom': 'Cijena od',
-  'rooms.priceNote': 'Informativna cijena; točnu cijenu za vaše datume vidite u rezervaciji.',
+  'rooms.priceNote': 'Cijenu i dostupnost za vaše datume vidite u rezervaciji.',
   'rooms.includes': 'Ponuda uključuje',
 
   // Wellness

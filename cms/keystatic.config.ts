@@ -217,7 +217,6 @@ export default config({
           beds: fields.text({ label: 'Kreveti' }),
           maxGuests: fields.integer({ label: 'Najviše gostiju' }),
           features: fields.array(fields.text({ label: 'Sadržaj' }), { label: 'Sadržaji u sobi', itemLabel: (f) => f.value }),
-          priceFrom: fields.number({ label: 'Cijena od (EUR)', description: 'Samo potvrđene cijene' }),
           image: img('rooms', 'Glavna fotografija'),
           gallery: fields.array(img('rooms'), { label: 'Dodatne fotografije', itemLabel: (i) => i.fields.alt.value }),
         },
