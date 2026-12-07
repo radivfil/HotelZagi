@@ -78,6 +78,66 @@
     ],
     "gen": "/uploads/_gen/hotel/restoran-zagi-ulaz-bike-friendly"
   },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-1"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-2"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-3"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-4"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-5"
+  },
   "/uploads/restaurant/restoran-nedjeljni-svedski-stol.jpg": {
     "width": 1900,
     "height": 1425,
@@ -113,6 +173,18 @@
       1900
     ],
     "gen": "/uploads/_gen/restaurant/restoran-stol-detalj"
+  },
+  "/uploads/restaurant/restoran-stol-zeleni-zid.jpg": {
+    "width": 1920,
+    "height": 1245,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-stol-zeleni-zid"
   },
   "/uploads/restaurant/restoran-strudla.jpg": {
     "width": 1900,

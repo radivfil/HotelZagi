@@ -39,6 +39,12 @@
     { "src": "/uploads/hotel/hotel-zagi-procelje.jpg", "alt": "Fasada Hotelu Zagi z szyldem i parkingiem", "category": "hotel", "wide": false },
     { "src": "/uploads/hotel/oroslavje-iz-zraka.jpg", "alt": "Oroslavje z lotu ptaka", "category": "hotel", "wide": false },
     { "src": "/uploads/rooms/soba-bracni-krevet-crveni-tonovi.jpg", "alt": "Pokój z łóżkiem małżeńskim w odcieniach czerwieni", "category": "rooms", "wide": false },
-    { "src": "/uploads/restaurant/restoran-stol-detalj.jpg", "alt": "Detal odświętnie nakrytego stołu", "category": "restaurant", "wide": false }
+    { "src": "/uploads/restaurant/restoran-stol-detalj.jpg", "alt": "Detal odświętnie nakrytego stołu", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg", "alt": "Nakryty stół na tle zielonej ściany z roślin", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg", "alt": "Długi stół dla grup w sali restauracji z obrazami na ścianie", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg", "alt": "Długi stół dla grup z krzesłami w paski, widok z boku", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg", "alt": "Długi stół dla grup i bufet w głębi sali", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg", "alt": "Długi stół dla grup z kwiatami i złożonymi serwetkami", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg", "alt": "Talerze, kieliszki i złożone serwetki na długim stole dla grup", "category": "restaurant", "wide": false }
   ]
 }

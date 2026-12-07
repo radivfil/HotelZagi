@@ -219,6 +219,42 @@
       "alt": "Detalj svečano postavljenog stola",
       "category": "restaurant",
       "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
+      "alt": "Postavljen stol ispred zelenog zida od bilja",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+      "alt": "Dugi stol za grupe u dvorani restorana sa slikama na zidu",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+      "alt": "Dugi stol za grupe s prugastim stolicama, pogled sa strane",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+      "alt": "Dugi stol za grupe i pult za posluživanje u dnu dvorane",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
+      "alt": "Dugi stol za grupe s cvijećem i složenim salvetama",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+      "alt": "Tanjuri, čaše i složene salvete na dugom stolu za grupe",
+      "category": "restaurant",
+      "wide": false
     }
   ]
 }

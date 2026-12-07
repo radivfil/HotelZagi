@@ -219,6 +219,42 @@
       "alt": "Detail of a festive table",
       "category": "restaurant",
       "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
+      "alt": "Laid table in front of a green plant wall",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+      "alt": "Long group table in the dining room with paintings on the wall",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+      "alt": "Long group table with striped chairs, seen from the side",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+      "alt": "Long group table and a serving counter at the end of the dining room",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
+      "alt": "Long group table with flowers and folded napkins",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+      "alt": "Plates, glasses and folded napkins on a long group table",
+      "category": "restaurant",
+      "wide": false
     }
   ]
 }

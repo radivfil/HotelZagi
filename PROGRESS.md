@@ -118,6 +118,17 @@ Datum: 7. 12. 2026. Commit: `feat(naslovnica): hero slider mijenja slike svakih 
 - `scripts/test-hero.mjs` očekuje interval od 3,5 s; nijedna provjera nije uklonjena. Test preglednika pokreće nadzornik.
 - Nema novih TODO-ova ni pitanja.
 
+### Z3b – Restoran
+
+Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise slika treba pregledati izvorni govornik.
+
+**1. Fotografije restorana i grupnih dolazaka** – `content(restoran): nove fotografije restorana i grupnih dolazaka`
+
+- `zagi44` i `zagi45` već su bile na stranici (`restoran-svecano-postavljen-stol.jpg` i `restoran-stol-detalj.jpg`), pa nisu dodane ponovno. `zagi44` ostaje glavna slika stranice Restoran.
+- `zagi43` je nova i stoji u odjeljku „Naša priča” umjesto `zagi45`. `zagi45` ostaje u galeriji.
+- `z-4` je u odjeljku „Vaša proslava, naša briga” umjesto slike predjela.
+- `zagi43` i `z-1` do `z-5` dodane su u galeriju, u kategoriju Restoran. Stranica Restoran nema vlastitu galeriju, a nove sekcije nisu dodavane.
+
 ## Z4
 
 Čeka.
