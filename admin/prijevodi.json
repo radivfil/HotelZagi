@@ -1,0 +1,436 @@
+{
+  "restoran": {
+    "en": {
+      "hero.eyebrow": "9e40aafcf1cb9bd7",
+      "hero.title": "de974632d5147c63",
+      "hero.lead": "d6df1d762e964955",
+      "hero.image.alt": "611116ae28ef3586",
+      "story.eyebrow": "e6f4608e656c4a91",
+      "story.heading": "1f4eb81ba355acea",
+      "story.paragraphs": "732cf12b42f150df",
+      "story.image.alt": "e4d037c563613f9b",
+      "facts.0.value": "bbad942cc861ecda",
+      "facts.0.label": "ffedf56e526a2673",
+      "facts.1.value": "574d57d752aa58dc",
+      "facts.1.label": "d7ceff2acd348ec9",
+      "facts.2.value": "458c10e6c5c488a5",
+      "facts.2.label": "bbce389212935632",
+      "catering.eyebrow": "9c3c655c5ff922c8",
+      "catering.heading": "1c9d87ba3e0e5819",
+      "catering.paragraphs": "8974ff29fcd6d4af",
+      "catering.list": "b10178f23d9652f8",
+      "catering.image.alt": "2f7cc52b7e85762a",
+      "wine.eyebrow": "0fdbf87cc8f90db7",
+      "wine.heading": "0b8088352825a779",
+      "wine.paragraphs": "709f678d2618bbce",
+      "haccp.heading": "d0b4cbca023927e5",
+      "haccp.paragraphs": "71cbcb73a74912c8"
+    },
+    "pl": {
+      "hero.eyebrow": "9e40aafcf1cb9bd7",
+      "hero.title": "de974632d5147c63",
+      "hero.lead": "d6df1d762e964955",
+      "hero.image.alt": "611116ae28ef3586",
+      "story.eyebrow": "e6f4608e656c4a91",
+      "story.heading": "1f4eb81ba355acea",
+      "story.paragraphs": "732cf12b42f150df",
+      "story.image.alt": "e4d037c563613f9b",
+      "facts.0.value": "bbad942cc861ecda",
+      "facts.0.label": "ffedf56e526a2673",
+      "facts.1.value": "574d57d752aa58dc",
+      "facts.1.label": "d7ceff2acd348ec9",
+      "facts.2.value": "458c10e6c5c488a5",
+      "facts.2.label": "bbce389212935632",
+      "catering.eyebrow": "9c3c655c5ff922c8",
+      "catering.heading": "1c9d87ba3e0e5819",
+      "catering.paragraphs": "8974ff29fcd6d4af",
+      "catering.list": "b10178f23d9652f8",
+      "catering.image.alt": "2f7cc52b7e85762a",
+      "wine.eyebrow": "0fdbf87cc8f90db7",
+      "wine.heading": "0b8088352825a779",
+      "wine.paragraphs": "709f678d2618bbce",
+      "haccp.heading": "d0b4cbca023927e5",
+      "haccp.paragraphs": "71cbcb73a74912c8"
+    }
+  },
+  "smjestaj": {
+    "en": {
+      "hero.eyebrow": "ada167ebaca8fef4",
+      "hero.title": "b487fede6ad42f37",
+      "hero.lead": "c26a16e7560e322b",
+      "hero.image.alt": "f5eba5b6174a0435",
+      "intro.heading": "66e7f921fd7835cc",
+      "intro.paragraphs": "a28371ab9cc62ea7",
+      "sections.0.heading": "8f5e6764cc36af90",
+      "sections.0.paragraphs": "1e2f14cde1956d2d",
+      "sections.0.list": "01584552ed11cf6c",
+      "cta.heading": "fd8c50fdb72f1f54",
+      "cta.text": "7d2a70a6c7f0071b",
+      "cta.primary.label": "7386cfd2f1e3667d",
+      "cta.secondary.label": "4f7a3a83085d49d4"
+    },
+    "pl": {
+      "hero.eyebrow": "ada167ebaca8fef4",
+      "hero.title": "b487fede6ad42f37",
+      "hero.lead": "c26a16e7560e322b",
+      "hero.image.alt": "f5eba5b6174a0435",
+      "intro.heading": "66e7f921fd7835cc",
+      "intro.paragraphs": "a28371ab9cc62ea7",
+      "sections.0.heading": "8f5e6764cc36af90",
+      "sections.0.paragraphs": "1e2f14cde1956d2d",
+      "sections.0.list": "01584552ed11cf6c",
+      "cta.heading": "fd8c50fdb72f1f54",
+      "cta.text": "7d2a70a6c7f0071b",
+      "cta.primary.label": "7386cfd2f1e3667d",
+      "cta.secondary.label": "4f7a3a83085d49d4"
+    }
+  },
+  "soba/apartman": {
+    "en": {
+      "name": "eea012b609f21fcb",
+      "summary": "0b2c64a1545e987f",
+      "features": "125f08cf75aba672"
+    },
+    "pl": {
+      "name": "eea012b609f21fcb",
+      "summary": "0b2c64a1545e987f",
+      "features": "125f08cf75aba672"
+    }
+  },
+  "soba/cetverokrevetna-obiteljska": {
+    "en": {
+      "name": "cfc986a1f70f488f",
+      "summary": "af24d26078ee6f8b",
+      "description": "a1e70c9a2a85014f",
+      "beds": "6bdee810a9e647fe",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "134d7fd682ece4f6"
+    },
+    "pl": {
+      "name": "cfc986a1f70f488f",
+      "summary": "af24d26078ee6f8b",
+      "description": "a1e70c9a2a85014f",
+      "beds": "6bdee810a9e647fe",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "134d7fd682ece4f6"
+    }
+  },
+  "soba/dvokrevetna-bracni-krevet": {
+    "en": {
+      "name": "7f81bc8ee760a9f2",
+      "summary": "f4183f965e47371a",
+      "description": "13626321d48aedb2",
+      "beds": "1ddb88f0f40ec746",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "4e169cc83cc67525",
+      "gallery.0.alt": "98c96073eefd4a22",
+      "gallery.1.alt": "02186f805759842e"
+    },
+    "pl": {
+      "name": "7f81bc8ee760a9f2",
+      "summary": "f4183f965e47371a",
+      "description": "13626321d48aedb2",
+      "beds": "1ddb88f0f40ec746",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "4e169cc83cc67525",
+      "gallery.0.alt": "98c96073eefd4a22",
+      "gallery.1.alt": "02186f805759842e"
+    }
+  },
+  "soba/dvokrevetna-odvojeni-kreveti": {
+    "en": {
+      "name": "90258c55bdeefdd7",
+      "summary": "953649242421c296",
+      "description": "5c53833bacbfa3f8",
+      "beds": "1cd04576dc110ae0",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "79e994398cf28c95"
+    },
+    "pl": {
+      "name": "90258c55bdeefdd7",
+      "summary": "953649242421c296",
+      "description": "5c53833bacbfa3f8",
+      "beds": "1cd04576dc110ae0",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "79e994398cf28c95"
+    }
+  },
+  "soba/king-trokrevetna-balkon": {
+    "en": {
+      "name": "5afb62fbc6c4a445",
+      "summary": "ce8ddc9f6ea1040a",
+      "features": "340e66ad39003ce2"
+    },
+    "pl": {
+      "name": "5afb62fbc6c4a445",
+      "summary": "ce8ddc9f6ea1040a",
+      "features": "340e66ad39003ce2"
+    }
+  },
+  "soba/standard-dvokrevetna-bracni-krevet": {
+    "en": {
+      "name": "a7704a963d7c9160",
+      "summary": "d2b404efd66065f9",
+      "beds": "441990346380f6af",
+      "features": "125f08cf75aba672"
+    },
+    "pl": {
+      "name": "a7704a963d7c9160",
+      "summary": "d2b404efd66065f9",
+      "beds": "441990346380f6af",
+      "features": "125f08cf75aba672"
+    }
+  },
+  "soba/trokrevetna": {
+    "en": {
+      "name": "e1d77ce013988865",
+      "summary": "92378286036ccecd",
+      "description": "36b2d4f2a2895056",
+      "beds": "1e4cd40a7d9a2def",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "5681974ec6592fcf"
+    },
+    "pl": {
+      "name": "e1d77ce013988865",
+      "summary": "92378286036ccecd",
+      "description": "36b2d4f2a2895056",
+      "beds": "1e4cd40a7d9a2def",
+      "features": "7f9a33f32298c29b",
+      "image.alt": "5681974ec6592fcf"
+    }
+  },
+  "soba/wellness-paket": {
+    "en": {
+      "name": "2635816809f9b37f",
+      "summary": "b114bd37b56a8a39",
+      "description": "c585899a410c91e9",
+      "beds": "a847b943ea547846",
+      "features": "7f9a33f32298c29b",
+      "includes": "b03f5015cab13c11",
+      "image.alt": "4ee53879ef622d33",
+      "gallery.0.alt": "0f7a578baac57a1e"
+    },
+    "pl": {
+      "name": "2635816809f9b37f",
+      "summary": "b114bd37b56a8a39",
+      "description": "c585899a410c91e9",
+      "beds": "a847b943ea547846",
+      "features": "7f9a33f32298c29b",
+      "includes": "b03f5015cab13c11",
+      "image.alt": "4ee53879ef622d33",
+      "gallery.0.alt": "0f7a578baac57a1e"
+    }
+  },
+  "wellness": {
+    "en": {
+      "hero.eyebrow": "577a7bb5ed9e8c14",
+      "hero.title": "a6e1c34b645428d1",
+      "hero.lead": "8d36b82be850fba7",
+      "hero.image.alt": "95a0597910f46931",
+      "quote": "5b9dea3beb52d864",
+      "intro.heading": "8b8b09b239707fb8",
+      "intro.paragraphs": "0982ed0b31e929ed",
+      "saunasIntro.heading": "284a2d6f65c5a55d",
+      "saunasIntro.lead": "42a2db2a17970d83",
+      "relaxIntro.heading": "ec8411d3622b7061",
+      "relaxIntro.lead": "de0938982f18b8a6",
+      "facilities.0.name": "8228541f09afce7c",
+      "facilities.0.tagline": "56e7cec0f6fdfe8c",
+      "facilities.0.paragraphs": "5958c573d5e6e9aa",
+      "facilities.0.image.alt": "22a2af3708247fd7",
+      "facilities.1.name": "17934c0a35b1cc3e",
+      "facilities.1.tagline": "1f41bca69f268514",
+      "facilities.1.paragraphs": "14956bc1abf07c85",
+      "facilities.1.image.alt": "c8d00495d1bae5ba",
+      "facilities.2.name": "b14d30a389f46ef1",
+      "facilities.2.tagline": "8c7d249ea4e6dcb7",
+      "facilities.2.paragraphs": "9611d3f9b38b7845",
+      "facilities.2.image.alt": "b8167706b10ddd01",
+      "facilities.3.name": "8606766c89eea1d8",
+      "facilities.3.tagline": "f3a973b3a740a944",
+      "facilities.3.paragraphs": "46a0411955fb1b52",
+      "facilities.3.image.alt": "9a701dd8af90c0e7",
+      "facilities.4.name": "bda378808e788383",
+      "facilities.4.tagline": "ce2b9e50a92e8bdf",
+      "facilities.4.image.alt": "c9e1df0ee63d1fa2",
+      "facilities.5.name": "2f28108b2638ea65",
+      "facilities.5.tagline": "2bc997abfa72c3cc",
+      "facilities.5.image.alt": "0a3fe038753ec1da",
+      "facilities.6.name": "852243a1a2170bef",
+      "facilities.6.tagline": "72335185df22bf99",
+      "facilities.6.image.alt": "918823d10ecf9a5c",
+      "facilities.7.name": "275566d409522463",
+      "facilities.7.tagline": "ea544cadca3094f2",
+      "facilities.7.image.alt": "c92d58db9a0b047c",
+      "facilities.8.name": "315da9e8ac4c3626",
+      "facilities.8.tagline": "273508df7a5ab616",
+      "facilities.8.image.alt": "9e5490d5a2df193f",
+      "packages.heading": "b5ea6ced7161225e",
+      "packages.text": "5738ffccf11a22c8",
+      "packages.items": "773258c428914cde",
+      "thermalPackages.heading": "f30d76e9d9588340",
+      "thermalPackages.text": "0e44b3f0ba787257",
+      "thermalPackages.partners": "4b186562f220d861",
+      "booking.heading": "7a5ece25e515d03e",
+      "booking.text": "8bf5a79deb38baf2"
+    },
+    "pl": {
+      "hero.eyebrow": "577a7bb5ed9e8c14",
+      "hero.title": "a6e1c34b645428d1",
+      "hero.lead": "8d36b82be850fba7",
+      "hero.image.alt": "95a0597910f46931",
+      "quote": "5b9dea3beb52d864",
+      "intro.heading": "8b8b09b239707fb8",
+      "intro.paragraphs": "0982ed0b31e929ed",
+      "saunasIntro.heading": "284a2d6f65c5a55d",
+      "saunasIntro.lead": "42a2db2a17970d83",
+      "relaxIntro.heading": "ec8411d3622b7061",
+      "relaxIntro.lead": "de0938982f18b8a6",
+      "facilities.0.name": "8228541f09afce7c",
+      "facilities.0.tagline": "56e7cec0f6fdfe8c",
+      "facilities.0.paragraphs": "5958c573d5e6e9aa",
+      "facilities.0.image.alt": "22a2af3708247fd7",
+      "facilities.1.name": "17934c0a35b1cc3e",
+      "facilities.1.tagline": "1f41bca69f268514",
+      "facilities.1.paragraphs": "14956bc1abf07c85",
+      "facilities.1.image.alt": "c8d00495d1bae5ba",
+      "facilities.2.name": "b14d30a389f46ef1",
+      "facilities.2.tagline": "8c7d249ea4e6dcb7",
+      "facilities.2.paragraphs": "9611d3f9b38b7845",
+      "facilities.2.image.alt": "b8167706b10ddd01",
+      "facilities.3.name": "8606766c89eea1d8",
+      "facilities.3.tagline": "f3a973b3a740a944",
+      "facilities.3.paragraphs": "46a0411955fb1b52",
+      "facilities.3.image.alt": "9a701dd8af90c0e7",
+      "facilities.4.name": "bda378808e788383",
+      "facilities.4.tagline": "ce2b9e50a92e8bdf",
+      "facilities.4.image.alt": "c9e1df0ee63d1fa2",
+      "facilities.5.name": "2f28108b2638ea65",
+      "facilities.5.tagline": "2bc997abfa72c3cc",
+      "facilities.5.image.alt": "0a3fe038753ec1da",
+      "facilities.6.name": "852243a1a2170bef",
+      "facilities.6.tagline": "72335185df22bf99",
+      "facilities.6.image.alt": "918823d10ecf9a5c",
+      "facilities.7.name": "275566d409522463",
+      "facilities.7.tagline": "ea544cadca3094f2",
+      "facilities.7.image.alt": "c92d58db9a0b047c",
+      "facilities.8.name": "315da9e8ac4c3626",
+      "facilities.8.tagline": "273508df7a5ab616",
+      "facilities.8.image.alt": "9e5490d5a2df193f",
+      "packages.heading": "b5ea6ced7161225e",
+      "packages.text": "5738ffccf11a22c8",
+      "packages.items": "773258c428914cde",
+      "thermalPackages.heading": "f30d76e9d9588340",
+      "thermalPackages.text": "0e44b3f0ba787257",
+      "thermalPackages.partners": "4b186562f220d861",
+      "booking.heading": "7a5ece25e515d03e",
+      "booking.text": "8bf5a79deb38baf2"
+    }
+  },
+  "ponuda/nedjeljni-svedski-stol": {
+    "en": {
+      "title": "c4ef4ea725c72949",
+      "summary": "64a9cba07ac80018",
+      "details": "a18c0d06ace24795",
+      "schedule.days": "e5614277b065b49f",
+      "image.alt": "b5eb96d5f1069e0d"
+    },
+    "pl": {
+      "title": "c4ef4ea725c72949",
+      "summary": "64a9cba07ac80018",
+      "details": "a18c0d06ace24795",
+      "schedule.days": "e5614277b065b49f",
+      "image.alt": "b5eb96d5f1069e0d"
+    }
+  },
+  "ponuda/primjer-riblji-svedski-stol": {
+    "en": {
+      "title": "c75986b3299eb891",
+      "summary": "6377a0d95491d1d5",
+      "image.alt": "5765afee819b135a"
+    },
+    "pl": {
+      "title": "c75986b3299eb891",
+      "summary": "6377a0d95491d1d5",
+      "image.alt": "5765afee819b135a"
+    }
+  },
+  "ponuda/primjer-sezonska-ponuda": {
+    "en": {
+      "title": "bdd55df7d29a10b7",
+      "summary": "114ed45c52b1c6f5",
+      "image.alt": "c5f4e0f2e55ae7a2"
+    },
+    "pl": {
+      "title": "bdd55df7d29a10b7",
+      "summary": "114ed45c52b1c6f5",
+      "image.alt": "c5f4e0f2e55ae7a2"
+    }
+  },
+  "ponuda/zimski-meni": {
+    "en": {
+      "title": "170fe0c26eab28f0",
+      "summary": "f58762cb3ba3a6cf",
+      "details": "9b7ed03ed671530b",
+      "image.alt": "2db3c5f1e3d2a0f8"
+    },
+    "pl": {
+      "title": "170fe0c26eab28f0",
+      "summary": "f58762cb3ba3a6cf",
+      "details": "9b7ed03ed671530b",
+      "image.alt": "2db3c5f1e3d2a0f8"
+    }
+  },
+  "ponude-naslovi": {
+    "en": {
+      "offers.eyebrow": "721beebade2dcf55",
+      "offers.heading": "7b25715c7620b2cf",
+      "offers.lead": "80353f2978000b5a",
+      "offers.soonHeading": "8e5003af3db9fa5f",
+      "offers.emptyText": "1a32ca212fa16dbf"
+    },
+    "pl": {
+      "offers.eyebrow": "721beebade2dcf55",
+      "offers.heading": "7b25715c7620b2cf",
+      "offers.lead": "80353f2978000b5a",
+      "offers.soonHeading": "8e5003af3db9fa5f",
+      "offers.emptyText": "1a32ca212fa16dbf"
+    }
+  },
+  "jelovnik": {
+    "en": {
+      "dishes.heading": "86fcf06917f53646",
+      "dishes.lead": "17e5c16da44e7e2b",
+      "dishes.items.0.name": "df5d330752001d09",
+      "dishes.items.0.text": "65ec22ea2b151383",
+      "dishes.items.0.image.alt": "f8a01ec5a03a0274",
+      "dishes.items.1.name": "7061c2c68bcafcab",
+      "dishes.items.1.text": "529c4d436a27b4ca",
+      "dishes.items.1.image.alt": "c5f4e0f2e55ae7a2",
+      "dishes.items.2.name": "e30e7af4d7668f82",
+      "dishes.items.2.text": "d624d8f06a4816ed",
+      "dishes.items.2.image.alt": "c2009e4b9094f913",
+      "dishes.items.3.name": "b23eec767a972be7",
+      "dishes.items.3.text": "89bb681eb7b4b66f",
+      "dishes.items.3.image.alt": "93351cd40d689a05",
+      "specialities": "91f0f8738a8489d5"
+    },
+    "pl": {
+      "dishes.heading": "86fcf06917f53646",
+      "dishes.lead": "17e5c16da44e7e2b",
+      "dishes.items.0.name": "df5d330752001d09",
+      "dishes.items.0.text": "65ec22ea2b151383",
+      "dishes.items.0.image.alt": "f8a01ec5a03a0274",
+      "dishes.items.1.name": "7061c2c68bcafcab",
+      "dishes.items.1.text": "529c4d436a27b4ca",
+      "dishes.items.1.image.alt": "c5f4e0f2e55ae7a2",
+      "dishes.items.2.name": "e30e7af4d7668f82",
+      "dishes.items.2.text": "d624d8f06a4816ed",
+      "dishes.items.2.image.alt": "c2009e4b9094f913",
+      "dishes.items.3.name": "b23eec767a972be7",
+      "dishes.items.3.text": "89bb681eb7b4b66f",
+      "dishes.items.3.image.alt": "93351cd40d689a05",
+      "specialities": "91f0f8738a8489d5"
+    }
+  }
+}

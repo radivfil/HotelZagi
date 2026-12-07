@@ -24,6 +24,7 @@ npm run test:dashes    # nijedna crtica na početku/kraju retka (375/768/1024/14
 npm run test:paths     # obilazak svih stranica: nijedan 404, svi interni URL-ovi s base-om
 npm run test:invisible # nema NBSP/WJ u title, meta, JSON-LD, alt i URL-ovima (čita dist/)
 npm run test:booking   # gumbi „Rezerviraj” i booking traka: adresa, jezik, nova kartica, mobitel
+npm run test:admin     # admin panel na privremenoj kopiji sadržaja (ne treba poslužitelj)
 npm test               # sve provjere (potreban build + preview)
 ```
 
@@ -46,9 +47,9 @@ cms/keystatic.config.ts pripremljena konfiguracija admin panela (neaktivna)
 docs/                   CMS-PLAN, NOVI-JEZIK, CHATBOT-PLAN, SEO, screens/
 ```
 
-## Uređivanje sadržaja (dok nema admin panela)
+## Uređivanje sadržaja izravno u datotekama
 
-Sav tekst je u `src/content/**` – u komponentama nema sadržaja.
+Za pet glavnih cjelina koristite admin panel (`npm run admin`). Sav tekst je u `src/content/**` – u komponentama nema sadržaja.
 
 - **Hero slajdovi:** `src/content/pages/<jezik>/home.json` → `heroSlides` (slika, naslov, podnaslov, gumb). Redoslijed u popisu = redoslijed slajdova. Trajanje slajda: `src/content/settings/global.json` → `slider.intervalMs`. Uz uključeno „smanjeno kretanje” u sustavu slider se namjerno ne mijenja sam; za testiranje u `npm run dev` otvorite `/hr/?autoplay=1`.
 - **Sobe:** jedan JSON po tipu sobe u `src/content/rooms/<jezik>/`.
@@ -118,7 +119,7 @@ Ukratko: `enabled: true` u `src/i18n/config.ts`, rječnik `src/i18n/ui/<kod>.ts`
 
 ## Admin panel (CMS)
 
-Pripremljeno, nije instalirano. `PUBLIC_CMS_ENABLED=true` + instalacija Keystatica → admin na `/keystatic` (i `/admin`). Detaljno: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
+`npm run admin` → `http://localhost:4500`. Uređuje restoran, smještaj, wellness, ponude i jelovnik na tri jezika i označava prijevode koje treba ažurirati. Radi samo lokalno i nije dio objavljene stranice. Upute: [admin/README.md](admin/README.md). Raniji plan s Keystaticom: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
 
 ## AI chatbot
 

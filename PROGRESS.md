@@ -319,9 +319,63 @@ TODO: potvrditi s hotelom:
 - želi li hotel poveznicu (kao sada) ili ugrađeni widget; widget učitava vanjsku skriptu, pa treba i odobrenje vlasnika
 - ostaje li ista adresa kad novi web zamijeni zagi.hr, jer `booknow.php` stoji na toj domeni
 
-## Z5
+## Z5 – Admin panel
 
-Čeka.
+Datum: 7. 12. 2026. Commit: `feat(admin): lokalni panel za pet cjelina s oznakama prijevoda (Z5)`.
+
+### Prijedlog rješenja i obrazloženje
+
+| Rješenje | Poslužitelj | Računi | Oznaka „treba ažurirati” po polju |
+| --- | --- | --- | --- |
+| Keystatic (raniji plan) | treba za rad preko interneta | GitHub ili Keystatic Cloud | nema |
+| Sveltia CMS | ne treba | GitHub za svakog urednika | nema |
+| **Vlastiti lokalni panel (odabrano)** | ne treba, radi na računalu | ne treba | ima |
+
+Odabran je mali vlastiti panel jer jedini ispunjava pravila za prijevode iz zadatka bez novih računa, plaćenih usluga, vanjskih skripti i API ključeva. Ne dodaje nijedan npm paket. Sadržaj ostaje u istim JSON datotekama, pa se kasnije može prijeći na drugi sustav.
+
+**Ograničenje:** panel radi samo na računalu na kojem je repozitorij. Hotel ga zasad ne može sam otvoriti preko interneta, a izmjene se na stranici vide tek nakon commita i objave. Za samostalan rad hotela treba odluka vlasnika (pitanja niže).
+
+### Napravljeno
+
+- `npm run admin` otvara panel na `http://localhost:4500`. Upute su u `admin/README.md`.
+- Cjeline su točno one iz `brief/admin.md`: Restoran, Smještaj, Wellness, Aktualne ponude i Jelovnik (istaknuta jela i popis specijaliteta sa stranice Restoran).
+- Ponude se mogu dodavati, mijenjati i arhivirati. Nova ponuda nije vidljiva dok joj se ne promijeni status.
+- Fotografije imaju fiksna mjesta i mogu se zamijeniti. Sada ih je: Restoran 3, Smještaj 12, Wellness 10, Ponude 4 (po jedna za svaku ponudu), Jelovnik 4.
+- Vijesti nisu rađene jer čekaju potvrdu vlasnika.
+
+Pravila za prijevode:
+
+| Zahtjev | Stanje |
+| --- | --- |
+| a) izmjena HR označava EN i PL | napravljeno, po polju; radi i kad se HR datoteka promijeni mimo panela |
+| b) do potvrde ostaje stari prijevod | napravljeno |
+| c) strojni prijevod | nije uveden, čeka odobrenje vlasnika |
+| d) bez objave bez potvrde osobe | napravljeno; panel odbija nepotvrđen prijevod |
+| e) baza znanja chatbota | **nije napravljeno**: baza nastaje u Z6, gdje je treba spojiti na iste oznake |
+| f) pregled po jeziku | napravljeno, stranica „Treba ažurirati” i `npm run admin:status` |
+
+- Cijene se u panelu ne mogu upisati (pravilo 7).
+- Početno stanje smatra sve sadašnje prijevode usklađenima s hrvatskim. To ne znači da su jezično pregledani; pregled EN i PL i dalje čeka.
+- Panel sluša samo na ovom računalu i odbija zahtjeve drugih web-stranica. Nema prijavu, pa se ne smije izložiti na mrežu.
+- Sadržaj i izgled stranice nisu mijenjani.
+
+### Provjere
+
+- `npm run check`: 0 grešaka. CI build: 35 stranica, `base=/HotelZagi`.
+- Novi `test:admin` radi na privremenoj kopiji, ne treba poslužitelj i provjerava pravila, zaštitu, sučelje u Chromiumu i da panela nema u `dist/`.
+- `test:invisible`, `test:paths`, `test:hero`, `test:dashes` i `test:booking`: prolaze.
+- Jednokratno je izgrađena kopija stranice sa sadržajem promijenjenim kroz panel (tekst, slike, nova ponuda): build prolazi i prikaz po jezicima je ispravan.
+- `test:hero` je pao kad je podmapa bila samo u `BASE_URL`, a prošao s `BASE_URL=http://localhost:4331` i podmapom u `BASE_PATH`. Vjerojatno je `BASE_PATH` već bio postavljen u okolini, pa je podmapa dodana dvaput.
+- Za čišćenje: `test-results/site/` i `test-results/z5-build.mjs` ostali su od jednokratne provjere jer izvršitelj nema dopuštenje za brisanje. Nisu u gitu i mogu se obrisati. Dok postoje, `npm run check` pregledava i tu kopiju (145 datoteka).
+
+### Pitanja za vlasnika
+
+- Tko će uređivati sadržaj: hotel sam ili Filip prema dogovoru? Ako hotel, treba odabrati pristup preko interneta (GitHub računi ili poslužitelj s prijavom).
+- Koliko fotografija po cjelini klijent smije mijenjati? Zasad su to sva postojeća mjesta.
+- Je li „Jelovnik” sadašnji popis jela ili hotel želi cijeli jelovnik? Za njega trebaju podaci i odluka o cijenama.
+- Smiju li se u ponudama objavljivati cijene koje hotel sam upiše?
+- Želite li vijesti/novosti?
+- Želite li strojni prijevod kao nacrt (API ključ i trošak)?
 
 ## Z6
 
@@ -346,6 +400,7 @@ TODO: potvrditi s hotelom:
 - Pregled poljskog prijevoda (izvorni govornik).
 - Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
 - WebBooking (`brief/webbooking.md`): potvrda adrese, hotelId-a i parametara, podrška za poljski, poveznica ili widget te adresa rezervacija nakon zamjene weba zagi.hr (vidi Z4).
+- Admin panel: tko uređuje i kako pristupa, broj fotografija po cjelini, opseg jelovnika, cijene u ponudama, vijesti i strojni prijevod (pitanja u Z5).
 - Razdoblje Zimskog menija (od – do).
 - Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
