@@ -3,10 +3,24 @@
 //  - gumb „Rezerviraj” je vidljiv, dovoljno velik i ništa ga ne prekriva; nema vodoravnog pomicanja
 //  - klik i booking traka otvaraju novu karticu s datumima, a stranica hotela ostaje otvorena
 // WebBooking se pritom NE poziva: zahtjevi prema njemu presreću se i dobivaju praznu stranicu.
-// Pokretanje: kao test:paths (BASE_URL + BASE_PATH), zatim `npm run test:booking`.
+// Pokretanje: `npm run test:booking` uz dev poslužitelj ili poslužen dist/. Podmapa se zadaje
+// kroz BASE_PATH=/HotelZagi ili izravno u BASE_URL=http://localhost:4331/HotelZagi/.
 import { chromium } from 'playwright';
 
-const BASE = (process.env.BASE_URL ?? 'http://localhost:4321').replace(/\/+$/, '') + (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+const ORIGIN = (process.env.BASE_URL ?? 'http://localhost:4321').replace(/\/+$/, '');
+// Git Bash na Windowsima pretvara /HotelZagi u C:/Program Files/Git/HotelZagi – vrati izvornu podmapu
+const BASE_PATH = (process.env.BASE_PATH ?? '').replace(/^[a-z]:[\\/].*[\\/]Git(?=[\\/])/i, '').replace(/^[\\/]+|[\\/]+$/g, '');
+const BASE = !BASE_PATH || new URL(ORIGIN).pathname === `/${BASE_PATH}` ? ORIGIN : `${ORIGIN}/${BASE_PATH}`;
+
+// Bez ispravnog poslužitelja sve bi provjere tiho gledale 404 stranicu
+for (const lang of ['hr', 'en', 'pl']) {
+  const status = await fetch(`${BASE}/${lang}/`).then((r) => r.status, (e) => e.cause?.code ?? e.message);
+  if (status !== 200) {
+    console.error(`✗ ${BASE}/${lang}/ vraća ${status} umjesto 200 – problem je u poslužitelju ili podmapi, ne u gumbima.`);
+    console.error('  Provjerite BASE_URL i BASE_PATH te je li dist/ izgrađen s istom podmapom. Za serve.mjs zadajte punu putanju do dist/.');
+    process.exit(1);
+  }
+}
 const BOOKING_URL = process.env.PUBLIC_WEBBOOKING_URL || 'https://www.zagi.hr/booknow.php';
 // Jezik koji WebBooking prima; pl ide na en dok hotel ne potvrdi podršku (BOOKING.languages)
 const LANGS = { hr: 'hr', en: 'en', pl: 'en' };
@@ -29,7 +43,13 @@ const isBooking = (url) => url.href.startsWith(BOOKING_URL);
 
 for (const { name, ...options } of VIEWPORTS) {
   const context = await browser.newContext({ ...options, reducedMotion: 'reduce' });
-  await context.route(isBooking, (route) => route.fulfill({ contentType: 'text/html', body: '<title>WebBooking</title>' }));
+  // Astrova razvojna traka postoji samo uz `npm run dev` i na mobitelu prekriva donju traku
+  await context.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const style = document.createElement('style');
+    style.textContent = 'astro-dev-toolbar { display: none !important; }';
+    document.head.append(style);
+  }));
+  await context.route(isBooking,(route) => route.fulfill({ contentType: 'text/html', body: '<title>WebBooking</title>' }));
 
   for (const [lang, bookingLang] of Object.entries(LANGS)) {
     const page = await context.newPage();
@@ -50,11 +70,13 @@ for (const { name, ...options } of VIEWPORTS) {
     // stalno vidljiv gumb: donja traka na mobitelu, zaglavlje na računalu
     await page.goto(`${BASE}/${lang}/`, { waitUntil: 'networkidle' });
     const button = page.locator(options.isMobile ? '.mobile-cta__book' : '.site-header__book');
-    const free = await button.evaluate((el) => {
+    const { fits, cover } = await button.evaluate((el) => {
       const b = el.getBoundingClientRect();
-      return b.height >= 44 && b.right <= innerWidth && b.bottom <= innerHeight && el.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2));
+      const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      return { fits: b.height >= 44 && b.right <= innerWidth && b.bottom <= innerHeight, cover: el.contains(top) ? '' : (top?.localName ?? 'izvan zaslona') };
     });
-    ok(free, `${name} /${lang}/: gumb za rezervaciju je vidljiv, ≥ 44 px i nije prekriven`);
+    ok(fits && !cover, `${name} /${lang}/: gumb za rezervaciju je vidljiv, ≥ 44 px i nije prekriven${cover && ` (prekriva ga: ${cover})`}`);
+    if (cover) continue; // klik bi samo čekao do isteka vremena
 
     const [tab] = await Promise.all([context.waitForEvent('page'), button.click()]);
     await tab.waitForURL(isBooking);

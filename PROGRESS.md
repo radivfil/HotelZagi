@@ -304,6 +304,14 @@ Napomene za pokretanje u Git Bashu:
 - `BASE_PATH=/HotelZagi` se pri buildu pretvori u `C:/Program Files/Git/HotelZagi`. Koristiti `BASE_PATH=HotelZagi`; konfiguracija sama dodaje kosu crtu.
 - `serve.mjs` s relativnom putanjom `dist` vraćao je 404 za sve stranice, a s punom putanjom do `dist` radi. `test:dashes` pritom prolazi i na 404 stranicama, pa sam za sebe nije dokaz da je poslužitelj ispravan.
 
+Ispravak nakon provjere nadzornika (pokušaj 1/3) – `fix(test): test:booking radi na dev poslužitelju i pod /HotelZagi (Z4)`:
+
+- Nadzorniku je `test:booking` pao na CI buildu. Greška nije bila u stranici: `serve.mjs` (redak 12) uspoređuje relativnu putanju `dist` s apsolutnom, pa s argumentom `dist` svaka stranica vraća 404. Skripta je izvan repozitorija i nije mijenjana; treba joj zadati punu putanju do `dist`.
+- Test sada prvo provjerava vraćaju li `/hr/`, `/en/` i `/pl/` status 200. Ako ne vraćaju, staje s jasnom porukom.
+- Podmapa se može zadati u `BASE_PATH`, u `BASE_URL` ili u oba, a test ispravlja i putanju koju je pretvorio Git Bash.
+- Na dev poslužitelju test je padao jer je Astrova razvojna traka prekrivala gumb na mobitelu. Te trake u buildu nema, pa je test skriva.
+- Stranica nije mijenjana. `test:booking` prolazi na dev poslužitelju (4321) i na CI buildu pod `/HotelZagi` (podmapa u `BASE_PATH` i u `BASE_URL`). Ponovljeni su i check, build i ostala četiri testa: sve prolazi.
+
 TODO: potvrditi s hotelom:
 
 - adresu za rezervacije, hotelId `33419` i nazive parametara (`checkin_date`, `checkout_date`, `adults`, `source`)
