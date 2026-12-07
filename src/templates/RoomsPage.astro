@@ -12,7 +12,7 @@ import Lightbox from '@/components/Lightbox.astro';
 import { useTranslations } from '@/i18n';
 import { pathFor } from '@/i18n/routes';
 import { getLocalized, getLocalizedList, getSettings } from '@/lib/content';
-import { bookingHref } from '@/lib/links';
+import { bookingLink } from '@/lib/links';
 import { largestVariant, srcset } from '@/lib/images';
 import { plain } from '@/lib/typography';
 
@@ -128,7 +128,7 @@ const crumbs = [
                 </div>
               )}
               <div class="room__book">
-                <Button href={bookingHref(locale)} size="l" icon="arrowRight" data-booking-link>
+                <Button {...bookingLink(locale)} size="l" icon="arrowRight">
                   {t('book.room')}
                   <span class="visually-hidden">: {room.name}</span>
                 </Button>

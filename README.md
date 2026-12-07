@@ -23,7 +23,8 @@ npm run test:hero      # slider: preklapanje kontrola i booking trake (10 velič
 npm run test:dashes    # nijedna crtica na početku/kraju retka (375/768/1024/1440)
 npm run test:paths     # obilazak svih stranica: nijedan 404, svi interni URL-ovi s base-om
 npm run test:invisible # nema NBSP/WJ u title, meta, JSON-LD, alt i URL-ovima (čita dist/)
-npm test               # sve četiri provjere (potreban build + preview)
+npm run test:booking   # gumbi „Rezerviraj” i booking traka: adresa, jezik, nova kartica, mobitel
+npm test               # sve provjere (potreban build + preview)
 ```
 
 Node 24 (Astro 7 traži najmanje 22.23.4; testirano na Node 24). Konfiguracija ide kroz `.env` (predložak: `.env.example`).
@@ -94,7 +95,9 @@ Trenutačno (demo): svi gumbi „Rezerviraj” i booking traka vode na postojeć
 `https://www.zagi.hr/booknow.php?jez=hr|en` (poljski koristi `en`) i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`.
 Isti parametri datuma već se koriste na postojećem zagi.hr obrascu.
 
-Konfiguracija (`.env`): `PUBLIC_WEBBOOKING_URL`, `PUBLIC_WBP_HOTEL_ID` (pročitan s booknow.php: `33419`).
+Poveznice i booking traka otvaraju se u novoj kartici (`rel="noopener"`). Web ne sprema podatke o gostima.
+
+Sve je na jednom mjestu, u `src/config/site.ts` → `BOOKING` (adresa, parametri, podržani jezici). Nadjačavanje kroz `.env`: `PUBLIC_WEBBOOKING_URL`, `PUBLIC_WBP_HOTEL_ID` (pročitan s booknow.php: `33419`).
 
 **Uključivanje ugrađene rezervacije** (bez iframea): `PUBLIC_WBP_EMBED_ENABLED=true`. Tada:
 - svi gumbi vode na `/hr/rezervacija/`, `/en/booking/` i `/pl/rezerwacja/` (isti layout weba),

@@ -1,8 +1,7 @@
 ---
 /** Poziv na rezervaciju ili kontakt na dnu stranice. */
 import Button from './Button.astro';
-import { resolveHref, isExternal } from '@/lib/links';
-import { useTranslations } from '@/i18n';
+import { contentLink } from '@/lib/links';
 
 interface Props {
   locale: string;
@@ -12,8 +11,6 @@ interface Props {
   secondary?: { label: string; href: string };
 }
 const { locale, heading, text, primary, secondary } = Astro.props;
-const t = useTranslations(locale);
-const primaryHref = resolveHref(primary.href, locale);
 ---
 
 <section class="cta" aria-labelledby="cta-title">
@@ -23,18 +20,12 @@ const primaryHref = resolveHref(primary.href, locale);
       <p>{text}</p>
     </div>
     <div class="cta__actions">
-      <Button
-        href={primaryHref}
-        size="l"
-        icon="arrowRight"
-        data-booking-link={primary.href === 'booking' ? '' : undefined}
-        newTabLabel={isExternal(primaryHref) ? t('common.newWindow') : undefined}
-      >
+      <Button {...contentLink(primary.href, locale)} size="l" icon="arrowRight">
         {primary.label}
       </Button>
       {
         secondary && (
-          <Button href={resolveHref(secondary.href, locale)} variant="ghost" size="l">
+          <Button {...contentLink(secondary.href, locale)} variant="ghost" size="l">
             {secondary.label}
           </Button>
         )

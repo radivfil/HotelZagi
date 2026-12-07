@@ -16,7 +16,7 @@ import { BOOKING } from '@/config/site';
 import { useTranslations } from '@/i18n';
 import { pathFor } from '@/i18n/routes';
 import { getLocalized } from '@/lib/content';
-import { bookingLanguage } from '@/lib/links';
+import { bookingLanguage, bookingLink } from '@/lib/links';
 
 interface Props {
   locale: string;
@@ -50,7 +50,7 @@ const wbpSettings = {
             <p class="wbp__loading">{t('book.embedLoading')}</p>
           </div>
           <p class="wbp__fallback small muted">
-            {t('book.embedFallback')} <a href={externalUrl}>{t('book.embedFallbackLink')}</a>.
+            {t('book.embedFallback')} <a href={externalUrl} target="_blank" rel="noopener">{t('book.embedFallbackLink')}<span class="visually-hidden"> {t('common.newWindow')}</span></a>.
           </p>
           <script
             is:inline
@@ -91,7 +91,7 @@ const wbpSettings = {
       ) : (
         <div class="wbp-off">
           <p>{t('book.embedDisabled')}</p>
-          <Button href={externalUrl} size="l" icon="arrowRight">
+          <Button {...bookingLink(locale)} size="l" icon="arrowRight">
             {t('book.ctaLong')}
           </Button>
           <div class="wbp-off__bar">

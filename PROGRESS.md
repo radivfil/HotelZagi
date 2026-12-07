@@ -271,9 +271,43 @@ Engleski izbornik na 1024 px:
 - Build je rađen bez varijabli `SITE_URL`, `BASE_PATH` i `DEMO_MODE`, jer izvršitelj nema dopuštenje za njihovo postavljanje. Build kao u CI-ju i testove preglednika pokreće nadzornik.
 - Pogledati u pregledniku: odjeljak „Teambuilding” na sva tri jezika.
 
-## Z4
+## Z4 – WebBooking
 
-Čeka.
+Datum: 7. 12. 2026. Radna grana je `finalizacija-2`. Commit: `feat(rezervacije): WebBooking u novoj kartici, jedna konfiguracija i test (Z4)`.
+
+`brief/webbooking.md` nije stigao. Gumbi zato i dalje vode na postojeću stranicu hotela `https://www.zagi.hr/booknow.php`, koja je na webu bila i prije ovog zadatka.
+
+Napravljeno:
+
+- Svi podaci WebBookinga su na jednom mjestu: `src/config/site.ts` → `BOOKING` (adresa, parametri, jezici), s oznakom TODO. Popis jezika dosad je bio odvojen, u `src/lib/links.ts`.
+- Gumbi u zaglavlju, mobilnom izborniku, donjoj traci na mobitelu, na naslovnici, uz svaku sobu i na dnu stranica otvaraju WebBooking u novoj kartici s `rel="noopener"`. Isto vrijedi za traku s datumima i stranicu Rezervacija. Dosad su se otvarali u istoj kartici.
+- Čitači zaslona uz te gumbe najavljuju da se otvara novi prozor, na sva tri jezika.
+- Jezik se prosljeđuje: HR šalje `jez=hr`, EN `jez=en`, a PL zasad `jez=en`.
+- Vlastiti booking nije građen i podaci o gostima se ne spremaju. Traka samo prenosi datume i broj odraslih u adresu WebBookinga.
+- Novi test `npm run test:booking` (dodan i u `npm test`): adresa, jezik, nova kartica, vidljivost gumba i prijenos datuma na HR, EN i PL, na 320, 390 i 1440 px.
+
+Provjere:
+
+- `npm run check`: 0 grešaka, 0 upozorenja.
+- `npm run build` s CI okolinom: 35 stranica, `base=/HotelZagi`, `noindex` na mjestu.
+- `test:invisible`, `test:paths`, `test:hero`, `test:dashes` i `test:booking`: prolaze.
+- Mobitel je provjeren u emulaciji (Chromium), ne na stvarnom uređaju ni u Safariju.
+
+Nije provjereno:
+
+- Sam WebBooking. Test presreće zahtjeve i ne otvara stvarnu stranicu, a izvršitelj nema dopuštenje za dohvat zagi.hr. Treba ručno kliknuti gumb i provjeriti prihvaća li stranica jezik, datume i broj gostiju.
+
+Napomene za pokretanje u Git Bashu:
+
+- `BASE_PATH=/HotelZagi` se pri buildu pretvori u `C:/Program Files/Git/HotelZagi`. Koristiti `BASE_PATH=HotelZagi`; konfiguracija sama dodaje kosu crtu.
+- `serve.mjs` s relativnom putanjom `dist` vraćao je 404 za sve stranice, a s punom putanjom do `dist` radi. `test:dashes` pritom prolazi i na 404 stranicama, pa sam za sebe nije dokaz da je poslužitelj ispravan.
+
+TODO: potvrditi s hotelom:
+
+- adresu za rezervacije, hotelId `33419` i nazive parametara (`checkin_date`, `checkout_date`, `adults`, `source`)
+- podržava li WebBooking poljski i s kojom oznakom jezika; tada se `pl` dodaje u `BOOKING.languages`
+- želi li hotel poveznicu (kao sada) ili ugrađeni widget; widget učitava vanjsku skriptu, pa treba i odobrenje vlasnika
+- ostaje li ista adresa kad novi web zamijeni zagi.hr, jer `booknow.php` stoji na toj domeni
 
 ## Z5
 
@@ -301,7 +335,7 @@ Engleski izbornik na 1024 px:
 - Fotografija u najavi O nama na naslovnici: ZD-4 ili z-74, z-76, z-101 (bira vlasnik).
 - Pregled poljskog prijevoda (izvorni govornik).
 - Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
-- Potvrda podržava li WebBooking poljski.
+- WebBooking (`brief/webbooking.md`): potvrda adrese, hotelId-a i parametara, podrška za poljski, poveznica ili widget te adresa rezervacija nakon zamjene weba zagi.hr (vidi Z4).
 - Razdoblje Zimskog menija (od – do).
 - Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).

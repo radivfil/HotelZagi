@@ -21,12 +21,17 @@ export const SITE = {
 /**
  * WebBooking (WebBookingPro, Sigma Grupa). Postojeća stranica rezervacije hotela
  * ostaje izvor istine; ovaj web je samo usmjerava i šalje datume.
+ * Ovo je JEDINO mjesto za podatke WebBookinga: odavde čitaju svi gumbi „Rezerviraj” i booking traka.
+ * TODO: potvrditi s hotelom – brief/webbooking.md nije stigao; adresa, hotelId i parametri
+ * preuzeti su s postojeće stranice zagi.hr.
  */
 export const BOOKING = {
-  /** Postojeća stranica rezervacije. Jezik se dodaje kao ?jez=hr|en */
+  /** Postojeća stranica rezervacije, otvara se u novoj kartici. Jezik se dodaje kao ?jez=hr|en */
   url: env.PUBLIC_WEBBOOKING_URL || 'https://www.zagi.hr/booknow.php',
   /** Parametar jezika koji očekuje postojeća stranica */
   langParam: 'jez',
+  /** Jezici koji se šalju WebBookingu; ostali idu na en. TODO: potvrditi s hotelom podržava li poljski (pl) */
+  languages: ['hr', 'en'],
   /** WBP_HOTEL_ID – hotelId u WebBookingPro (pročitan s booknow.php) */
   hotelId: env.PUBLIC_WBP_HOTEL_ID || '33419',
   /**

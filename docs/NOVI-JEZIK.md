@@ -64,7 +64,7 @@ PAGES=/pl/,/pl/noclegi/ npm run screens
 
 ### 6. Ostalo
 
-- **WebBookingPro:** u `src/lib/links.ts` (`BOOKING_LANGUAGES`) dodajte kod jezika ako ga Sigma podržava; inače rezervacija ide na engleski.
+- **WebBookingPro:** u `src/config/site.ts` (`BOOKING.languages`) dodajte kod jezika ako ga Sigma podržava; inače rezervacija ide na engleski.
 - **Tipografija:** kratke riječi jezika u `src/lib/typography.ts` (`SHORT_WORDS`).
 - **Strukturirani podaci:** vrste kuhinje u `src/templates/RestaurantPage.astro` (`CUISINE`).
 - **Testovi:** dodajte jezik u `scripts/test-paths.mjs` (`LANGS`) i `scripts/test-dashes.mjs` (`PAGES`).

@@ -1,9 +1,9 @@
 import { BOOKING } from '@/config/site';
+import { useTranslations } from '@/i18n';
 import { pageKeys, pathFor, type PageKey } from '@/i18n/routes';
 
-/** Jezici koje postojeća booknow.php / WebBookingPro sigurno podržavaju (TODO: potvrditi sa Sigmom). */
-const BOOKING_LANGUAGES = ['hr', 'en'];
-export const bookingLanguage = (locale: string) => (BOOKING_LANGUAGES.includes(locale) ? locale : 'en');
+/** Jezik koji se šalje WebBookingu (popis podržanih: BOOKING.languages). */
+export const bookingLanguage = (locale: string) => (BOOKING.languages.includes(locale) ? locale : 'en');
 
 export interface BookingParams {
   checkIn?: string;
@@ -26,6 +26,21 @@ export function bookingHref(locale: string, params: BookingParams = {}): string 
   search.set(p.source, BOOKING.source);
   return `${base}?${search.toString()}`;
 }
+
+/** WebBooking se otvara u novoj kartici; ugrađena stranica rezervacije ostaje u istoj. */
+export const bookingTarget = BOOKING.embedEnabled ? {} : ({ target: '_blank', rel: 'noopener' } as const);
+
+/** Svojstva za <Button> koji vodi na rezervaciju: adresa, nova kartica i najava za čitače zaslona. */
+export const bookingLink = (locale: string) => ({
+  href: bookingHref(locale),
+  ...bookingTarget,
+  'data-booking-link': '',
+  newTabLabel: BOOKING.embedEnabled ? undefined : useTranslations(locale)('common.newWindow'),
+});
+
+/** Svojstva za <Button> iz `href` u sadržaju ("booking", ključ stranice ili URL). */
+export const contentLink = (href: string, locale: string) =>
+  href === 'booking' ? bookingLink(locale) : { href: resolveHref(href, locale) };
 
 /** Je li poveznica vanjska (otvara drugu domenu)? */
 export const isExternal = (href: string) => /^https?:\/\//.test(href);

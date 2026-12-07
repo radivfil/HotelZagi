@@ -1,13 +1,13 @@
 ---
 /**
- * Booking traka: dolazak, odlazak, gosti → postojeća stranica rezervacije.
+ * Booking traka: dolazak, odlazak, gosti → postojeća stranica rezervacije (nova kartica).
  * Šalje checkin_date i checkout_date (YYYY-MM-DD), kao i postojeći obrazac na zagi.hr.
  * Bez JS-a radi kao običan GET obrazac.
  */
 import Icon from './Icon.astro';
 import { BOOKING } from '@/config/site';
 import { pathFor } from '@/i18n/routes';
-import { bookingLanguage } from '@/lib/links';
+import { bookingLanguage, bookingTarget } from '@/lib/links';
 import { useTranslations, guestLabel } from '@/i18n';
 
 interface Props {
@@ -26,6 +26,7 @@ const guests = [1, 2, 3, 4, 5, 6];
   class:list={['booking-bar', `booking-bar--${variant}`]}
   action={action}
   method="get"
+  {...bookingTarget}
   aria-label={t('book.formLabel')}
   data-booking-form
   data-err-checkout={t('book.errCheckout')}
@@ -59,7 +60,7 @@ const guests = [1, 2, 3, 4, 5, 6];
     </select>
   </div>
   <button type="submit" class="booking-bar__submit">
-    {t('book.submit')}
+    <span>{t('book.submit')}{!BOOKING.embedEnabled && <span class="visually-hidden"> {t('common.newWindow')}</span>}</span>
     <Icon name="arrowRight" size={20} />
   </button>
   <p id={`${id}-msg`} class="booking-bar__msg" role="alert" aria-live="assertive"></p>

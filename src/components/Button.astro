@@ -41,9 +41,9 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
       {iconStart && <Icon name={iconStart} size={20} />}
       <span>
         <slot />
+        {external && newTabLabel && <span class="visually-hidden"> {newTabLabel}</span>}
       </span>
       {icon && <Icon name={icon} size={20} />}
-      {external && newTabLabel && <span class="visually-hidden">{newTabLabel}</span>}
     </a>
   ) : (
     <button type={type} class:list={classes} disabled={disabled} {...rest}>

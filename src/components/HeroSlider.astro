@@ -17,7 +17,7 @@ import Button from './Button.astro';
 import Icon from './Icon.astro';
 import BookingBar from './BookingBar.astro';
 import { useTranslations } from '@/i18n';
-import { resolveHref } from '@/lib/links';
+import { contentLink } from '@/lib/links';
 import type { CollectionEntry } from 'astro:content';
 
 type Slide = NonNullable<CollectionEntry<'pages'>['data']['heroSlides']>[number];
@@ -72,7 +72,7 @@ const n = slides.length;
                 {slide.eyebrow && <p class="hero__kicker">{slide.eyebrow}</p>}
                 <h2 class="hero__title">{slide.title}</h2>
                 <p class="hero__subtitle">{slide.subtitle}</p>
-                <Button href={resolveHref(slide.cta.href, locale)} size="l" icon="arrowRight" tabindex={i === 0 ? undefined : '-1'}>
+                <Button {...contentLink(slide.cta.href, locale)} size="l" icon="arrowRight" tabindex={i === 0 ? undefined : '-1'}>
                   {slide.cta.label}
                 </Button>
               </div>

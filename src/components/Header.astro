@@ -10,7 +10,7 @@ import Button from './Button.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { useTranslations } from '@/i18n';
 import { pathFor, type PageKey } from '@/i18n/routes';
-import { bookingHref } from '@/lib/links';
+import { bookingLink } from '@/lib/links';
 import { getGlobal, telHref } from '@/lib/content';
 
 interface Props {
@@ -58,7 +58,7 @@ const secondaryNav: { key: PageKey; label: string }[] = [
 
     <div class="site-header__actions">
       <LanguageSwitcher locale={locale} pageKey={pageKey} />
-      <Button href={bookingHref(locale)} class="site-header__book" data-booking-link>{t('book.cta')}</Button>
+      <Button {...bookingLink(locale)} class="site-header__book">{t('book.cta')}</Button>
       <button
         class="menu-toggle"
         type="button"
@@ -110,7 +110,7 @@ const secondaryNav: { key: PageKey; label: string }[] = [
         </ul>
       </nav>
       <div class="mobile-menu__footer">
-        <Button href={bookingHref(locale)} size="l" data-booking-link>{t('book.ctaLong')}</Button>
+        <Button {...bookingLink(locale)} size="l">{t('book.ctaLong')}</Button>
         <a class="mobile-menu__phone" href={telHref(global.phones.main)}>
           <Icon name="phone" size={20} />
           {global.phones.main}
