@@ -273,7 +273,9 @@ Engleski izbornik na 1024 px:
 
 ## Z4 – WebBooking
 
-Datum: 7. 12. 2026. Radna grana je `finalizacija-2`. Commit: `feat(rezervacije): WebBooking u novoj kartici, jedna konfiguracija i test (Z4)`.
+Datum: 7. 12. 2026. Radna grana je `finalizacija-2`. Commit: `feat(rezervacije): WebBooking u novoj kartici, jedna konfiguracija i test (Z4)` (`7cb507a`).
+
+Snimke u `docs/screens/` osvježene su u zasebnom commitu. `test:hero` i `test:dashes` prepisuju ih pri svakom pokretanju, a izvršitelj nema dopuštenje za `git restore`.
 
 `brief/webbooking.md` nije stigao. Gumbi zato i dalje vode na postojeću stranicu hotela `https://www.zagi.hr/booknow.php`, koja je na webu bila i prije ovog zadatka.
 
