@@ -236,6 +236,24 @@ Datum: 7. 12. 2026. Prethodni commit (Z3c, Zagorje oko nas): `883a51b`.
 - Meta opis nije mijenjan jer je već blizu ograničenja duljine.
 - **Engleski i poljski prijevod teksta o teambuildingu treba pregledati prije objave** (poljski izvorni govornik).
 - Tekst spominje „raznovrsne aktivnosti”, ali ih mail ne navodi, pa nisu navedene ni na stranici.
+- Commit: `c4efafe`.
+
+**2. Zaglavlje na 1024 px** – `fix(zaglavlje): izbornik na 1024 px stane i na engleskom s tri jezika`
+
+- Nalaz nadzornika: na 1024 px HR i PL imaju puni izbornik, a EN prelazi u hamburger. Na 1280 i 1440 px sva tri jezika imaju puni izbornik, a na 390 i 320 px hamburger. Vodoravnog pomicanja nema.
+- To je regresija iz Z2 (`6a67a49`). Treći jezik proširio je prekidač jezika sa 100 na 157 px, a ostatak zaglavlja nije se mijenjao od `demo-v1`.
+- Popravak: od 1024 do 1120 px prekidač jezika ima manje razmake (121 px, poveznice široke 36 umjesto 44 px, visina ostaje 44 px). To vrijedi za sva tri jezika; na ostalim širinama izgled je isti.
+
+Engleski izbornik na 1024 px:
+
+| Stanje | Treba | Ima mjesta | Prikaz |
+| --- | --- | --- | --- |
+| Dva jezika (prije Z2) | 524,8 px | 569,7 px | puni izbornik |
+| Tri jezika, prije popravka | 524,8 px | 513,5 px | hamburger |
+| Tri jezika, nakon popravka | 524,8 px | 548,6 px | puni izbornik |
+
+- Nakon popravka HR, EN i PL na 1024 px imaju puni izbornik i kad traka za pomicanje zauzme 15 px.
+- Mjerio je izvršitelj u Chromiumu (Playwright), izravno iz `dist/` i bez poslužitelja. Stanje s dva jezika dobiveno je uklanjanjem poljskog iz prekidača na izgrađenoj stranici, a ne izgradnjom `demo-v1`.
 
 ## Z4
 

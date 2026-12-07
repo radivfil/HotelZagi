@@ -96,4 +96,17 @@ const alternates = alternatesFor(pageKey);
       padding-inline: 0;
     }
   }
+  /* Uska računala (1024–1120 px): uz tri jezika i engleski izbornik mora stati u jedan red */
+  @media (min-width: 64em) and (max-width: 70em) {
+    .lang--header ul {
+      gap: 0;
+    }
+    .lang--header li + li::before {
+      margin-inline: 0;
+    }
+    .lang--header a {
+      min-width: 36px;
+      padding-inline: 0;
+    }
+  }
 </style>
