@@ -224,6 +224,19 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Build je rađen bez varijabli `SITE_URL`, `BASE_PATH` i `DEMO_MODE`, jer izvršitelj nema dopuštenje za njihovo postavljanje. Build kao u CI-ju i testove preglednika pokreće nadzornik.
 - Pogledati u pregledniku: tipove soba bez fotografije, izrez slike ZD-4 na vrhu stranice O nama i na naslovnici te niz od tri slike u „Zagorje oko nas”.
 
+### Z3d – Teambuilding i zaglavlje
+
+Datum: 7. 12. 2026. Prethodni commit (Z3c, Zagorje oko nas): `883a51b`.
+
+**1. Teambuilding** – `content(kongresna): teambuilding tekst direktora na stranici kongresne dvorane`
+
+- Novi odjeljak „Teambuilding” na stranici Kongresna dvorana, ispred ugostiteljske ponude. Koristi postojeći blok tekst + slika.
+- Hrvatski tekst je doslovno iz maila, svih pet odlomaka. Tipfelera nije bilo.
+- Slika je postojeća fotografija zagorskih brežuljaka sa stranice O nama.
+- Meta opis nije mijenjan jer je već blizu ograničenja duljine.
+- **Engleski i poljski prijevod teksta o teambuildingu treba pregledati prije objave** (poljski izvorni govornik).
+- Tekst spominje „raznovrsne aktivnosti”, ali ih mail ne navodi, pa nisu navedene ni na stranici.
+
 ## Z4
 
 Čeka.
@@ -251,6 +264,7 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 ## Čeka vlasnika / hotel
 
 - Pregled poljskog prijevoda (izvorni govornik).
+- Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
 - Potvrda podržava li WebBooking poljski.
 - Razdoblje Zimskog menija (od – do).
 - Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.

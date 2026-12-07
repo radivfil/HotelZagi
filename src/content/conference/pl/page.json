@@ -37,6 +37,18 @@
   ],
   "sections": [
     {
+      "id": "team-building",
+      "heading": "Team building",
+      "paragraphs": [
+        "Stwórz niezapomniane wspólne chwile w sercu Chorwackiego Zagorja!",
+        "W czarującej scenerii wzgórz Zagorja i zielonych lasów zorganizuj team building, który zainspiruje, zbliży i dodatkowo wzmocni Twój zespół.",
+        "Poddaj się urokowi przyrody, która odpręża i przywraca energię, i ciesz się doskonałym połączeniem przyjemności zawodowych i prywatnych. Wzbogać swój program o spotkanie biznesowe, relaks w naszym centrum wellness i bogactwo tradycyjnej domowej kuchni.",
+        "Dzięki różnorodnym aktywnościom, dobrym nastrojom i przyjemnej atmosferze każda chwila staje się okazją do zacieśniania więzi, śmiechu i tworzenia wspólnych wspomnień.",
+        "Podaruj swojemu zespołowi coś więcej niż zwykłe spotkanie – przeżycie, które łączy, motywuje i inspiruje!"
+      ],
+      "image": { "src": "/uploads/zagorje/brezuljci-klijeti.jpg", "alt": "Wzgórza z winnicami i domkami o czerwonych dachach przed zmierzchem" }
+    },
+    {
       "id": "gastronomia",
       "eyebrow": "Oferta gastronomiczna",
       "heading": "Kulinarne przeżycie, o którym się opowiada",

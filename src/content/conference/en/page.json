@@ -37,6 +37,18 @@
   ],
   "sections": [
     {
+      "id": "team-building",
+      "heading": "Team building",
+      "paragraphs": [
+        "Create unforgettable moments of togetherness in the heart of Croatian Zagorje!",
+        "In the enchanting setting of Zagorje’s hills and green forests, organise a team building event that will inspire, connect and further strengthen your team.",
+        "Give in to the charms of nature that relaxes and restores energy, and enjoy the perfect blend of business and personal pleasure. Enrich your programme with a business meeting, relaxation in our wellness centre and the riches of traditional home-style cuisine.",
+        "With varied activities, good spirits and a pleasant atmosphere, every moment becomes an opportunity to connect, laugh and create shared memories.",
+        "Treat your team to more than an ordinary get-together – give them an experience that connects, motivates and inspires!"
+      ],
+      "image": { "src": "/uploads/zagorje/brezuljci-klijeti.jpg", "alt": "Hills with vineyards and small red-roofed houses in the early evening" }
+    },
+    {
       "id": "catering",
       "eyebrow": "Food and drink",
       "heading": "A culinary experience worth talking about",

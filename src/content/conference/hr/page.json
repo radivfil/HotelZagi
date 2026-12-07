@@ -37,6 +37,18 @@
   ],
   "sections": [
     {
+      "id": "teambuilding",
+      "heading": "Teambuilding",
+      "paragraphs": [
+        "Stvorite nezaboravne trenutke zajedništva u srcu Hrvatskog zagorja!",
+        "U čarobnom ambijentu zagorskih brežuljaka i zelenih šuma organizirajte teambuilding koji će nadahnuti, povezati i dodatno osnažiti vaš tim.",
+        "Prepustite se čarima prirode koja opušta i vraća energiju te uživajte u savršenom spoju poslovnog i privatnog zadovoljstva. Obogatite svoj program poslovnim sastankom, opuštanjem u našem wellness centru i uživanjem u bogatstvu tradicionalne domaće gastronomije.",
+        "Uz raznovrsne aktivnosti, dobro raspoloženje i ugodnu atmosferu, svaki trenutak postaje prilika za povezivanje, smijeh i stvaranje zajedničkih uspomena.",
+        "Priuštite svom timu više od običnog druženja – poklonite mu iskustvo koje povezuje, motivira i inspirira!"
+      ],
+      "image": { "src": "/uploads/zagorje/brezuljci-klijeti.jpg", "alt": "Brežuljci s vinogradima i kućicama crvenih krovova u predvečerje" }
+    },
+    {
       "id": "ugostiteljstvo",
       "eyebrow": "Ugostiteljska ponuda",
       "heading": "Gastro doživljaj koji se prepričava",
