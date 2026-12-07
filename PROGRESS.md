@@ -147,6 +147,13 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Datum početka 20. 9. 2026. ostao je kako je bio (izvor: zagi.hr). TODO: potvrditi s hotelom vrijeme posluživanja i kraj sezone.
 - Pitanje: stavka „Pečenica i krvavica / Pečenice, krvavice” iz maila nije mijenjana. Treba li je na popisu specijaliteta staviti u množinu?
 - Pitanje: fotografije `mail-468042780_n.jpg` i `mail-480717989_n.jpg` nisu korištene. Čemu služe?
+- Commit: `3ee248c`.
+
+**4. Proslave** – `content(restoran): proslave – krizme, pričesti i krštenja umjesto vjenčanja`
+
+- U odjeljku „Vaša proslava, naša briga” vjenčanja su zamijenjena krizmama, pričestima i krštenjima, u uvodnoj rečenici i na popisu. Ostatak teksta je isti.
+- Usklađeni su i „Naša priča” i meta opis stranice Restoran te odjeljak o restoranu na stranici O nama. Na naslovnici se vjenčanja nisu spominjala.
+- U meta opisu su zbog ograničenja duljine navedena samo krštenja.
 
 ## Z4
 

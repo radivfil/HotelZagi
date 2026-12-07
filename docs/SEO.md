@@ -7,7 +7,7 @@
 | Naslovnica `/hr/`, `/en/` | hotel Oroslavje · hotel blizu Zagreba, hotel uz A2, Hrvatsko zagorje | hotel Oroslavje · hotel near Zagreb, hotel on the A2, Croatian Zagorje |
 | Smještaj `/hr/smjestaj/` | smještaj Oroslavje · sobe blizu Zagreba, obiteljska soba, besplatan parking | rooms in Oroslavje · accommodation near Zagreb, family room |
 | Wellness `/hr/wellness/` | wellness Zagorje · wellness Oroslavje, finska sauna, infracrvena sauna, whirlpool | wellness in Zagorje · sauna near Zagreb, spa day |
-| Restoran `/hr/restoran/` | restoran Oroslavje · zagorska kuhinja, nedjeljni švedski stol, catering Zagorje, vjenčanja | restaurant in Oroslavje · Zagorje cuisine, Sunday buffet, catering |
+| Restoran `/hr/restoran/` | restoran Oroslavje · zagorska kuhinja, nedjeljni švedski stol, catering Zagorje, krizme, pričesti i krštenja | restaurant in Oroslavje · Zagorje cuisine, Sunday buffet, catering |
 | Kongresna dvorana `/hr/kongresna-dvorana/` | kongresna dvorana blizu Zagreba · dvorana za seminare, poslovni sastanci Zagorje | conference hall near Zagreb · meeting room, seminar venue |
 | O nama `/hr/o-nama/` | Hotel Zagi od 1986. · obiteljski hotel Zagorje | family-run hotel Zagorje since 1986 |
 | Galerija, Kontakt | Hotel Zagi fotografije · Hotel Zagi kontakt, adresa Oroslavje | Hotel Zagi photos · contact, directions |
@@ -57,5 +57,5 @@ Ključne riječi su prirodno u `<title>`, H1, uvodu, alt tekstovima i nazivima d
 4. **Google Search Console** – dodati domenu, poslati `sitemap-index.xml`, pratiti indeksiranje obje jezične inačice.
 5. **Preusmjerenja (301)** sa starih URL-ova (`/str/smjestaj/hr/` → `/hr/smjestaj/`, `/str/wellness-centar---novo/hr/` → `/hr/wellness/`, `?jez=en` → `/en/` …) – popis pripremiti pri prelasku domene.
 6. **Lokalne poveznice** – TZ Oroslavje, TZ Krapinsko-zagorske županije, Visit Zagorje, partnerske toplice (Aqua Vivae, Jezerčica, Stubaki), Bike Zagorje.
-7. **Svježi sadržaj** – sezonske ponude (švedski stol, wellness paketi, Advent, vjenčanja) kao zasebne stranice ili blog u sljedećoj fazi.
+7. **Svježi sadržaj** – sezonske ponude (švedski stol, wellness paketi, Advent, krizme i pričesti) kao zasebne stranice ili blog u sljedećoj fazi.
 8. **Fotografije** – nove fotografije pročelja i okolice u visokoj rezoluciji (sada nema kvalitetne vanjske fotografije hotela).

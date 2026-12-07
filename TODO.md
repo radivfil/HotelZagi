@@ -119,6 +119,6 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 2. Sa Sigmom potvrditi parametre i domenu, pa uključiti `PUBLIC_WBP_EMBED_ENABLED`.
 3. Instalirati Keystatic (Keystatic Cloud za prijavu osoblja) i dovršiti singletone za preostale stranice.
 4. Nove fotografije (pročelje, okolica, restoranske dvorane) i originali postojećih.
-5. Stranice za sezonske ponude (švedski stol, wellness paketi, vjenčanja, Advent) s vlastitim SEO poljima.
+5. Stranice za sezonske ponude (švedski stol, wellness paketi, krizme i pričesti, Advent) s vlastitim SEO poljima.
 6. 301 preusmjerenja sa starih URL-ova zagi.hr, Search Console, Google Business Profile.
 7. Pregled engleskih tekstova i pravnih stranica; zatim prijevodi pl / cs / nl.
