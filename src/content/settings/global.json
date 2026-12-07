@@ -39,5 +39,5 @@
     "distanceZagrebKm": 30,
     "distanceZagrebMin": 30
   },
-  "slider": { "intervalMs": 5000, "maxSlidesOnSmallScreens": 3 }
+  "slider": { "intervalMs": 3500, "maxSlidesOnSmallScreens": 3 }
 }

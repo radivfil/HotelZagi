@@ -1,7 +1,7 @@
 // Automatski test hero slidera:
 //  1) kontrole slidera i booking traka ne presijecaju se (320–1920 px, portret/pejzaž, zoom 200 %),
 //     kontrole su ≥ 44 px i klikabilne (ništa ih ne prekriva)
-//  2) autoplay: izmjena udesno svakih ~5 s, ručni klik ne gasi autoplay, hover nad slikom ne pauzira,
+//  2) autoplay: izmjena udesno svakih ~3,5 s, ručni klik ne gasi autoplay, hover nad slikom ne pauzira,
 //     hover nad tekstom privremeno pauzira, gumb pauza zaustavlja do ponovnog klika,
 //     prefers-reduced-motion = bez autoplaya, swipe radi, prva slika je LCP kandidat
 // Pokretanje: npm run preview (drugi terminal), zatim `npm run test:hero`.
@@ -65,6 +65,8 @@ for (const { lang, ...vp } of ['hr', 'pl'].flatMap((lang) => VIEWPORTS.map((v) =
 }
 
 // ---------------------------------------------------------------- 2) autoplay
+// Očekivani interval (zahtjev klijenta: 3 do 4 s); mora odgovarati global.json → slider.intervalMs
+const INTERVAL = 3500;
 const idx = (p) => p.evaluate(() => [...document.querySelectorAll('[data-slide]')].findIndex((s) => s.classList.contains('is-active')));
 const fresh = async (opts = {}) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
@@ -75,30 +77,30 @@ const fresh = async (opts = {}) => {
 
 let p = await fresh();
 await p.mouse.move(1200, 300); // iznad fotografije, ne iznad teksta
-await p.waitForTimeout(5600);
-ok((await idx(p)) === 1, 'autoplay: nakon ~5 s prelazi na sljedeći slajd (miš iznad fotografije ne pauzira)');
-await p.waitForTimeout(5200);
-ok((await idx(p)) === 2, 'autoplay: nastavlja udesno (slajd 3 nakon ~10 s)');
+await p.waitForTimeout(INTERVAL + 600);
+ok((await idx(p)) === 1, 'autoplay: nakon ~3,5 s prelazi na sljedeći slajd (miš iznad fotografije ne pauzira)');
+await p.waitForTimeout(INTERVAL + 200);
+ok((await idx(p)) === 2, 'autoplay: nastavlja udesno (slajd 3 nakon ~7 s)');
 
 await p.click('[data-prev]');
 const afterPrev = await idx(p);
 ok(afterPrev === 1, 'ručno „prethodni” prelazi na prethodni slajd');
 await p.mouse.move(1200, 300);
-await p.waitForTimeout(5600);
-ok((await idx(p)) === 2, 'nakon ručnog klika autoplay se nastavlja (novo odbrojavanje 5 s)');
+await p.waitForTimeout(INTERVAL + 600);
+ok((await idx(p)) === 2, 'nakon ručnog klika autoplay se nastavlja (novo odbrojavanje 3,5 s)');
 
 await p.click('[data-next]');
 await p.waitForTimeout(2500);
-ok((await idx(p)) === 3, 'klik „sljedeći” odmah prelazi i ne prelazi ponovno prije 5 s');
-await p.waitForTimeout(3200);
-ok((await idx(p)) === 4, '…a nakon 5 s od klika prelazi dalje');
+ok((await idx(p)) === 3, 'klik „sljedeći” odmah prelazi i ne prelazi ponovno prije 3,5 s');
+await p.waitForTimeout(INTERVAL - 2500 + 600);
+ok((await idx(p)) === 4, '…a nakon 3,5 s od klika prelazi dalje');
 
 await p.hover('.hero__slide.is-active .hero__title');
 const held = await idx(p);
 await p.waitForTimeout(6000);
 ok((await idx(p)) === held, 'hover nad tekstom slajda privremeno pauzira');
 await p.mouse.move(1200, 200);
-await p.waitForTimeout(5600);
+await p.waitForTimeout(INTERVAL + 600);
 ok((await idx(p)) !== held, 'kad miš ode s teksta, autoplay se nastavlja');
 
 await p.click('[data-toggle]');
@@ -108,7 +110,7 @@ await p.waitForTimeout(6000);
 ok((await idx(p)) === paused && (await p.getAttribute('[data-toggle]', 'aria-label')).includes('Pokreni'), 'gumb pauza zaustavlja do ponovnog klika');
 await p.click('[data-toggle]');
 await p.mouse.move(1200, 200);
-await p.waitForTimeout(5600);
+await p.waitForTimeout(INTERVAL + 600);
 ok((await idx(p)) !== paused, 'ponovni klik na play nastavlja izmjenu');
 
 ok(await p.evaluate(() => {

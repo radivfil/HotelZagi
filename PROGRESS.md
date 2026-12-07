@@ -105,9 +105,18 @@ TODO:
 - TODO: nema poljske brošure. Koriste se postojeći PDF-ovi koji sadrže engleski (HR/EN i HR/EN/DE), a jezik je naveden u opisu.
 - Cijene, nazivi soba i „OPG Čmarec” preneseni su kao u hrvatskom izvorniku. Izmjene iz `brief/izmjene.md` u Z3 treba napraviti i u `pl`.
 
-## Z3
+## Z3 – Sadržaj i slike
 
-Čeka.
+U tijeku, prema `brief/izmjene.md`.
+
+### Z3a – Hero slider na naslovnici
+
+Datum: 7. 12. 2026. Commit: `feat(naslovnica): hero slider mijenja slike svakih 3,5 s (Z3)`.
+
+- Slike se mijenjaju svakih 3,5 s (prije 5 s) na HR, EN i PL. Vrijednost je na jednom mjestu: `src/content/settings/global.json` → `slider.intervalMs`.
+- Iz `HeroSlider` je uklonjena rezervna vrijednost od 5 s, a zadana vrijednost u `cms/keystatic.config.ts` usklađena je na 3,5 s. Ostalo ponašanje slidera nije mijenjano.
+- `scripts/test-hero.mjs` očekuje interval od 3,5 s; nijedna provjera nije uklonjena. Test preglednika pokreće nadzornik.
+- Nema novih TODO-ova ni pitanja.
 
 ## Z4
 

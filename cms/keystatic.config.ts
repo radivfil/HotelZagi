@@ -80,7 +80,7 @@ export default config({
           { label: 'Ocjena gostiju' },
         ),
         slider: fields.object(
-          { intervalMs: fields.integer({ label: 'Trajanje slajda (ms)', defaultValue: 5000 }), maxSlidesOnSmallScreens: fields.integer({ label: 'Najviše slajdova na mobitelu', defaultValue: 3 }) },
+          { intervalMs: fields.integer({ label: 'Trajanje slajda (ms)', defaultValue: 3500 }), maxSlidesOnSmallScreens: fields.integer({ label: 'Najviše slajdova na mobitelu', defaultValue: 3 }) },
           { label: 'Hero slider' },
         ),
         // Ostala polja (adresa, koordinate, činjenice) uređuju se rjeđe – dodati po potrebi

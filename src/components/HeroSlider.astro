@@ -366,7 +366,7 @@ const n = slides.length;
     const media = hero.querySelector<HTMLElement>('[data-media]')!;
     const dock = hero.querySelector<HTMLElement>('[data-dock]')!;
     const toggle = hero.querySelector<HTMLButtonElement>('[data-toggle]');
-    const interval = Number(hero.dataset.interval) || 5000;
+    const interval = Number(hero.dataset.interval);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const small = window.matchMedia('(max-width: 29.99em)');
 
