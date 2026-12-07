@@ -75,6 +75,7 @@ const en: UiDict = {
   'rooms.features': 'In the room',
   'rooms.beds': 'Beds',
   'rooms.maxGuests': 'Max. guests',
+  'rooms.toConfirm': 'TODO: confirm with the hotel',
   'rooms.priceNote': 'You will see the price and availability for your dates when you book.',
   'rooms.includes': 'The offer includes',
 

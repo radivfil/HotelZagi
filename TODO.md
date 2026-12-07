@@ -24,7 +24,8 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 - [ ] **Nedjeljni švedski stol** – cijene su uklonjene s weba (Z3b); **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
 - [ ] **Radno vrijeme restorana i recepcije** – nije nigdje navedeno; nije prikazano.
 - [ ] **Check-in / check-out**, doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.
-- [ ] **Jednokrevetna soba i obiteljska soba za 7 osoba s balkonom** – postoje samo na naslovnici zagi.hr (cijena), bez opisa i fotografija; prikazane kao popis „Ostali tipovi soba”.
+- [ ] **Jednokrevetna soba i obiteljska soba za 7 osoba s balkonom** – postoje samo na naslovnici zagi.hr (cijena), bez opisa i fotografija; prikazane kao popis „Ostali tipovi soba”. Nema ih na popisu 7 tipova iz maila direktora (9. 11. 2026.): ostaju ili se brišu?
+- [ ] **Specifikacije novih tipova soba** (Standard dvokrevetna s bračnim krevetom, „King” trokrevetna s balkonom, Apartman) – kreveti, broj gostiju, oprema i fotografije. Na webu piše „TODO: potvrditi s hotelom”.
 - [ ] **Wellness** – cijene termina i paketa, „Private SPA”, „Girls wanna relax”, uvjeti za vanjske goste, kapacitet, minimalna dob.
 - [ ] **Kongresna dvorana** – kapacitet po rasporedu (kino / U / učionica / sastanak), detaljna oprema (ozvučenje, mikrofoni, flipchart, klima), fotografije manje dvorane.
 - [ ] **Upute za dolazak** – „izlaz Zabok na A2” je zaključak na temelju karte iz brošure; potvrditi preporučeni izlaz.

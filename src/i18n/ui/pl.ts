@@ -75,6 +75,7 @@ const pl: UiDict = {
   'rooms.features': 'W pokoju',
   'rooms.beds': 'Łóżka',
   'rooms.maxGuests': 'Maks. liczba gości',
+  'rooms.toConfirm': 'TODO: potwierdzić z hotelem',
   'rooms.priceNote': 'Cenę i dostępność dla wybranych dat zobaczysz podczas rezerwacji.',
   'rooms.includes': 'Oferta obejmuje',
 

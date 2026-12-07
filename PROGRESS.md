@@ -189,6 +189,18 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 
 - Dodano u uvodni tekst stranice Smještaj i na popis opreme svake sobe. Kod wellness paketa prikazuje se popis „Ponuda uključuje”, pa tamo za opremu vrijedi uvodni tekst.
 - Odlomak o sustavu „Smart room”, detektorima dima i besplatnom parkiralištu ostao je kako je u mailu.
+- Commit: `570320b`.
+
+**4. Sedam tipova soba** – `content(smjestaj): popis 7 tipova soba prema mailu; Obiteljska soba`
+
+- Stranica Smještaj prikazuje svih sedam tipova, nazivima i redom iz maila. Wellness paket je iza njih.
+- Preimenovane postojeće sobe: „King” dvokrevetna (dosad dvokrevetna s bračnim krevetom i balkonom), Standard „Twin”, Standard trokrevetna i Obiteljska soba. Njihovi opisi, kreveti, broj gostiju i slike nisu mijenjani.
+- Nove su Standard dvokrevetna s bračnim krevetom, „King” trokrevetna s balkonom i Apartman. Imaju samo opremu koja na stranici već vrijedi za sve sobe i ono što piše u nazivu. Fotografije nemaju.
+- „Četverokrevetna” je zamijenjena s „Obiteljska soba” (EN „Family room”, PL „Pokój rodzinny”) i u galeriji. Staro ime ostalo je samo u nazivima datoteka i sidru `#cetverokrevetna-obiteljska`, jer izvršitelj nema dopuštenje za preimenovanje datoteka.
+- TODO: potvrditi s hotelom broj gostiju za tri nova tipa te krevete za „King” trokrevetnu i Apartman. Na stranici na tim mjestima vidljivo piše „TODO: potvrditi s hotelom” (EN i PL prevedeno). Ukloniti prije objave.
+- Pitanje: odgovaraju li postojeći opisi i slike „King” dvokrevetnoj i Standard trokrevetnoj? Na slici „King” dvokrevetne vidi se i dodatni ležaj, a na slici Standard trokrevetne balkonska vrata.
+- Pitanje: wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba nisu na popisu iz maila. Ostaju li na stranici? Zasad nisu brisani.
+- Pitanje: u nazivu prvog tipa u mailu piše „sa bračnim krevetom”. Smije li se ispraviti u „s bračnim krevetom”?
 
 ## Z4
 
@@ -224,7 +236,10 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Sadrže li PDF brošure za preuzimanje cijene i smiju li takve ostati na stranici?
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Slike za „Zagorje oko nas” (Park Vranyczany, DSC_0007, DSC_0176, DSC_0192) kao privitak ili javna poveznica.
-- Raspored slika po sobama.
+- Raspored slika po sobama, uključujući slike za Standard dvokrevetnu s bračnim krevetom, „King” trokrevetnu i Apartman.
+- Broj gostiju za ta tri tipa te kreveti za „King” trokrevetnu i Apartman.
+- Ostaju li na stranici wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba (nisu na popisu iz maila)?
+- Smije li se „sa bračnim krevetom” u nazivu „King” dvokrevetne ispraviti u „s bračnim krevetom”?
 - Točan tekst i uloga stavke „Pečenica i krvavica / Pečenice, krvavice”.
 - Podaci za impressum: sudski registar (MBS, sud), temeljni kapital, uprava / ovlaštene osobe, službeni oblik naziva tvrtke.
 - Radno vrijeme recepcije i restorana.

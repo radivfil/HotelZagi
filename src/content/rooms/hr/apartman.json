@@ -1,0 +1,13 @@
+{
+  "order": 7,
+  "name": "Apartman",
+  "summary": "Moderno opremljen apartman s vlastitom kupaonicom.",
+  "features": [
+    "Vlastita kupaonica",
+    "Televizor sa satelitskim programima",
+    "Kuhalo za vodu i aparat za kavu",
+    "Telefon s izravnom linijom",
+    "Internetska veza",
+    "Sustav „Smart room“ i detektor dima"
+  ]
+}

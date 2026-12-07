@@ -1,0 +1,14 @@
+{
+  "order": 2,
+  "name": "Standard double room with a double bed",
+  "summary": "A modern room with a double bed and a private bathroom.",
+  "beds": "Double bed",
+  "features": [
+    "Private bathroom",
+    "TV with satellite channels",
+    "Kettle and coffee machine",
+    "Direct-dial telephone",
+    "Internet access",
+    "“Smart room” system and smoke detector"
+  ]
+}

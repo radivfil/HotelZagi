@@ -1,0 +1,14 @@
+{
+  "order": 2,
+  "name": "Pokój dwuosobowy Standard z łóżkiem małżeńskim",
+  "summary": "Nowocześnie wyposażony pokój z łóżkiem małżeńskim i własną łazienką.",
+  "beds": "Łóżko małżeńskie",
+  "features": [
+    "Własna łazienka",
+    "Telewizor z programami satelitarnymi",
+    "Czajnik i ekspres do kawy",
+    "Telefon z bezpośrednią linią",
+    "Łącze internetowe",
+    "System „Smart room” i czujnik dymu"
+  ]
+}

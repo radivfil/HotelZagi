@@ -1,9 +1,9 @@
 {
-  "order": 4,
-  "name": "Četverokrevetna (obiteljska) soba",
+  "order": 6,
+  "name": "Obiteljska soba",
   "summary": "Obiteljska soba s bračnim krevetom i dva ležaja – za cijelu obitelj pod jednim krovom.",
   "description": [
-    "Četverokrevetna soba opremljena je velikim bračnim krevetom i dva ležaja širine 90 cm. Hotel Zagi je family friendly – djeca su kod nas uvijek dobrodošla."
+    "Obiteljska soba opremljena je velikim bračnim krevetom i dva ležaja širine 90 cm. Hotel Zagi je family friendly – djeca su kod nas uvijek dobrodošla."
   ],
   "beds": "Bračni krevet + 2 ležaja (90 cm)",
   "maxGuests": 4,

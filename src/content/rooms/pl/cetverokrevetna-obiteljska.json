@@ -1,9 +1,9 @@
 {
-  "order": 4,
-  "name": "Pokój czteroosobowy (rodzinny)",
+  "order": 6,
+  "name": "Pokój rodzinny",
   "summary": "Pokój rodzinny z łóżkiem małżeńskim i dwoma pojedynczymi łóżkami – dla całej rodziny pod jednym dachem.",
   "description": [
-    "Pokój czteroosobowy jest wyposażony w duże łóżko małżeńskie i dwa łóżka o szerokości 90 cm. Hotel Zagi jest przyjazny rodzinom – dzieci są u nas zawsze mile widziane."
+    "Pokój rodzinny jest wyposażony w duże łóżko małżeńskie i dwa łóżka o szerokości 90 cm. Hotel Zagi jest przyjazny rodzinom – dzieci są u nas zawsze mile widziane."
   ],
   "beds": "Łóżko małżeńskie + 2 łóżka (90 cm)",
   "maxGuests": 4,

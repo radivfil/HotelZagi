@@ -1,9 +1,9 @@
 {
-  "order": 4,
-  "name": "Quadruple (family) room",
+  "order": 6,
+  "name": "Family room",
   "summary": "A family room with a double bed and two single beds – the whole family under one roof.",
   "description": [
-    "The quadruple room has a large double bed and two 90 cm single beds. Hotel Zagi is family friendly – children are always welcome."
+    "The family room has a large double bed and two 90 cm single beds. Hotel Zagi is family friendly – children are always welcome."
   ],
   "beds": "Double bed + 2 single beds (90 cm)",
   "maxGuests": 4,

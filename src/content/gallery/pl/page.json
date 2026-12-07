@@ -20,7 +20,7 @@
     { "src": "/uploads/wellness/wellness-finska-sauna.jpg", "alt": "Sauna fińska z drewnianymi ławami", "category": "wellness", "wide": false },
     { "src": "/uploads/restaurant/restoran-nedjeljni-svedski-stol.jpg", "alt": "Niedzielny szwedzki stół", "category": "restaurant", "wide": true },
     { "src": "/uploads/wellness/wellness-relax-lezaljke.jpg", "alt": "Leżanki w strefie relaksu", "category": "wellness", "wide": false },
-    { "src": "/uploads/rooms/soba-cetverokrevetna.jpg", "alt": "Rodzinny pokój czteroosobowy", "category": "rooms", "wide": false },
+    { "src": "/uploads/rooms/soba-cetverokrevetna.jpg", "alt": "Pokój rodzinny", "category": "rooms", "wide": false },
     { "src": "/uploads/conference/kongresna-dvorana-u-raspored.jpg", "alt": "Sala ze stołami w kształcie litery U", "category": "conference", "wide": false },
     { "src": "/uploads/restaurant/restoran-zapeceni-strukli.jpg", "alt": "Zapiekane zagorskie štrukli", "category": "restaurant", "wide": false },
     { "src": "/uploads/wellness/wellness-ledena-fontana.jpg", "alt": "Fontanna lodowa", "category": "wellness", "wide": false },

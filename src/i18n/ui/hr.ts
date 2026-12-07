@@ -83,6 +83,7 @@ const hr = {
   'rooms.features': 'U sobi',
   'rooms.beds': 'Kreveti',
   'rooms.maxGuests': 'Najviše gostiju',
+  'rooms.toConfirm': 'TODO: potvrditi s hotelom',
   'rooms.priceNote': 'Cijenu i dostupnost za vaše datume vidite u rezervaciji.',
   'rooms.includes': 'Ponuda uključuje',
 

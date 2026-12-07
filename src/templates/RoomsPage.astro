@@ -52,8 +52,9 @@ const crumbs = [
   <div class="rooms" data-lightbox-group>
     {
       rooms.map((room, i) => (
-        <section class:list={['room', { 'room--alt': i % 2 === 1 }]} id={room.id} aria-labelledby={`${room.id}-title`}>
+        <section class:list={['room', { 'room--alt': i % 2 === 1, 'room--text': !room.image }]} id={room.id} aria-labelledby={`${room.id}-title`}>
           <div class="container room__grid">
+            {room.image && (
             <div class="room__media" data-reveal>
               <button
                 type="button"
@@ -86,6 +87,7 @@ const crumbs = [
                 </ul>
               )}
             </div>
+            )}
             <div class="room__body" data-reveal style="--reveal-delay:120ms">
               <h2 id={`${room.id}-title`} class="room__name">
                 {room.name}
@@ -97,21 +99,23 @@ const crumbs = [
                     <Icon name="bed" size={20} />
                     {t('rooms.beds')}
                   </dt>
-                  <dd>{room.beds}</dd>
+                  <dd>{room.beds ?? t('rooms.toConfirm')}</dd>
                 </div>
                 <div>
                   <dt>
                     <Icon name="users" size={20} />
                     {t('rooms.maxGuests')}
                   </dt>
-                  <dd>{room.maxGuests}</dd>
+                  <dd>{room.maxGuests ?? t('rooms.toConfirm')}</dd>
                 </div>
               </dl>
-              <div class="prose">
-                {room.description.map((p) => (
-                  <p>{p}</p>
-                ))}
-              </div>
+              {room.description.length > 0 && (
+                <div class="prose">
+                  {room.description.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+              )}
               {room.includes ? (
                 <div class="room__list">
                   <h3>{t('rooms.includes')}</h3>
@@ -276,6 +280,10 @@ const crumbs = [
     .room--alt .room__body {
       grid-column: 1 / span 5;
       grid-row: 1;
+    }
+    /* Tip sobe bez dodijeljene fotografije */
+    .room--text .room__body {
+      grid-column: 1 / span 8;
     }
   }
   :global(.other-rooms) {
