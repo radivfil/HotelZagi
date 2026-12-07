@@ -1,31 +1,62 @@
 ---
+/**
+ * Pravne stranice: privatnost, kolačići i impressum.
+ * `draft: true` u sadržaju prikazuje oznaku predloška; ukloniti tek nakon pregleda vlasnika ili pravnika.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
 import { useTranslations } from '@/i18n';
 import { getLocale } from '@/i18n/config';
 import { pathFor } from '@/i18n/routes';
-import { getLocalized } from '@/lib/content';
+import { getGlobal, getLocalized, telHref } from '@/lib/content';
 
 interface Props {
   locale: string;
-  pageKey: 'privacy' | 'cookies';
+  pageKey: 'privacy' | 'cookies' | 'imprint';
 }
 const { locale, pageKey } = Astro.props;
 const t = useTranslations(locale);
+const g = await getGlobal();
 const { data: page, locale: contentLocale } = await getLocalized('pages', locale, pageKey);
 const crumbs = [
   { label: t('nav.home'), href: pathFor('home', locale) },
-  { label: t(pageKey === 'privacy' ? 'nav.privacy' : 'nav.cookies'), href: pathFor(pageKey, locale) },
+  { label: t(`nav.${pageKey}`), href: pathFor(pageKey, locale) },
 ];
 const updated = page.updated
-  ? new Intl.DateTimeFormat(getLocale(locale).intl,{ dateStyle: 'long' }).format(new Date(page.updated))
+  ? new Intl.DateTimeFormat(getLocale(locale).intl, { dateStyle: 'long' }).format(new Date(page.updated))
   : undefined;
+
+// Podaci iz brief/podaci-tvrtke.md (settings/global.json); bez vrijednosti se vidi TODO
+const company: { label: string; value?: string; href?: string }[] = [
+  { label: t('imprint.name'), value: g.legalName },
+  { label: t('imprint.seat'), value: `${g.address.street}, ${g.address.postalCode} ${g.address.city}, ${t('imprint.country')}` },
+  { label: t('imprint.oib'), value: g.vatId?.replace(/^HR/, '') },
+  { label: t('form.phone'), value: g.phones.main, href: telHref(g.phones.main) },
+  { label: t('form.email'), value: g.emails.info, href: `mailto:${g.emails.info}` },
+  { label: t('imprint.court') },
+  { label: t('imprint.registerNumber') },
+  { label: t('imprint.capital') },
+  { label: t('imprint.management') },
+];
 ---
 
 <BaseLayout locale={locale} pageKey={pageKey} seo={page.seo} contentLocale={contentLocale} crumbs={crumbs}>
   <PageHero {...page.hero} lead={updated ? `${t('legal.updated')}: ${updated}` : page.hero.lead} crumbs={crumbs} locale={locale} />
   <Section narrow tight>
+    {page.draft && <p class="legal-draft" data-legal-draft>{t('legal.draft')}</p>}
+    {
+      pageKey === 'imprint' && (
+        <dl class="company">
+          {company.map(({ label, value, href }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{!value ? <span class="company__todo">{t('rooms.toConfirm')}</span> : href ? <a href={href}>{value}</a> : value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
     <div class="legal prose">
       {
         page.sections.map((s) => (
@@ -42,6 +73,42 @@ const updated = page.updated
 </BaseLayout>
 
 <style>
+  .legal-draft {
+    margin-bottom: var(--s-5);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--radius-m);
+    background: #fff4d6;
+    color: #6b4e00;
+    font-weight: 500;
+  }
+  .company {
+    margin: 0 0 var(--s-5);
+  }
+  .company div {
+    display: grid;
+    gap: 0 var(--s-3);
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .company dt {
+    color: var(--c-text-muted);
+  }
+  .company dd {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .company__todo {
+    padding: 0.1rem 0.5rem;
+    border-radius: var(--radius-s);
+    background: #fff4d6;
+    color: #6b4e00;
+  }
+  @media (min-width: 40em) {
+    .company div {
+      grid-template-columns: 16rem 1fr;
+    }
+  }
   .legal section + section {
     margin-top: var(--s-5);
   }

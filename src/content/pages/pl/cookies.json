@@ -7,7 +7,8 @@
     "eyebrow": "Informacje prawne",
     "title": "Pliki cookie"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "czym-sa",
@@ -20,15 +21,15 @@
       "id": "jakich-uzywamy",
       "heading": "Jakich plików cookie używamy",
       "paragraphs": [
-        "Ta strona obecnie nie zapisuje plików cookie służących do śledzenia, analityki ani reklamy. Przeglądarka może lokalnie zapisać wyłącznie ustawienia techniczne (np. Twój wybór dotyczący plików cookie).",
-        "Po otwarciu strony rezerwacji system WebBookingPro może zapisać własne pliki cookie niezbędne do dokonania rezerwacji."
+        "Ta strona nie zapisuje plików cookie ani innych danych w Twojej przeglądarce i nie ładuje zewnętrznych skryptów. Dlatego nie wyświetla prośby o zgodę. Wirtualny asystent również nie używa plików cookie.",
+        "System rezerwacji, Mapy Google i serwisy społecznościowe otwierają się jako oddzielne strony i mogą zapisywać własne pliki cookie. TODO: potwierdzić z hotelem, jakie pliki cookie zapisuje system rezerwacji."
       ]
     },
     {
       "id": "zmiany",
       "heading": "Przyszłe usługi",
       "paragraphs": [
-        "Jeśli wprowadzimy usługi wymagające plików cookie (np. wirtualnego asystenta lub analitykę), przed ich załadowaniem poprosimy o Twoją zgodę, a w tym miejscu podamy każdy plik cookie, jego cel i okres przechowywania."
+        "Jeśli wprowadzimy usługi wymagające plików cookie (np. analitykę), przed ich załadowaniem poprosimy o Twoją zgodę, a w tym miejscu podamy każdy plik cookie, jego cel i okres przechowywania."
       ]
     },
     {

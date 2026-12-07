@@ -82,6 +82,7 @@ const pages = defineCollection({
       .optional()
       .describe('Poziv na rezervaciju ili kontakt na dnu stranice'),
     updated: z.string().optional().describe('Datum zadnje izmjene (pravne stranice)'),
+    draft: z.boolean().default(false).describe('Pravne stranice: prikaži oznaku predloška dok tekst ne pregleda vlasnik ili pravnik'),
   }),
 });
 

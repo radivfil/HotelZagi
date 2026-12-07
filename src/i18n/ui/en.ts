@@ -27,6 +27,7 @@ const en: UiDict = {
   'nav.home': 'Home',
   'nav.privacy': 'Privacy',
   'nav.cookies': 'Cookies',
+  'nav.imprint': 'Imprint',
   'nav.booking': 'Booking',
   'nav.menuOpen': 'Open menu',
   'nav.menuClose': 'Close menu',
@@ -163,6 +164,15 @@ const en: UiDict = {
   'consent.more': 'About cookies',
 
   'legal.updated': 'Last updated',
+  'legal.draft': 'Template: this text must be reviewed by the owner or a lawyer before publication.',
+  'imprint.name': 'Company name',
+  'imprint.seat': 'Registered office',
+  'imprint.country': 'Croatia',
+  'imprint.oib': 'OIB (Croatian identification number)',
+  'imprint.court': 'Commercial court of registration',
+  'imprint.registerNumber': 'Registration number (MBS)',
+  'imprint.capital': 'Share capital',
+  'imprint.management': 'Management / authorised representatives',
 
   '404.title': 'Page not found',
   '404.text': 'The page you are looking for does not exist or has moved. Try the home page or get in touch.',

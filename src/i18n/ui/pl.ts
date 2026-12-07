@@ -27,6 +27,7 @@ const pl: UiDict = {
   'nav.home': 'Strona główna',
   'nav.privacy': 'Prywatność',
   'nav.cookies': 'Pliki cookie',
+  'nav.imprint': 'Dane firmy',
   'nav.booking': 'Rezerwacja',
   'nav.menuOpen': 'Otwórz menu',
   'nav.menuClose': 'Zamknij menu',
@@ -163,6 +164,15 @@ const pl: UiDict = {
   'consent.more': 'Więcej o plikach cookie',
 
   'legal.updated': 'Ostatnia aktualizacja',
+  'legal.draft': 'Szablon: przed publikacją tekst musi sprawdzić właściciel lub prawnik.',
+  'imprint.name': 'Nazwa firmy',
+  'imprint.seat': 'Siedziba',
+  'imprint.country': 'Chorwacja',
+  'imprint.oib': 'OIB (chorwacki numer identyfikacyjny)',
+  'imprint.court': 'Sąd rejestrowy',
+  'imprint.registerNumber': 'Numer w rejestrze (MBS)',
+  'imprint.capital': 'Kapitał zakładowy',
+  'imprint.management': 'Zarząd / osoby upoważnione',
 
   '404.title': 'Nie znaleziono strony',
   '404.text': 'Strona, której szukasz, nie istnieje lub została przeniesiona. Przejdź do strony głównej lub skontaktuj się z nami.',

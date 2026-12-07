@@ -16,6 +16,7 @@ export const routes = {
   contact: { hr: 'kontakt', en: 'contact', pl: 'kontakt', cs: 'kontakt', nl: 'contact' },
   privacy: { hr: 'privatnost', en: 'privacy', pl: 'polityka-prywatnosci', cs: 'soukromi', nl: 'privacy' },
   cookies: { hr: 'kolacici', en: 'cookies', pl: 'pliki-cookie', cs: 'cookies', nl: 'cookies' },
+  imprint: { hr: 'impressum', en: 'imprint', pl: 'dane-firmy' },
   booking: { hr: 'rezervacija', en: 'booking', pl: 'rezerwacja', cs: 'rezervace', nl: 'reserveren' },
 } satisfies Record<string, Record<string, string>>;
 

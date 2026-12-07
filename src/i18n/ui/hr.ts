@@ -30,6 +30,7 @@ const hr = {
   'nav.home': 'Naslovnica',
   'nav.privacy': 'Privatnost',
   'nav.cookies': 'Kolačići',
+  'nav.imprint': 'Impressum',
   'nav.booking': 'Rezervacija',
   'nav.menuOpen': 'Otvori izbornik',
   'nav.menuClose': 'Zatvori izbornik',
@@ -180,6 +181,15 @@ const hr = {
   'consent.more': 'Više o kolačićima',
 
   'legal.updated': 'Zadnja izmjena',
+  'legal.draft': 'Predložak: ovaj tekst prije objave mora pregledati vlasnik ili pravnik.',
+  'imprint.name': 'Naziv tvrtke',
+  'imprint.seat': 'Sjedište',
+  'imprint.country': 'Hrvatska',
+  'imprint.oib': 'OIB',
+  'imprint.court': 'Registarski sud',
+  'imprint.registerNumber': 'Matični broj subjekta (MBS)',
+  'imprint.capital': 'Temeljni kapital',
+  'imprint.management': 'Uprava / ovlaštene osobe',
 
   // 404
   '404.title': 'Stranica nije pronađena',

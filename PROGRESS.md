@@ -522,9 +522,44 @@ Lighthouse 13.7.0 pokrenut je preko `npx`, izvan projekta, u Chromiumu i na loka
 - Novi `test:seo` prolazi u demo i u produkcijskom načinu. Build ne zaustavlja, ali javlja svaki nepotvrđeni podatak u JSON-LD-u.
 - `test:admin`, `test:booking`, `test:chatbot`, `test:paths`, `test:hero`, `test:dashes` i `test:invisible`: prolaze.
 
-## Z8
+## Z8 – Pravne stranice i podaci o tvrtki
 
-Čeka.
+Datum: 7. 12. 2026. Commit: `feat(pravno): impressum, predlošci pravnih tekstova i test (Z8)`.
+
+> **Sve tri pravne stranice su predlošci. Prije objave mora ih pregledati vlasnik ili pravnik**, a EN i PL i prevoditelj. Na stranicama to vidljivo piše. Oznaka se uklanja brisanjem `"draft": true` u `src/content/pages/{hr,en,pl}/{imprint,privacy,cookies}.json`.
+
+| Stranica | Prije Z8 | Sada (HR, EN, PL) |
+| --- | --- | --- |
+| Impressum | nije postojala | `/hr/impressum/`, `/en/imprint/`, `/pl/dane-firmy/` |
+| Privatnost | postojala | dopunjena i usklađena sa stvarnim radom stranice |
+| Kolačići | postojala | ispravljena |
+
+- **Impressum:** naziv, sjedište, OIB, telefon i e-mail su iz `brief/podaci-tvrtke.md`. Registarski sud, MBS, temeljni kapital i uprava vidljivo su označeni s „TODO: potvrditi s hotelom”. Ime i osobni kontakt direktora nisu objavljeni.
+- **Privatnost:** dodani su odjeljci o obrascu i o smještaju weba. Rok čuvanja od 12 mjeseci i naziv pružatelja sustava za rezervacije nisu bili potvrđeni, pa ih zamjenjuje TODO. U engleskom tekstu „VAT ID” je zamijenjen OIB-om, jer je potvrđen samo OIB.
+- **Kolačići:** stranica ih ne postavlja, ništa ne sprema u preglednik i ne učitava vanjske skripte, pa obavijest za pristanak nije potrebna. Uklonjena je netočna tvrdnja o spremanju odabira o kolačićima.
+- **Podnožje:** poveznice na sve tri stranice su na svakoj stranici, na njezinu jeziku.
+- **Chatbot:** u prozoru piše da se razgovor ne sprema i ne šalje, uz poveznicu na privatnost.
+
+### Obrasci za upit
+
+- Ima ih četiri: kontakt, restoran, wellness i dvorana.
+- **Kamo šalju:** zasad nikamo s weba. Nakon provjere polja otvaraju e-mail u programu posjetitelja. Wellness ide na recepcija@zagi.hr, a ostali na info@zagi.hr. Ni bez JavaScripta se više ništa ne šalje poslužitelju.
+- **Čemu služe podaci:** piše uz obaveznu privolu, s poveznicom na privatnost.
+- **Zaštita od spama:** skriveno polje (honeypot), provjerava se samo u pregledniku. Kad se obrazac poveže s uslugom za slanje (`PUBLIC_FORM_ACTION`), zaštitu treba uključiti i na njezinoj strani, a tekst privatnosti uskladiti.
+
+### Provjere
+
+- `npm run check`: 0 grešaka. CI build: 38 stranica (tri nove). `noindex, nofollow` je na svima.
+- Novi `test:legal` provjerava poveznice, podatke iz briefa, oznake predloška, kolačiće, vanjske zahtjeve i obrasce te da osobnog kontakta direktora nema u `dist/`.
+- Ostalih osam `test:*` skripti: prolaze.
+
+### Pitanja za vlasnika, hotel i pravnika
+
+- Registarski sud, MBS, temeljni kapital, uprava i službeni oblik naziva („ZAGI GRUPA d.o.o.” u briefu, „Zagi Grupa d.o.o.” na stranici).
+- Najdulji rok čuvanja upita i pravna osnova obrade.
+- Pružatelj sustava za rezervacije, ugovor o obradi podataka i kolačići koje taj sustav postavlja.
+- Usluga za slanje obrazaca i pružatelj smještaja weba na konačnoj adresi.
+- Pravnik: treba li hotel na webu objaviti još nešto, npr. način podnošenja prigovora potrošača, bankovni račun ili službenika za zaštitu podataka?
 
 ## Z9
 
@@ -551,6 +586,7 @@ Lighthouse 13.7.0 pokrenut je preko `npx`, izvan projekta, u Chromiumu i na loka
 - Smije li se „sa bračnim krevetom” u nazivu „King” dvokrevetne ispraviti u „s bračnim krevetom”?
 - Treba li na fotografiji ZD-4 zamutiti registarske oznake vozila?
 - Točan tekst i uloga stavke „Pečenica i krvavica / Pečenice, krvavice”.
+- Pravni pregled impressuma, privatnosti i kolačića te odgovori na pitanja iz Z8 (rok čuvanja, rezervacijski sustav, slanje obrazaca, smještaj weba).
 - Podaci za impressum: sudski registar (MBS, sud), temeljni kapital, uprava / ovlaštene osobe, službeni oblik naziva tvrtke.
 - Radno vrijeme recepcije i restorana.
 - Potvrda direktora prije bilo kakve objave njegova osobnog kontakta.

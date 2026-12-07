@@ -38,5 +38,5 @@ const { key } = Astro.props as { key: PageKey };
 {key === 'about' && <AboutPage locale={lang} />}
 {key === 'gallery' && <GalleryPage locale={lang} />}
 {key === 'contact' && <ContactPage locale={lang} />}
-{(key === 'privacy' || key === 'cookies') && <LegalPage locale={lang} pageKey={key} />}
+{(key === 'privacy' || key === 'cookies' || key === 'imprint') && <LegalPage locale={lang} pageKey={key} />}
 {key === 'booking' && <BookingPage locale={lang} />}

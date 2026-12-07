@@ -83,6 +83,7 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="site-footer__title">{t('footer.legal')}</h2>
       <ul role="list" class="site-footer__nav-list">
+        <li><a href={pathFor('imprint', locale)}>{t('nav.imprint')}</a></li>
         <li><a href={pathFor('privacy', locale)}>{t('nav.privacy')}</a></li>
         <li><a href={pathFor('cookies', locale)}>{t('nav.cookies')}</a></li>
       </ul>

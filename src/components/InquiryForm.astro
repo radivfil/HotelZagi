@@ -36,7 +36,7 @@ const subjects: Record<Props['kind'], string> = {
   class="inquiry"
   id={id}
   action={FORMS.action || undefined}
-  method={FORMS.method}
+  method={FORMS.action ? FORMS.method : 'dialog' /* demo: ni bez JavaScripta se ništa ne šalje poslužitelju */}
   novalidate
   data-inquiry
   data-demo={FORMS.action ? undefined : 'true'}

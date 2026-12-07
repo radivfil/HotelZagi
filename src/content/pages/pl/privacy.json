@@ -8,7 +8,8 @@
     "eyebrow": "Informacje prawne",
     "title": "Polityka prywatności"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "administrator",
@@ -22,21 +23,39 @@
       "heading": "Jakie dane przetwarzamy",
       "paragraphs": [
         "Gdy wysyłasz do nas zapytanie za pomocą formularza, e-maila lub telefonicznie, przetwarzamy dane, które sam(a) nam podajesz: imię i nazwisko, adres e-mail, numer telefonu, preferowane daty, liczbę osób i treść wiadomości. Dane wykorzystujemy wyłącznie po to, aby odpowiedzieć na Twoje zapytanie i przygotować ofertę.",
-        "Podstawą prawną jest podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b) ogólnego rozporządzenia o ochronie danych – RODO) oraz Twoja zgoda (art. 6 ust. 1 lit. a))."
+        "Podstawą prawną jest podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b) ogólnego rozporządzenia o ochronie danych – RODO) oraz Twoja zgoda (art. 6 ust. 1 lit. a)). TODO: prawnik musi potwierdzić podstawę prawną."
+      ]
+    },
+    {
+      "id": "formularz",
+      "heading": "Formularz zapytania",
+      "paragraphs": [
+        "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. W wersji demonstracyjnej formularz niczego nie wysyła ze strony: po sprawdzeniu pól otwiera wiadomość w Twoim programie pocztowym, a zapytanie wysyłasz samodzielnie na adres info@zagi.hr lub, w sprawie wellness, na recepcija@zagi.hr.",
+        "TODO: potwierdzić z hotelem, kto będzie otrzymywać i przetwarzać wiadomości po połączeniu formularza z usługą wysyłania."
       ]
     },
     {
       "id": "rezerwacje",
       "heading": "Rezerwacje online",
       "paragraphs": [
-        "Rezerwacje pokoi odbywają się za pośrednictwem systemu WebBookingPro (Sigma Grupa), który przetwarza dane niezbędne do rezerwacji w imieniu hotelu. Dane dotyczące pobytu są przetwarzane także w celu wypełnienia obowiązków prawnych (meldunek gości, rachunki)."
+        "Rezerwacje pokoi odbywają się w oddzielnym systemie hotelu, który otwiera się w nowej karcie. Ta strona przekazuje do niego tylko język, wybrane daty, liczbę gości i oznaczenie, że przychodzisz z tej strony, a dane do rezerwacji podajesz dopiero tam. Dane dotyczące pobytu są przetwarzane także w celu wypełnienia obowiązków prawnych (meldunek gości, rachunki).",
+        "TODO: potwierdzić z hotelem dostawcę systemu rezerwacji i umowę powierzenia przetwarzania danych."
+      ]
+    },
+    {
+      "id": "hosting",
+      "heading": "Hosting strony",
+      "paragraphs": [
+        "Podczas otwierania strony serwer otrzymuje dane techniczne potrzebne do jej wyświetlenia, na przykład adres IP. Wersja demonstracyjna znajduje się w usłudze GitHub Pages.",
+        "TODO: przed publikacją podać dostawcę hostingu pod docelowym adresem i okres przechowywania logów serwera."
       ]
     },
     {
       "id": "przechowywanie",
       "heading": "Jak długo przechowujemy dane",
       "paragraphs": [
-        "Dane z zapytań przechowujemy tak długo, jak jest to potrzebne do udzielenia odpowiedzi i ewentualnej rezerwacji, nie dłużej jednak niż 12 miesięcy, chyba że przepisy prawa przewidują dłuższy okres."
+        "Dane z zapytań przechowujemy tak długo, jak jest to potrzebne do udzielenia odpowiedzi i ewentualnej rezerwacji, chyba że przepisy prawa przewidują dłuższy okres.",
+        "TODO: potwierdzić z hotelem maksymalny okres przechowywania zapytań."
       ]
     },
     {
@@ -50,7 +69,7 @@
       "id": "pliki-cookie",
       "heading": "Pliki cookie",
       "paragraphs": [
-        "Ta strona obecnie nie używa plików cookie do śledzenia ani reklamy. Szczegóły znajdziesz na stronie o plikach cookie."
+        "Ta strona nie zapisuje plików cookie ani nie korzysta z analityki i reklamy. Szczegóły znajdziesz na stronie o plikach cookie."
       ]
     },
     {

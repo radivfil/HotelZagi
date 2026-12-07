@@ -30,7 +30,7 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 - [ ] **Kongresna dvorana** – kapacitet po rasporedu (kino / U / učionica / sastanak), detaljna oprema (ozvučenje, mikrofoni, flipchart, klima), fotografije manje dvorane.
 - [ ] **Upute za dolazak** – „izlaz Zabok na A2” je zaključak na temelju karte iz brošure; potvrditi preporučeni izlaz.
 - [ ] **Zdravstvene tvrdnje** u wellness brošuri (infra sauna: respiratorni problemi, reuma …) – zadržane uz „Prema brošuri…”; preporuka pravnog pregleda ili ublažavanja.
-- [ ] **Pravni tekstovi** (Privatnost, Kolačići) – predložak; rok čuvanja 12 mjeseci je pretpostavka. Pregled pravnika / DPO-a.
+- [ ] **Pravni tekstovi** (Impressum, Privatnost, Kolačići) – predložak s vidljivim TODO oznakama (PROGRESS.md, Z8). Pregled vlasnika ili pravnika, zatim ukloniti `"draft": true`.
 - [ ] **Društvene mreže** – potvrditi da su /hotelzagi i @hotel_zagi aktivni profili (brošura) i ugasiti/preusmjeriti stari „Pansion ZAGI”.
 
 ## 2a. Ponude restorana (nova kolekcija)

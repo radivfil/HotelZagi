@@ -1,0 +1,126 @@
+// Provjera pravnih stranica i tvrdnji u njima:
+//  - svaka stranica (i 404) u podnožju ima poveznice na impressum, privatnost i kolačiće na svom jeziku
+//  - impressum ima podatke iz brief/podaci-tvrtke.md, a ono što nedostaje vidljivo je označeno TODO
+//  - pravne stranice nose oznaku predloška, dok se ne ukloni `draft` u sadržaju
+//  - web stvarno ne postavlja kolačiće, ništa ne sprema i ne poziva druge poslužitelje
+//  - obrasci: svrha i poveznica na privatnost, privola, zamka za spam, u demu ništa ne šalju s weba
+//  - osobni kontakt direktora nije nigdje u dist/
+// Pokretanje: kao test:booking (poslužen dist/ iz istog builda).
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { BASE, hideDevToolbar, requireServer } from './lib/base.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const LEGAL = { hr: ['impressum', 'privatnost', 'kolacici'], en: ['imprint', 'privacy', 'cookies'], pl: ['dane-firmy', 'polityka-prywatnosci', 'pliki-cookie'] };
+const FORMS = { hr: ['kontakt', 'restoran', 'wellness', 'kongresna-dvorana'], en: ['contact', 'restaurant', 'wellness', 'conference-hall'], pl: ['kontakt', 'restauracja', 'wellness', 'sala-konferencyjna'] };
+let failed = 0;
+const ok = (problems, msg) => {
+  if (problems.length) failed++;
+  console.log(`${problems.length ? '✗' : '✓'} ${msg}${problems.length ? `\n    ${problems.slice(0, 8).join('\n    ')}` : ''}`);
+};
+
+await requireServer();
+const files = readdirSync(DIST, { recursive: true }).map((f) => f.split(path.sep).join('/'));
+const pages = files.filter((f) => f.endsWith('.html') && f !== 'index.html');
+const contentOf = (lang, key) => JSON.parse(readFileSync(path.join(ROOT, 'src', 'content', 'pages', lang, `${key}.json`), 'utf8'));
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
+await hideDevToolbar(context);
+const page = await context.newPage();
+const external = new Set();
+const origin = new URL(BASE).origin;
+page.on('request', (r) => !r.url().startsWith(origin) && !/^(data|blob):/.test(r.url()) && external.add(r.url()));
+const errors = { links: [], stored: [], overflow: [], forms: [], sent: [] };
+
+for (const file of pages) {
+  const lang = LEGAL[file.split('/')[0]] ? file.split('/')[0] : 'hr';
+  await page.goto(`${BASE}/${file.replace(/index\.html$/, '')}`, { waitUntil: 'networkidle' });
+  const r = await page.evaluate(() => ({
+    footer: [...document.querySelectorAll('footer a')].map((a) => a.pathname),
+    stored: localStorage.length + sessionStorage.length + document.cookie.length,
+    over: document.documentElement.scrollWidth - innerWidth,
+  }));
+  for (const slug of LEGAL[lang]) if (!r.footer.some((p) => p.endsWith(`/${lang}/${slug}/`))) errors.links.push(`${file}: nema /${lang}/${slug}/`);
+  if (r.stored) errors.stored.push(file);
+  if (r.over > 0) errors.overflow.push(`${file}: ${r.over} px`);
+}
+ok(errors.links, `${pages.length} stranica ima u podnožju impressum, privatnost i kolačiće na svom jeziku`);
+ok([...errors.stored, ...(await context.cookies()).map((c) => `kolačić ${c.name}`)], 'nijedna stranica ne postavlja kolačiće ni sprema podatke u preglednik');
+ok([...external], 'nijedna stranica ne poziva druge poslužitelje');
+ok(errors.overflow, 'nema vodoravnog pomicanja na 375 px');
+
+// ---------------------------------------------------------------- impressum i predlošci
+const brief = readFileSync(path.join(ROOT, 'brief', 'podaci-tvrtke.md'), 'utf8');
+const field = (name) => brief.match(new RegExp(`^\\| ${name} \\| (.+?) \\|$`, 'm'))[1];
+const squash = (s) => s.replace(/\s+/g, ' ').toLowerCase();
+for (const lang of Object.keys(LEGAL)) {
+  await page.goto(`${BASE}/${lang}/${LEGAL[lang][0]}/`);
+  const text = squash(await page.locator('.company').innerText());
+  const expected = [field('Naziv'), field('OIB'), field('Telefon'), field('E-mail'), ...field('Adresa').replace('HR-', '').split(', ')];
+  const rows = await page.locator('.company > div').count();
+  const todo = await page.locator('.company__todo').count();
+  ok([...expected.filter((e) => !text.includes(squash(e))), ...(rows === 9 && todo === 4 ? [] : [`redaka ${rows}, TODO ${todo}`])], `${lang}: impressum ima podatke iz briefa, a sud, MBS, kapital i uprava označeni su TODO`);
+  const wrong = [];
+  for (const [i, key] of ['imprint', 'privacy', 'cookies'].entries()) {
+    await page.goto(`${BASE}/${lang}/${LEGAL[lang][i]}/`);
+    if ((await page.locator('[data-legal-draft]').isVisible()) !== !!contentOf(lang, key).draft) wrong.push(key);
+    if (/TODO/.test(await page.locator('main').innerText()) && !contentOf(lang, key).draft) wrong.push(`${key}: TODO bez oznake predloška`);
+  }
+  ok(wrong, `${lang}: oznaka predloška prati sadržaj, a TODO ne ostaje bez nje`);
+}
+
+// ---------------------------------------------------------------- obrasci
+for (const [lang, slugs] of Object.entries(FORMS)) {
+  for (const slug of slugs) {
+    await page.goto(`${BASE}/${lang}/${slug}/`, { waitUntil: 'networkidle' });
+    const form = page.locator('[data-inquiry]');
+    const at = `${lang}/${slug}`;
+    if (!(await form.locator(`.inquiry__consent a[href$="/${lang}/${LEGAL[lang][1]}/"]`).count()) || !(await form.locator('[name="consent"][required]').count()) || !(await form.locator('.inquiry__hp input').count())) errors.forms.push(at);
+    await form.locator('[name="name"]').fill('Test');
+    await form.locator('[name="email"]').fill('test@example.com');
+    await form.locator('[name="message"]').fill('Test');
+    await form.locator('[type="submit"]').click();
+    if (await form.locator('[data-demo-box]').isVisible()) errors.forms.push(`${at}: prolazi bez privole`);
+    await form.locator('[name="consent"]').check();
+    const requests = [];
+    const listen = (r) => requests.push(r.url());
+    page.on('request', listen);
+    await form.locator('[type="submit"]').click();
+    if (await form.getAttribute('data-demo')) {
+      await form.locator('[data-demo-box]').waitFor();
+      const to = slug === 'wellness' ? 'recepcija@zagi.hr' : 'info@zagi.hr';
+      if (!(await form.locator('[data-mail-link]').getAttribute('href')).startsWith(`mailto:${to}?`)) errors.sent.push(`${at}: pogrešan primatelj`);
+      if (requests.length) errors.sent.push(`${at}: ${requests}`);
+    } else errors.sent.push(`${at}: obrazac više nije u demo načinu; uskladite tekst privatnosti i ovaj test`);
+    page.off('request', listen);
+  }
+}
+{
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const p = await plain.newPage();
+  await p.goto(`${BASE}/hr/kontakt/`, { waitUntil: 'networkidle' });
+  p.on('request', (r) => errors.sent.push(`bez JavaScripta: ${r.method()} ${r.url()}`));
+  await p.locator('[data-inquiry] [name="name"]').fill('Test');
+  await p.locator('[data-inquiry] [type="submit"]').click();
+  await p.waitForTimeout(500);
+  await plain.close();
+}
+ok(errors.forms, 'obrasci: obavezna privola sa svrhom, poveznica na privatnost i zamka za spam');
+ok(errors.sent, 'obrasci u demu ništa ne šalju s weba, nego otvaraju e-mail na info@ ili recepcija@zagi.hr');
+await browser.close();
+
+// ---------------------------------------------------------------- osobni kontakt direktora (čita se iz briefa)
+const personal = brief.split('## Kontakt direktora')[1].split('\n## ')[0];
+const phone = personal.match(/M: ([+\d. ]+)/)[1].replace(/\D/g, '').replace(/^385/, '');
+const email = personal.match(/E: (\S+)/)[1];
+const phonePattern = new RegExp([...phone].join('[\\s./()-]*'));
+const leaks = files.filter((f) => /\.(html|js|json|css|txt|xml)$/.test(f) && existsSync(path.join(DIST, f))).filter((f) => {
+  const s = readFileSync(path.join(DIST, f), 'utf8');
+  return phonePattern.test(s) || s.includes(email);
+});
+ok(leaks, 'osobni telefon i e-mail direktora nisu u dist/');
+
+console.log(failed ? `\n✗ ${failed} neuspjelih provjera` : '\n✓ Sve provjere pravnih stranica prolaze.');
+process.exitCode = failed ? 1 : 0;

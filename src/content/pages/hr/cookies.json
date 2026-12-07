@@ -7,7 +7,8 @@
     "eyebrow": "Pravne informacije",
     "title": "Kolačići"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "sto-su",
@@ -20,15 +21,15 @@
       "id": "koje-koristimo",
       "heading": "Koje kolačiće koristimo",
       "paragraphs": [
-        "Ovaj web trenutačno ne postavlja kolačiće za praćenje, analitiku ni oglašavanje. Preglednik može lokalno spremiti samo tehničke postavke (npr. vaš odabir o kolačićima).",
-        "Kad otvorite stranicu za rezervaciju, sustav WebBookingPro može postaviti vlastite kolačiće nužne za rezervaciju."
+        "Ovaj web ne postavlja kolačiće, ne sprema podatke u vaš preglednik i ne učitava vanjske skripte. Zato ne prikazuje ni obavijest za pristanak. Ni virtualni asistent ne koristi kolačiće.",
+        "Sustav za rezervacije, Google karte i društvene mreže otvaraju se kao zasebne stranice i mogu postaviti vlastite kolačiće. TODO: potvrditi s hotelom koje kolačiće postavlja sustav za rezervacije."
       ]
     },
     {
       "id": "promjene",
       "heading": "Buduće usluge",
       "paragraphs": [
-        "Ako uvedemo usluge koje traže kolačiće (npr. virtualnog asistenta ili analitiku), prije njihova učitavanja tražit ćemo vašu privolu, a ovdje ćemo navesti svaki kolačić, njegovu svrhu i trajanje."
+        "Ako uvedemo usluge koje traže kolačiće (npr. analitiku), prije njihova učitavanja tražit ćemo vašu privolu, a ovdje ćemo navesti svaki kolačić, njegovu svrhu i trajanje."
       ]
     },
     {

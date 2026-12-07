@@ -7,7 +7,8 @@
     "eyebrow": "Legal",
     "title": "Cookies"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "what",
@@ -20,15 +21,15 @@
       "id": "which",
       "heading": "Which cookies we use",
       "paragraphs": [
-        "This website currently sets no tracking, analytics or advertising cookies. Your browser may store only technical settings locally (such as your cookie choice).",
-        "When you open the booking page, the WebBookingPro system may set its own cookies that are necessary for booking."
+        "This website does not set cookies, store data in your browser or load external scripts. That is why it shows no consent notice. The virtual assistant does not use cookies either.",
+        "The booking system, Google Maps and social networks open as separate websites and may set their own cookies. TODO: confirm with the hotel which cookies the booking system sets."
       ]
     },
     {
       "id": "future",
       "heading": "Future services",
       "paragraphs": [
-        "If we introduce services that require cookies (such as a virtual assistant or analytics), we will ask for your consent before loading them and list each cookie, its purpose and duration here."
+        "If we introduce services that require cookies (such as analytics), we will ask for your consent before loading them and list each cookie, its purpose and duration here."
       ]
     },
     {

@@ -8,13 +8,14 @@
     "eyebrow": "Legal",
     "title": "Privacy policy"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "controller",
       "heading": "Data controller",
       "paragraphs": [
-        "The controller of your personal data is Zagi Grupa d.o.o., Milana Prpića 46, 49243 Oroslavje, Croatia, VAT ID HR90507583878. For any data protection questions, email info@zagi.hr or call +385 49 284 666."
+        "The controller of your personal data is Zagi Grupa d.o.o., Milana Prpića 46, 49243 Oroslavje, Croatia, OIB (Croatian identification number) 90507583878. For any data protection questions, email info@zagi.hr or call +385 49 284 666."
       ]
     },
     {
@@ -22,21 +23,39 @@
       "heading": "What data we process",
       "paragraphs": [
         "When you send us an enquiry by form, email or phone, we process the data you give us: your name, email address, phone number, preferred dates, number of guests and your message. We use this data only to reply to your enquiry and prepare an offer.",
-        "The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and your consent (Art. 6(1)(a) GDPR)."
+        "The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and your consent (Art. 6(1)(a) GDPR). TODO: a lawyer must confirm the legal basis."
+      ]
+    },
+    {
+      "id": "form",
+      "heading": "Enquiry form",
+      "paragraphs": [
+        "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. In the demo version the form sends nothing from the website: after checking the fields it opens an email in your mail application, and you send the enquiry yourself to info@zagi.hr or, for wellness, to recepcija@zagi.hr.",
+        "TODO: confirm with the hotel who will receive and process messages once the form is connected to a sending service."
       ]
     },
     {
       "id": "bookings",
       "heading": "Online bookings",
       "paragraphs": [
-        "Room bookings are made through the WebBookingPro system (Sigma Grupa), which processes the data needed for your booking on behalf of the hotel. Stay data is also processed to meet legal obligations (guest registration, invoicing)."
+        "Room bookings are made in the hotel’s separate booking system, which opens in a new tab. This website passes on only the language, the selected dates, the number of guests and a label showing that you came from this website; you enter your booking details there. Stay data is also processed to meet legal obligations (guest registration, invoicing).",
+        "TODO: confirm with the hotel the booking system provider and the data processing agreement."
+      ]
+    },
+    {
+      "id": "hosting",
+      "heading": "Website hosting",
+      "paragraphs": [
+        "When you open a page, the server receives the technical data needed to display it, such as your IP address. The demo version is hosted on GitHub Pages.",
+        "TODO: before publication, state the hosting provider at the final address and how long server logs are kept."
       ]
     },
     {
       "id": "retention",
       "heading": "How long we keep data",
       "paragraphs": [
-        "We keep enquiry data for as long as needed to reply and handle any booking, and for no longer than 12 months unless the law requires a longer period."
+        "We keep enquiry data for as long as needed to reply and handle any booking, unless the law requires a longer period.",
+        "TODO: confirm with the hotel the maximum retention period for enquiries."
       ]
     },
     {
@@ -50,7 +69,7 @@
       "id": "cookies",
       "heading": "Cookies",
       "paragraphs": [
-        "This website currently does not use tracking or advertising cookies. See the cookies page for details."
+        "This website does not set cookies or use analytics or advertising. See the cookies page for details."
       ]
     },
     {

@@ -8,7 +8,8 @@
     "eyebrow": "Pravne informacije",
     "title": "Izjava o privatnosti"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "voditelj",
@@ -22,21 +23,39 @@
       "heading": "Koje podatke obrađujemo",
       "paragraphs": [
         "Kad nam pošaljete upit putem obrasca, e-maila ili telefona, obrađujemo podatke koje nam sami date: ime i prezime, e-mail adresu, broj telefona, željene datume, broj osoba i sadržaj poruke. Podatke koristimo isključivo kako bismo odgovorili na vaš upit i pripremili ponudu.",
-        "Pravna osnova je poduzimanje radnji na vaš zahtjev prije sklapanja ugovora (čl. 6. st. 1. t. (b) Opće uredbe o zaštiti podataka) i vaša privola (čl. 6. st. 1. t. (a))."
+        "Pravna osnova je poduzimanje radnji na vaš zahtjev prije sklapanja ugovora (čl. 6. st. 1. t. (b) Opće uredbe o zaštiti podataka) i vaša privola (čl. 6. st. 1. t. (a)). TODO: pravnik treba potvrditi pravnu osnovu."
+      ]
+    },
+    {
+      "id": "obrazac",
+      "heading": "Obrazac za upit",
+      "paragraphs": [
+        "Obrasci na ovom webu služe samo za upite o smještaju, restoranu, wellnessu i dvorani. U demo inačici obrazac ništa ne šalje s weba: nakon provjere polja otvara e-mail u vašem programu za poštu, a upit šaljete sami na info@zagi.hr ili, za wellness, na recepcija@zagi.hr.",
+        "TODO: potvrditi s hotelom tko će primati i obrađivati poruke kad se obrazac poveže s uslugom za slanje."
       ]
     },
     {
       "id": "rezervacije",
       "heading": "Online rezervacije",
       "paragraphs": [
-        "Rezervacije soba obavljaju se putem sustava WebBookingPro (Sigma Grupa), koji obrađuje podatke potrebne za rezervaciju u ime hotela. Podaci o boravku obrađuju se i radi ispunjavanja zakonskih obveza (prijava gostiju, računi)."
+        "Rezervacije soba obavljaju se u zasebnom sustavu hotela, koji se otvara u novoj kartici. Ovaj web mu prosljeđuje samo jezik, odabrane datume, broj gostiju i oznaku da dolazite s ovog weba, a podatke za rezervaciju upisujete tek ondje. Podaci o boravku obrađuju se i radi ispunjavanja zakonskih obveza (prijava gostiju, računi).",
+        "TODO: potvrditi s hotelom pružatelja sustava za rezervacije i ugovor o obradi podataka."
+      ]
+    },
+    {
+      "id": "posluzitelj",
+      "heading": "Pružatelj smještaja weba",
+      "paragraphs": [
+        "Pri otvaranju stranice poslužitelj prima tehničke podatke potrebne za prikaz, primjerice IP adresu. Demo inačica nalazi se na usluzi GitHub Pages.",
+        "TODO: prije objave navesti pružatelja usluge na konačnoj adresi i rok čuvanja zapisa poslužitelja."
       ]
     },
     {
       "id": "cuvanje",
       "heading": "Koliko dugo čuvamo podatke",
       "paragraphs": [
-        "Podatke iz upita čuvamo onoliko koliko je potrebno za odgovor i eventualnu rezervaciju, a najdulje 12 mjeseci, osim ako zakon ne propisuje dulji rok."
+        "Podatke iz upita čuvamo onoliko koliko je potrebno za odgovor i eventualnu rezervaciju, osim ako zakon ne propisuje dulji rok.",
+        "TODO: potvrditi s hotelom najdulji rok čuvanja upita."
       ]
     },
     {
@@ -50,7 +69,7 @@
       "id": "kolacici",
       "heading": "Kolačići",
       "paragraphs": [
-        "Ovaj web trenutačno ne koristi kolačiće za praćenje ni oglašavanje. Detalje pročitajte na stranici o kolačićima."
+        "Ovaj web ne postavlja kolačiće i ne koristi analitiku ni oglašavanje. Detalje pročitajte na stranici o kolačićima."
       ]
     },
     {
