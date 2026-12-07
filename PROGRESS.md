@@ -36,7 +36,7 @@ Početno stanje (`demo-v1`): check 0 grešaka, build 24 stranice, svi testovi pr
 
 ## Nedostaje mapa brief/
 
-U repozitoriju trenutačno nema mape `brief/` (`izmjene.md`, `tekstovi.md`, `slike/`, `admin.md`, `webbooking.md`, `chatbot.*`). Vlasnik je najavio da materijali stižu naknadno.
+U repozitoriju trenutačno nema mape `brief/` (`izmjene.md`, `tekstovi.md`, `slike/`, `admin.md`, `webbooking.md`, `chatbot.*`). Vlasnik je najavio da materijali stižu naknadno. 7. 12. 2026. vlasnik je dostavio brief/izmjene.md i brief/admin.md; ostali materijali (tekstovi, fotografije, webbooking.md, chatbot.*) stižu naknadno.
 
 Posljedice:
 
