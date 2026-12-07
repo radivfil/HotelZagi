@@ -2,13 +2,13 @@
   "seo": {
     "title": "O nas | Hotel Zagi w Oroslavju od 1986 roku",
     "description": "Hotel Zagi to rodzinny hotel trzygwiazdkowy w Oroslavju, wśród wzgórz Zagorja, 30 km od Zagrzebia. Gościnność i domowa kuchnia od 1986 roku.",
-    "ogImage": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg"
+    "ogImage": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg"
   },
   "hero": {
     "eyebrow": "O nas",
     "title": "Hotel Zagi – gościnność Zagorja od 1986 roku",
     "lead": "Odetchnij Chorwackim Zagorjem, posmakuj go i dotknij – a ono poruszy Twoje serce.",
-    "image": { "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg", "alt": "Widok z hotelowego balkonu na Oroslavje i wzgórza Zagorja" }
+    "image": { "src": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg", "alt": "Biały budynek Hotelu Zagi z balkonami, szyldem nad wejściem i zadaszonym parkingiem" }
   },
   "intro": {
     "heading": "W ciszy łagodnych wzgórz Zagorja",

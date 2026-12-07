@@ -201,6 +201,14 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Pitanje: odgovaraju li postojeći opisi i slike „King” dvokrevetnoj i Standard trokrevetnoj? Na slici „King” dvokrevetne vidi se i dodatni ležaj, a na slici Standard trokrevetne balkonska vrata.
 - Pitanje: wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba nisu na popisu iz maila. Ostaju li na stranici? Zasad nisu brisani.
 - Pitanje: u nazivu prvog tipa u mailu piše „sa bračnim krevetom”. Smije li se ispraviti u „s bračnim krevetom”?
+- Commit: `836f7dd`.
+
+**5. Fotografija ZD-4** – `content(o-nama): fotografija ZD-4 na stranici O nama i u najavi na naslovnici`
+
+- ZD-4 (zgrada hotela s parkiralištem) je glavna slika na vrhu stranice O nama i slika u najavi „Mjesto na koje se vraća” na naslovnici. Ista je i slika za dijeljenje stranice O nama na mrežama.
+- Izvornik je širok 1724 px, pa je to najveća dostupna širina.
+- Odmah ispod, u uvodu stranice O nama, ostala je stara mala fotografija pročelja. Prijedlog je u odjeljku „Prijedlozi”.
+- Pitanje: na fotografiji se vide registarske oznake vozila. Treba li ih zamutiti prije objave?
 
 ## Z4
 
@@ -240,6 +248,7 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Broj gostiju za ta tri tipa te kreveti za „King” trokrevetnu i Apartman.
 - Ostaju li na stranici wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba (nisu na popisu iz maila)?
 - Smije li se „sa bračnim krevetom” u nazivu „King” dvokrevetne ispraviti u „s bračnim krevetom”?
+- Treba li na fotografiji ZD-4 zamutiti registarske oznake vozila?
 - Točan tekst i uloga stavke „Pečenica i krvavica / Pečenice, krvavice”.
 - Podaci za impressum: sudski registar (MBS, sud), temeljni kapital, uprava / ovlaštene osobe, službeni oblik naziva tvrtke.
 - Radno vrijeme recepcije i restorana.
@@ -248,5 +257,6 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 
 ## Prijedlozi (ne raditi bez odobrenja)
 
+- U uvodu stranice O nama zamijeniti malu fotografiju pročelja (603 × 569 px) drugom slikom, jer ZD-4 iznad nje prikazuje istu zgradu.
 - Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
 - Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.

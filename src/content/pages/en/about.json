@@ -2,13 +2,13 @@
   "seo": {
     "title": "About Us | Hotel Zagi in Oroslavje since 1986",
     "description": "Hotel Zagi is a family-run three-star hotel in Oroslavje, among the quiet hills of Zagorje 30 km from Zagreb. Hospitality and home cooking since 1986.",
-    "ogImage": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg"
+    "ogImage": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg"
   },
   "hero": {
     "eyebrow": "About us",
     "title": "Hotel Zagi – Zagorje hospitality since 1986",
     "lead": "Breathe, taste and touch Croatian Zagorje – and it will touch your heart.",
-    "image": { "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg", "alt": "View from the hotel balcony over Oroslavje and the Zagorje hills" }
+    "image": { "src": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg", "alt": "White Hotel Zagi building with balconies, a sign above the entrance and covered parking" }
   },
   "intro": {
     "heading": "Among the gentle hills of Zagorje",

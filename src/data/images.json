@@ -56,6 +56,18 @@
     ],
     "gen": "/uploads/_gen/hotel/hotel-zagi-procelje"
   },
+  "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg": {
+    "width": 1724,
+    "height": 1152,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1724
+    ],
+    "gen": "/uploads/_gen/hotel/hotel-zagi-zgrada-parkiraliste"
+  },
   "/uploads/hotel/oroslavje-iz-zraka.jpg": {
     "width": 910,
     "height": 544,

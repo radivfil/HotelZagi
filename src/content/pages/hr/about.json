@@ -2,13 +2,13 @@
   "seo": {
     "title": "O nama | Hotel Zagi u Oroslavju od 1986.",
     "description": "Hotel Zagi je obiteljski hotel s tri zvjezdice u Oroslavju, među zagorskim brežuljcima 30 km od Zagreba. Gostoljubivost i domaća kuhinja od 1986.",
-    "ogImage": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg"
+    "ogImage": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg"
   },
   "hero": {
     "eyebrow": "O nama",
     "title": "Hotel Zagi – gostoljubivost Zagorja od 1986.",
     "lead": "Udahnite, okusite, dodirnite Hrvatsko zagorje – i ono će dotaknuti vaše srce.",
-    "image": { "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg", "alt": "Pogled s balkona hotela na Oroslavje i zagorske brežuljke" }
+    "image": { "src": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg", "alt": "Bijela zgrada Hotela Zagi s balkonima, natpisom iznad ulaza i natkrivenim parkiralištem" }
   },
   "intro": {
     "heading": "U mirnoći pitomih zagorskih brežuljaka",
