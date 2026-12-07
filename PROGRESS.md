@@ -103,7 +103,7 @@ TODO:
 - TODO: potvrditi s hotelom podržava li WebBooking poljski (parametar jezika). Do tada poljske stranice šalju `jez=en`.
 - TODO: potvrditi podržava li budući chatbot poljski. Do tada bi mu se za poljski slao `en` (`CHATBOT.languages`).
 - TODO: nema poljske brošure. Koriste se postojeći PDF-ovi koji sadrže engleski (HR/EN i HR/EN/DE), a jezik je naveden u opisu.
-- Cijene, nazivi soba i „OPG Čmarec” preneseni su kao u hrvatskom izvorniku. Izmjene iz `brief/izmjene.md` u Z3 treba napraviti i u `pl`.
+- Cijene i nazivi soba preneseni su kao u hrvatskom izvorniku. Izmjene iz `brief/izmjene.md` u Z3 treba napraviti i u `pl`.
 
 ## Z3 – Sadržaj i slike
 
@@ -154,6 +154,18 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - U odjeljku „Vaša proslava, naša briga” vjenčanja su zamijenjena krizmama, pričestima i krštenjima, u uvodnoj rečenici i na popisu. Ostatak teksta je isti.
 - Usklađeni su i „Naša priča” i meta opis stranice Restoran te odjeljak o restoranu na stranici O nama. Na naslovnici se vjenčanja nisu spominjala.
 - U meta opisu su zbog ograničenja duljine navedena samo krštenja.
+- Commit: `0243e43`.
+
+**5. Vina Čmarec** – `content: Vina Čmarec umjesto OPG Čmarec`
+
+- Naziv vinarije promijenjen je na naslovnici, stranici O nama i stranici Restoran. U meta opisima, opisima slika i JSON-LD-u stari se naziv nije pojavljivao.
+- Naziv „Vina Čmarec” ne prevodi se na EN i PL.
+
+**Provjere (nakon svake od pet izmjena)**
+
+- `npm run check`: 0 grešaka, 0 upozorenja. `npm run build`: 35 stranica. `npm run test:invisible`: prolazi.
+- Build je rađen bez varijabli `SITE_URL`, `BASE_PATH` i `DEMO_MODE`, jer izvršitelj nema dopuštenje za njihovo postavljanje. Build kao u CI-ju i testove preglednika pokreće nadzornik.
+- Pogledati u pregledniku: karticu Zimski meni (cijeli plakat), veliki blok švedskog stola i izrez slike u „Našoj priči”.
 
 ## Z4
 
