@@ -208,9 +208,17 @@ const jsonLd = [
   }
   @media (min-width: 40em) {
     .dishes__side .dish {
-      grid-template-columns: 9rem 1fr;
+      grid-template-columns: 9rem minmax(0, 1fr);
       align-items: center;
       gap: var(--s-3);
+      overflow-wrap: break-word;
+    }
+  }
+  /* Uski stupac uz glavno jelo: manja slika, da duži nazivi (EN, PL) stanu */
+  @media (min-width: 64em) and (max-width: 74.99em) {
+    .dishes__side .dish {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: var(--s-2);
     }
   }
   @media (min-width: 64em) {
