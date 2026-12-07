@@ -530,5 +530,53 @@
       1900
     ],
     "gen": "/uploads/_gen/wellness/wellness-whirlpool"
+  },
+  "/uploads/zagorje/brezuljci-klijeti.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/brezuljci-klijeti"
+  },
+  "/uploads/zagorje/park-vranyczany.jpg": {
+    "width": 1920,
+    "height": 1519,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/park-vranyczany"
+  },
+  "/uploads/zagorje/vinograd-pogled.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/vinograd-pogled"
+  },
+  "/uploads/zagorje/zalazak-vinograd.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/zalazak-vinograd"
   }
 }

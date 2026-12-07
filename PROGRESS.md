@@ -42,11 +42,11 @@ Stiglo 7. 12. 2026.:
 - `brief/email-klijent-2026-11-09.md`: doslovni tekst e-maila direktora od 9. 11. 2026. Zahtjevi iz njega razrađeni su u `brief/izmjene.md`.
 - `brief/podaci-tvrtke.md`: podaci tvrtke iz potpisa tog e-maila, popis onoga što nedostaje i usporedba sa stranicom (za Z7 i Z8).
 - `brief/slike/originali/mail/`: privici e-maila (švedski stol 1–4, Zimski meni i dvije fotografije `*_n.jpg` nepoznate namjene).
+- `brief/slike/originali/zagorje/`: četiri fotografije za „Zagorje oko nas” iz maila direktora.
 - `brief/slike/originali/`: 173 izvorne fotografije klijenta (oko 159 MB). Mapa je u `.gitignore` i postoji samo lokalno; u git idu samo optimizirane verzije koje stranica koristi.
 
 Još čeka:
 
-- četiri slike za „Zagorje oko nas” s Google Drivea (nisu javno dostupne)
 - raspored slika po sobama (klijent šalje naknadno)
 - `tekstovi.md`, `webbooking.md`, `chatbot.*`
 
@@ -209,6 +209,20 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Izvornik je širok 1724 px, pa je to najveća dostupna širina.
 - Odmah ispod, u uvodu stranice O nama, ostala je stara mala fotografija pročelja. Prijedlog je u odjeljku „Prijedlozi”.
 - Pitanje: na fotografiji se vide registarske oznake vozila. Treba li ih zamutiti prije objave?
+- Commit: `22c296f`.
+
+**6. Zagorje oko nas** – `content: Zagorje oko nas – nove fotografije`
+
+- Odjeljak „Zagorje oko nas” postoji samo na stranici O nama. Glavna slika su brežuljci s vinogradima, a ispod teksta su u nizu Park Vranyczany, vinograd s pogledom i nisko sunce nad poljima.
+- Odjeljak je dosad podržavao samo jednu sliku, pa je dodano neobavezno polje `gallery`.
+- Fotografija s biciklima više nije u tom odjeljku, ali ostaje u galeriji.
+- U opisima slika jedina imenovana lokacija je Park Vranyczany.
+
+**Provjere (nakon svake izmjene 2–6)**
+
+- `npm run check`: 0 grešaka, 0 upozorenja. `npm run build`: 35 stranica. `npm run test:invisible`: prolazi.
+- Build je rađen bez varijabli `SITE_URL`, `BASE_PATH` i `DEMO_MODE`, jer izvršitelj nema dopuštenje za njihovo postavljanje. Build kao u CI-ju i testove preglednika pokreće nadzornik.
+- Pogledati u pregledniku: tipove soba bez fotografije, izrez slike ZD-4 na vrhu stranice O nama i na naslovnici te niz od tri slike u „Zagorje oko nas”.
 
 ## Z4
 
@@ -243,7 +257,6 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
 - Sadrže li PDF brošure za preuzimanje cijene i smiju li takve ostati na stranici?
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
-- Slike za „Zagorje oko nas” (Park Vranyczany, DSC_0007, DSC_0176, DSC_0192) kao privitak ili javna poveznica.
 - Raspored slika po sobama, uključujući slike za Standard dvokrevetnu s bračnim krevetom, „King” trokrevetnu i Apartman.
 - Broj gostiju za ta tri tipa te kreveti za „King” trokrevetnu i Apartman.
 - Ostaju li na stranici wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba (nisu na popisu iz maila)?

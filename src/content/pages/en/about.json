@@ -53,7 +53,12 @@
         "Zagorje Bike cycling routes",
         "Terme Jezerčica, Terme Stubaki and Aqua Vivae water park"
       ],
-      "image": { "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg", "alt": "Bicycles parked in front of Restaurant Zagi" }
+      "image": { "src": "/uploads/zagorje/brezuljci-klijeti.jpg", "alt": "Hills with vineyards and small red-roofed houses in the early evening" },
+      "gallery": [
+        { "src": "/uploads/zagorje/park-vranyczany.jpg", "alt": "Vranyczany Park with a statue, an ornate iron gate and a meadow of yellow dandelions" },
+        { "src": "/uploads/zagorje/vinograd-pogled.jpg", "alt": "Rows of vines overlooking a valley with mountains in the distance" },
+        { "src": "/uploads/zagorje/zalazak-vinograd.jpg", "alt": "Low sun over fields and hills, with vine leaves in the foreground" }
+      ]
     }
   ],
   "cta": {

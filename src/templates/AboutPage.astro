@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Section from '@/components/Section.astro';
 import TextImage from '@/components/TextImage.astro';
+import Picture from '@/components/Picture.astro';
 import PdfDownload from '@/components/PdfDownload.astro';
 import PracticalInfo from '@/components/PracticalInfo.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
@@ -38,6 +39,15 @@ const crumbs = [
     page.sections.map((s, i) => (
       <Section id={s.id} tone={i % 2 === 0 ? 'surface' : 'default'}>
         <TextImage eyebrow={s.eyebrow} heading={s.heading} paragraphs={s.paragraphs} list={s.list} image={s.image} reverse={i % 2 === 0} ratio="4/3" />
+        {s.gallery && s.gallery.length > 0 && (
+          <ul role="list" class="photos">
+            {s.gallery.map((img) => (
+              <li>
+                <Picture src={img.src} alt={img.alt} ratio="4/3" sizes="(min-width: 40em) 33vw, 100vw" imgClass="photos__img" />
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
     ))
   }
@@ -56,6 +66,21 @@ const crumbs = [
 </BaseLayout>
 
 <style>
+  .photos {
+    display: grid;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: var(--s-4);
+  }
+  .photos :global(.photos__img) {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+  }
+  @media (min-width: 40em) {
+    .photos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   .brochures {
     display: grid;
     gap: var(--s-3);

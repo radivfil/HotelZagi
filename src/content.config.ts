@@ -38,6 +38,7 @@ const textSection = z.object({
   paragraphs: z.array(z.string()).default([]).describe('Odlomci teksta'),
   list: z.array(z.string()).optional().describe('Popis (natuknice)'),
   image: image.optional(),
+  gallery: z.array(image).optional().describe('Dodatne fotografije ispod bloka (samo stranica O nama)'),
 });
 
 const pageHero = z.object({
