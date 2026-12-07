@@ -45,6 +45,8 @@ Stiglo 7. 12. 2026.:
 - `brief/slike/originali/zagorje/`: četiri fotografije za „Zagorje oko nas” iz maila direktora.
 - `brief/slike/originali/`: 173 izvorne fotografije klijenta (oko 159 MB). Mapa je u `.gitignore` i postoji samo lokalno; u git idu samo optimizirane verzije koje stranica koristi.
 
+> `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita.
+
 Još čeka:
 
 - raspored slika po sobama (klijent šalje naknadno)
@@ -52,7 +54,7 @@ Još čeka:
 
 Posljedice:
 
-- **Z3** (sadržaj i slike): izmjene iz `brief/izmjene.md` čekaju svoj red. Dio fotografija i tekst za teambuilding su stigli; ostalo čeka materijale s popisa iznad.
+- **Z3** (sadržaj i slike): završen, osim stavki koje čekaju hotel ili vlasnika.
 - **Z4**: samo jedno mjesto u konfiguraciji za WebBooking, uz TODO.
 - **Z5** (admin): više nije preskočen; `brief/admin.md` je stigao i zadatak čeka svoj red.
 - **Z6**: samo kostur i primjer strukture baze znanja, jasno označen kao primjer.
@@ -107,7 +109,10 @@ TODO:
 
 ## Z3 – Sadržaj i slike
 
-U tijeku, prema `brief/izmjene.md`.
+Z3 je završen prema `brief/izmjene.md`, osim stavki koje čekaju hotel ili vlasnika (popis je u odjeljku „Čeka vlasnika / hotel”). Među njima:
+
+- Fotografija u najavi O nama na naslovnici: vlasnik bira između ZD-4 (sada na stranici) i z-74, z-76 ili z-101.
+- Brojevi telefona ostaju kakvi jesu.
 
 ### Z3a – Hero slider na naslovnici
 
@@ -254,6 +259,17 @@ Engleski izbornik na 1024 px:
 
 - Nakon popravka HR, EN i PL na 1024 px imaju puni izbornik i kad traka za pomicanje zauzme 15 px.
 - Mjerio je izvršitelj u Chromiumu (Playwright), izravno iz `dist/` i bez poslužitelja. Stanje s dva jezika dobiveno je uklanjanjem poljskog iz prekidača na izgrađenoj stranici, a ne izgradnjom `demo-v1`.
+- Commit: `82c38b5`.
+
+**3. Osobni broj direktora u mapi brief/** – `docs(progress): napomena o osobnom mobitelu direktora u brief/`
+
+- Napomena je uz popis materijala i u odjeljku „Čeka vlasnika / hotel”. Datoteke u `brief/` nisu mijenjane.
+
+**Provjere (nakon svake izmjene)**
+
+- `npm run check`: 0 grešaka, 0 upozorenja. `npm run build`: 35 stranica. `npm run test:invisible`: prolazi.
+- Build je rađen bez varijabli `SITE_URL`, `BASE_PATH` i `DEMO_MODE`, jer izvršitelj nema dopuštenje za njihovo postavljanje. Build kao u CI-ju i testove preglednika pokreće nadzornik.
+- Pogledati u pregledniku: odjeljak „Teambuilding” na sva tri jezika.
 
 ## Z4
 
@@ -281,6 +297,8 @@ Engleski izbornik na 1024 px:
 
 ## Čeka vlasnika / hotel
 
+- **Prije pusha:** `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita. Datoteke su već u lokalnim commitovima, pa bi uklanjanje samo novim commitom ostavilo broj u povijesti.
+- Fotografija u najavi O nama na naslovnici: ZD-4 ili z-74, z-76, z-101 (bira vlasnik).
 - Pregled poljskog prijevoda (izvorni govornik).
 - Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
 - Potvrda podržava li WebBooking poljski.
