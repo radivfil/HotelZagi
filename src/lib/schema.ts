@@ -1,6 +1,12 @@
 /**
- * Strukturirani podaci (JSON-LD). Koriste se SAMO provjereni podaci iz
- * settings/global.json i sadržajnih kolekcija – ništa se ne izmišlja.
+ * Strukturirani podaci (JSON-LD). Ovdje su SAMO podaci koje je hotel potvrdio u brief/:
+ * podaci-tvrtke.md (naziv, adresa, OIB, kontakti) i stavke chatbot.xlsx sa statusom „Potvrđeno”.
+ *
+ * TODO: potvrditi s hotelom, pa dodati:
+ *   Hotel       starRating (3), numberOfRooms (55, 58 ili 60), foundingDate (1986), geo, sameAs (Facebook, Instagram),
+ *               checkinTime / checkoutTime, petsAllowed, punionica za električna vozila, description
+ *   Restaurant  openingHoursSpecification, geo, hasMenu
+ *   EventVenue  maximumAttendeeCapacity (55 ili 60), description
  * priceRange i aggregateRating namjerno se ne navode (vidi docs/SEO.md).
  */
 import { SITE } from '@/config/site';
@@ -12,7 +18,14 @@ import type { getGlobal } from '@/lib/content';
 type Global = Awaited<ReturnType<typeof getGlobal>>;
 const abs = (path: string) => new URL(path, SITE.url + '/').href;
 const telE164 = (p: string) => p.replace(/[^\d+]/g, '');
-export const hotelId = () => `${SITE.url}/#hotel`;
+export const hotelId = () => `${abs(withBase('/'))}#hotel`;
+
+/** Sadržaji hotela potvrđeni u brief/chatbot.xlsx (q002, q013, q012, q014). */
+const AMENITIES: Record<string, string[]> = {
+  hr: ['Besplatan parking', 'Besplatan Wi-Fi', 'Najam bicikala', 'Wellness centar'],
+  en: ['Free parking', 'Free Wi-Fi', 'Bicycle hire', 'Wellness centre'],
+  pl: ['Bezpłatny parking', 'Bezpłatne Wi-Fi', 'Wypożyczalnia rowerów', 'Centrum wellness'],
+};
 
 function address(g: Global) {
   return {
@@ -20,33 +33,26 @@ function address(g: Global) {
     streetAddress: g.address.street,
     postalCode: g.address.postalCode,
     addressLocality: g.address.city,
-    addressRegion: g.address.region,
     addressCountry: g.address.countryCode,
   };
 }
 
-export function hotelSchema(g: Global, locale: string, opts: { description: string; images: string[]; amenities: string[] }) {
+export function hotelSchema(g: Global, locale: string, opts: { images: string[] }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
     '@id': hotelId(),
     name: g.hotelName,
     legalName: g.legalName,
-    description: opts.description,
+    taxID: g.vatId?.replace(/^HR/, ''),
     url: abs(pathFor('home', locale)),
     logo: abs(withBase('/logo.svg')),
     image: opts.images.map((src) => abs(largestVariant(src, 1440))),
     telephone: telE164(g.phones.main),
     email: g.emails.info,
     address: address(g),
-    geo: { '@type': 'GeoCoordinates', latitude: g.geo.lat, longitude: g.geo.lng },
     hasMap: g.mapUrl,
-    starRating: { '@type': 'Rating', ratingValue: g.stars },
-    numberOfRooms: g.facts.rooms,
-    foundingDate: String(g.foundedYear),
-    vatID: g.vatId,
-    amenityFeature: opts.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
-    sameAs: [g.social.facebook, g.social.instagram].filter(Boolean),
+    amenityFeature: (AMENITIES[locale] ?? AMENITIES.en).map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
   };
 }
 
@@ -54,7 +60,7 @@ export function websiteSchema(locale: string, name: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': `${SITE.url}/#website`,
+    '@id': `${abs(withBase('/'))}#website`,
     name,
     url: abs(pathFor('home', locale)),
     inLanguage: locale,
@@ -85,7 +91,6 @@ export function restaurantSchema(
     image: abs(largestVariant(opts.image, 1440)),
     telephone: telE164(g.phones.main),
     address: address(g),
-    geo: { '@type': 'GeoCoordinates', latitude: g.geo.lat, longitude: g.geo.lng },
     servesCuisine: opts.cuisine,
     acceptsReservations: true,
     containedInPlace: { '@id': hotelId() },
@@ -131,15 +136,13 @@ export function spaSchema(
   };
 }
 
-export function eventVenueSchema(g: Global, locale: string, opts: { name: string; description: string; image: string; capacity: number }) {
+export function eventVenueSchema(g: Global, locale: string, opts: { name: string; image: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'EventVenue',
     name: opts.name,
-    description: opts.description,
     url: abs(pathFor('conference', locale)),
     image: abs(largestVariant(opts.image, 1440)),
-    maximumAttendeeCapacity: opts.capacity,
     address: address(g),
     containedInPlace: { '@id': hotelId() },
   };

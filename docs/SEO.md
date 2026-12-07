@@ -20,9 +20,10 @@ Ključne riječi su prirodno u `<title>`, H1, uvodu, alt tekstovima i nazivima d
 - Zaseban `<title>` (≤ 60 znakova) i meta opis (≤ 155–160) po stranici i jeziku, iz sadržajnih polja `seo` – shema ne dopušta preduge vrijednosti.
 - `canonical` na svakoj stranici; neprevedene (rezervne) stranice imaju canonical na izvornik + `noindex`.
 - `hreflang` hr, en, pl i `x-default` (→ hr) u `<head>` i u sitemapu – generirano iz `src/i18n/config.ts`, prati samo uključene jezike.
-- Open Graph i Twitter kartice s velikom slikom (WebP 1440 px) po stranici.
+- Open Graph i Twitter kartice s velikom slikom po stranici: izvorni JPG (barem 1200 px), stvarne dimenzije i opis slike na jeziku stranice.
 - `sitemap-index.xml` (+ `sitemap-0.xml`) s `xhtml:link` jezičnim alternativama; stranice rezervacije i 404 isključene.
-- `robots.txt` s poveznicom na sitemap; uz `PUBLIC_NOINDEX=true` blokira sve (demo).
+- `robots.txt` s poveznicom na sitemap; uz `DEMO_MODE=true` blokira sve, a sitemap se ne izrađuje. Stranice rezervacije nisu u `robots.txt`, jer tražilica mora moći pročitati njihov `noindex`.
+- `npm run test:seo` provjerava sve navedeno na izgrađenim stranicama, u demo i u produkcijskom načinu.
 - Lokalizirani čitljivi URL-ovi (`/hr/kongresna-dvorana/`, `/en/conference-hall/`), dosljedna završna kosa crta.
 - Ispravna `404.html` (statični hosting vraća status 404), na svim jezicima, `noindex`.
 
@@ -33,12 +34,12 @@ Ključne riječi su prirodno u `<title>`, H1, uvodu, alt tekstovima i nazivima d
 - Interno povezivanje: kartice na naslovnici, footer, poveznice među wellnessom, restoranom i dvoranom.
 - Opisni alt tekstovi na HR, EN i PL za svaku fotografiju.
 
-**Strukturirani podaci (JSON-LD, samo provjereni podaci)**
-- `Hotel` (naslovnica): naziv, pravni naziv, adresa, telefon, e-mail, geo (OpenStreetMap: 45,99221 / 15,91798), slike, `starRating` 3, `numberOfRooms` 60, `foundingDate` 1986, sadržaji, profili na društvenim mrežama.
+**Strukturirani podaci (JSON-LD, samo podaci potvrđeni u `brief/`)**
+- `Hotel` (naslovnica): naziv, pravni naziv, OIB, adresa, telefon, e-mail, karta, slike i potvrđeni sadržaji (parking, Wi-Fi, najam bicikala, wellness). Što još čeka potvrdu hotela (zvjezdice, broj soba, godina, koordinate, društvene mreže …) popisano je u `src/lib/schema.ts`.
 - `WebSite` (naslovnica).
 - `Restaurant` (restoran) s `servesCuisine`, `acceptsReservations`, `containedInPlace` → Hotel.
-- `DaySpa` (wellness) s `openingHoursSpecification` iz brošure.
-- `EventVenue` (kongresna dvorana) s `maximumAttendeeCapacity` 60.
+- `DaySpa` (wellness) s `openingHoursSpecification` (potvrđeno radno vrijeme).
+- `EventVenue` (kongresna dvorana), bez kapaciteta dok ga hotel ne potvrdi (55 ili 60).
 - `BreadcrumbList` na podstranicama.
 - **Namjerno izostavljeno:** `priceRange` (nije potvrđen), `aggregateRating` (Google ne prikazuje vlastite ocjene LocalBusinessa kao rich result i ne smiju se preuzimati ocjene s Googlea), `FAQPage` (nema stvarnog FAQ-a).
 

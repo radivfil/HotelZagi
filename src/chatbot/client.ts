@@ -191,26 +191,26 @@ function init(root: HTMLElement) {
   // ---------------------------------------------------------------- gumb ne smije prekriti rezervaciju
 
   const GAP = 12;
+  const bar = document.querySelector('.mobile-cta');
   const critical = [...document.querySelectorAll<HTMLElement>('.booking-bar, [data-controls], main [data-booking-link], main form [type="submit"]')];
   let queued = false;
   function avoid() {
     queued = false;
     if (dialog.open) {
       // Otvoren prozor stoji iznad trake za rezervaciju kad je ona pri dnu zaslona
-      const bar = document.querySelector('.booking-bar')?.getBoundingClientRect();
-      const raise = bar && bar.top > window.innerHeight * 0.6 && bar.top < window.innerHeight ? window.innerHeight - bar.top - 4 : 0;
+      const top = document.querySelector('.booking-bar')?.getBoundingClientRect().top ?? 0;
+      const raise = top > window.innerHeight * 0.6 && top < window.innerHeight ? window.innerHeight - top - 4 : 0;
       dialog.style.setProperty('--chat-raise', `${Math.max(0, raise)}px`);
       return;
     }
-    const size = toggle.offsetHeight;
-    const style = getComputedStyle(root);
-    // Na mobitelu je gumb dio donje trake, koja ionako ima svoje mjesto
-    if (style.getPropertyValue('--chat-docked').trim() === '1') {
+    // Na mobitelu je gumb dio donje trake i ne pomiče se; bez mjerenja rasporeda, koje usporava učitavanje
+    if (small.matches && bar) {
       root.removeAttribute('data-away');
       root.style.removeProperty('--chat-lift');
       return;
     }
-    const bottom = window.innerHeight - parseFloat(style.bottom);
+    const size = toggle.offsetHeight;
+    const bottom = window.innerHeight - parseFloat(getComputedStyle(root).bottom);
     const left = toggle.getBoundingClientRect().left;
     const rects = critical.map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.right > left - GAP && r.bottom > 0 && r.top < bottom + GAP);
     let lift = 0;

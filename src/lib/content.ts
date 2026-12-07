@@ -41,5 +41,26 @@ export async function getSettings(locale: string) {
   return (await getLocalized('settings', locale, 'site')).data;
 }
 
+/** Opis slike na traženom jeziku, iz sadržaja u kojem se slika već koristi (za Open Graph i Twitter kartice). */
+export async function imageAlt(src: string, locale: string): Promise<string | undefined> {
+  const find = (value: unknown): string | undefined => {
+    if (!value || typeof value !== 'object') return undefined;
+    const { src: s, alt } = value as { src?: unknown; alt?: unknown };
+    if (s === src && typeof alt === 'string') return alt;
+    for (const child of Object.values(value)) {
+      const found = find(child);
+      if (found) return found;
+    }
+    return undefined;
+  };
+  for (const name of ['pages', 'rooms', 'wellness', 'restaurant', 'conference', 'gallery'] as const) {
+    for (const entry of await getCollection(name)) {
+      const alt = entry.id.startsWith(`${locale}/`) ? find(entry.data) : undefined;
+      if (alt) return alt;
+    }
+  }
+  return undefined;
+}
+
 /** tel: poveznica iz prikaznog broja */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;

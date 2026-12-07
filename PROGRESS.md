@@ -474,9 +474,53 @@ Trebalo bi:
 - privola, dopuna politike privatnosti, ugovor o obradi podataka i jasna oznaka da odgovara AI
 - potvrđena baza znanja kao jedini izvor odgovora
 
-## Z7
+## Z7 – SEO osnove
 
-Čeka.
+Datum: 7. 12. 2026. Commit: `feat(seo): JSON-LD samo s potvrđenim podacima, kartice, robots i test (Z7)`.
+
+Većina osnova postojala je od prije (meta oznake, canonical, hreflang, sitemap, 404). Pregledane su sve 34 stranice i popravljeno je ono što nije valjalo.
+
+| Zahtjev | Stanje |
+| --- | --- |
+| Jedinstven `title` i opis | HR i PL Kontakt imali su isti `title`; poljski je sada „Kontakt i dojazd” |
+| Jedan `h1`, logični naslovi | bilo u redu |
+| `hreflang`, `canonical`, `x-default` | bilo u redu |
+| Sitemap i `robots.txt` | sitemap nastaje samo u produkciji (`sitemap-index.xml`, 30 stranica). `robots.txt` više ne blokira stranice rezervacije, jer tražilica inače ne bi vidjela njihov `noindex` |
+| JSON-LD | uklonjeni nepotvrđeni podaci (niže) |
+| `alt` na tri jezika | 49 fotografija; opis bio saune u galeriji dopunjen je na sva tri jezika jer je na HR i EN bio isti |
+| Čisti URL-ovi, 404 | bilo u redu |
+| Open Graph i Twitter | slika je sada JPG umjesto WebP-a, sa stvarnim dimenzijama i opisom na jeziku stranice. Kontakt koristi zajedničku sliku jer je njegova bila premala (603 px) |
+
+U demu je `noindex, nofollow` na svim stranicama, a `robots.txt` blokira sve. Produkcijski način isproban je samo lokalno.
+
+### JSON-LD: što je uklonjeno dok hotel ne potvrdi
+
+Ostali su naziv, pravni naziv, OIB, adresa, telefon, e-mail, karta, slike i potvrđeni sadržaji. TODO: potvrditi s hotelom, pa vratiti (popis je i u `src/lib/schema.ts`):
+
+- Hotel: broj zvjezdica (3), broj soba (55, 58 ili 60), godina osnutka (1986.), koordinate, Facebook i Instagram, punionica, kućni ljubimci, vrijeme prijave i odjave
+- Restoran: radno vrijeme, koordinate, jelovnik
+- Kongresna dvorana: kapacitet (55 ili 60)
+
+Ti podaci i dalje stoje u vidljivom tekstu i meta opisima stranice (npr. „3 zvjezdice”, „od 1986.”, „do 60 osoba”); u Z7 nisu mijenjani.
+
+### Lighthouse (mobitel)
+
+Lighthouse 13.7.0 pokrenut je preko `npx`, izvan projekta, u Chromiumu i na lokalnom CI buildu.
+
+| Stranica | Performanse | Pristupačnost | Najbolje prakse | SEO u demu | SEO bez provjere `noindex` |
+| --- | --- | --- | --- | --- | --- |
+| Naslovnica | 96–98 | 100 | 100 | 66 | 100 |
+| Restoran | 98 | 100 | 100 | 66 | 100 |
+
+- SEO 66 dolazi samo od `noindex`, koji je u demu obavezan (pravilo 12). Sve ostale SEO provjere prolaze.
+- Prvo mjerenje restorana dalo je 90 za performanse, a četiri kasnija 98. Prije je bilo 98 (naslovnica) i 99 (restoran).
+- Chatbot na mobitelu više ne mjeri raspored pri učitavanju. Razlika u ocjeni je unutar odstupanja mjerenja.
+
+### Provjere
+
+- `npm run check`: 0 grešaka. CI build: 35 stranica.
+- Novi `test:seo` prolazi u demo i u produkcijskom načinu. Build ne zaustavlja, ali javlja svaki nepotvrđeni podatak u JSON-LD-u.
+- `test:admin`, `test:booking`, `test:chatbot`, `test:paths`, `test:hero`, `test:dashes` i `test:invisible`: prolaze.
 
 ## Z8
 
@@ -495,6 +539,7 @@ Trebalo bi:
 - WebBooking (`brief/webbooking.md`): potvrda adrese, hotelId-a i parametara, podrška za poljski, poveznica ili widget te adresa rezervacija nakon zamjene weba zagi.hr (vidi Z4).
 - Admin panel: tko uređuje i kako pristupa, broj fotografija po cjelini, opseg jelovnika, cijene u ponudama, vijesti i strojni prijevod (pitanja u Z5).
 - Chatbot: potvrda 11 odgovora, odgovori na q034–q041, nesklad baze i stranice (mjesta u restoranu, punionica, broj soba, dvorana, bazeni), pregled EN i PL te proba na stvarnom iPhoneu i Androidu (vidi Z6).
+- Podaci za Google (JSON-LD): zvjezdice, broj soba, godina osnutka, koordinate, društvene mreže, radno vrijeme restorana i kapacitet dvorane (vidi Z7).
 - Razdoblje Zimskog menija (od – do).
 - Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).

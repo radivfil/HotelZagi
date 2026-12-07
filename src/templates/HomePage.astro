@@ -23,11 +23,7 @@ const g = await getGlobal();
 const settings = await getSettings(locale);
 
 const jsonLd = [
-  hotelSchema(g, locale, {
-    description: page.seo.description,
-    images: (page.heroSlides ?? []).map((s) => s.image.src),
-    amenities: settings.practicalInfo.map((i) => i.title),
-  }),
+  hotelSchema(g, locale, { images: (page.heroSlides ?? []).map((s) => s.image.src) }),
   websiteSchema(locale, g.hotelName),
 ];
 ---

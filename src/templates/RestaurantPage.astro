@@ -29,10 +29,11 @@ const crumbs = [
 const [leadDish, ...dishes] = r.dishes.items;
 const offers = (await getLocalizedList('restaurantOffers', locale)).entries.map((e) => e.data);
 const today = todayIso();
+// Potvrđeno u brief/chatbot.xlsx (q022): domaća zagorska i internacionalna jela
 const CUISINE: Record<string, string[]> = {
-  hr: ['Zagorska kuhinja', 'Hrvatska kuhinja', 'Međunarodna kuhinja'],
-  en: ['Zagorje cuisine', 'Croatian cuisine', 'International cuisine'],
-  pl: ['Kuchnia Zagorja', 'Kuchnia chorwacka', 'Kuchnia międzynarodowa'],
+  hr: ['Zagorska kuhinja', 'Međunarodna kuhinja'],
+  en: ['Zagorje cuisine', 'International cuisine'],
+  pl: ['Kuchnia Zagorja', 'Kuchnia międzynarodowa'],
 };
 const jsonLd = [
   restaurantSchema(g, locale, {

@@ -32,7 +32,7 @@
     { "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg", "alt": "Wejście do restauracji Zagi z rowerami", "category": "hotel", "wide": true },
     { "src": "/uploads/restaurant/restoran-strudla.jpg", "alt": "Domowy strudel z wiśniami", "category": "restaurant", "wide": false },
     { "src": "/uploads/rooms/soba-kupaonica.jpg", "alt": "Łazienka z prysznicem", "category": "rooms", "wide": false },
-    { "src": "/uploads/wellness/wellness-bio-sauna.jpg", "alt": "Biosauna", "category": "wellness", "wide": false },
+    { "src": "/uploads/wellness/wellness-bio-sauna.jpg", "alt": "Biosauna z drewnianymi ławami", "category": "wellness", "wide": false },
     { "src": "/uploads/restaurant/restoran-svedski-stol-predjela.jpg", "alt": "Przystawki na szwedzkim stole", "category": "restaurant", "wide": false },
     { "src": "/uploads/conference/kongresna-dvorana-sastanak.jpg", "alt": "Sala przygotowana na spotkanie", "category": "conference", "wide": false },
     { "src": "/uploads/wellness/wellness-tus-osvjezenja.jpg", "alt": "Prysznic orzeźwiający z drewnianym wiadrem", "category": "wellness", "wide": false },

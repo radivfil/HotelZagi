@@ -239,7 +239,6 @@ const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href:
   @media (max-width: 47.99em) {
     /* Gumb na desnom kraju donje trake (Nazovi / Rezerviraj), pa ne prekriva sadržaj */
     body:has(.mobile-cta) .chat {
-      --chat-docked: 1;
       right: var(--gutter);
       bottom: calc(0.5rem + env(safe-area-inset-bottom));
     }

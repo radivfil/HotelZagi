@@ -27,9 +27,7 @@ const crumbs = [
 const jsonLd = [
   eventVenueSchema(g, locale, {
     name: `${t('nav.conference')} – ${g.hotelName}`,
-    description: c.seo.description,
     image: c.hero.image?.src ?? '/uploads/conference/kongresna-dvorana-kino-raspored.jpg',
-    capacity: g.facts.conferenceCapacity,
   }),
 ];
 ---

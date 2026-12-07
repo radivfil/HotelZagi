@@ -24,6 +24,7 @@ npm run test:dashes    # nijedna crtica na početku/kraju retka (375/768/1024/14
 npm run test:paths     # obilazak svih stranica: nijedan 404, svi interni URL-ovi s base-om
 npm run test:invisible # nema NBSP/WJ u title, meta, JSON-LD, alt i URL-ovima (čita dist/)
 npm run test:booking   # gumbi „Rezerviraj” i booking traka: adresa, jezik, nova kartica, mobitel
+npm run test:seo       # title, opisi, naslovi, hreflang, kartice, alt, JSON-LD, robots i sitemap (čita dist/)
 npm run test:chatbot   # baza znanja, testna pitanja i prozorčić (računalo, iPhone, Android)
 npm run test:admin     # admin panel na privremenoj kopiji sadržaja (ne treba poslužitelj)
 npm test               # sve provjere (potreban build + preview)
