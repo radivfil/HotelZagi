@@ -255,6 +255,30 @@
       "alt": "Tanjuri, čaše i složene salvete na dugom stolu za grupe",
       "category": "restaurant",
       "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Topla jela na švedskom stolu: pohano i pečeno meso, riža i povrće",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Švedski stol s crvenim loncem, pečenom paprikom, mladim lukom i rajčicama",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Švedski stol s narescima na drvenoj dasci i dva crvena lonca",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
+      "alt": "Torte, kolači i štrudle na švedskom stolu",
+      "category": "restaurant",
+      "wide": false
     }
   ]
 }

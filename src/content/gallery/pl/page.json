@@ -45,6 +45,10 @@
     { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg", "alt": "Długi stół dla grup z krzesłami w paski, widok z boku", "category": "restaurant", "wide": false },
     { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg", "alt": "Długi stół dla grup i bufet w głębi sali", "category": "restaurant", "wide": false },
     { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg", "alt": "Długi stół dla grup z kwiatami i złożonymi serwetkami", "category": "restaurant", "wide": false },
-    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg", "alt": "Talerze, kieliszki i złożone serwetki na długim stole dla grup", "category": "restaurant", "wide": false }
+    { "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg", "alt": "Talerze, kieliszki i złożone serwetki na długim stole dla grup", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg", "alt": "Ciepłe dania na szwedzkim stole: panierowane i pieczone mięso, ryż i warzywa", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg", "alt": "Szwedzki stół z czerwonym garnkiem, pieczoną papryką, młodą cebulą i pomidorami", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg", "alt": "Szwedzki stół z wędlinami na drewnianej desce i dwoma czerwonymi garnkami", "category": "restaurant", "wide": false },
+    { "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg", "alt": "Torty, ciastka i strudle na szwedzkim stole", "category": "restaurant", "wide": false }
   ]
 }

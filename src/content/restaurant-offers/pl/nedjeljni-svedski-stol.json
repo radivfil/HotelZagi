@@ -1,7 +1,7 @@
 {
   "id": "nedjeljni-svedski-stol",
   "type": "svedski-stol",
-  "title": "Niedzielny obiad – szwedzki stół",
+  "title": "Niedzielny obiad „Szwedzki stół”",
   "summary": "Niech w niedzielę nikt nie gotuje w domu – my gotujemy dla Was. Szwedzki stół wrócił do oferty, jeszcze większy i bogatszy.",
   "details": [
     "Specjały mięsne, rybne, zimne i ciepłe",
@@ -10,26 +10,9 @@
     "Rezerwacje: +385 49 284 666 lub +385 99 228 3919"
   ],
   "image": {
-    "src": "/uploads/restaurant/restoran-nedjeljni-svedski-stol.jpg",
-    "alt": "Bogaty szwedzki stół z wędlinami, sałatkami i ciepłymi daniami"
+    "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
+    "alt": "Szwedzki stół z tortami, ciastkami i strudlami na drewnianych deskach na tle zielonej ściany z roślin"
   },
-  "prices": [
-    {
-      "label": "Dorośli",
-      "price": "28 €",
-      "amount": 28
-    },
-    {
-      "label": "Dzieci od 6 do 12 lat",
-      "price": "16 €",
-      "amount": 16
-    },
-    {
-      "label": "Dzieci do 6 lat",
-      "price": "bezpłatnie",
-      "amount": 0
-    }
-  ],
   "schedule": {
     "days": "w niedziele"
   },

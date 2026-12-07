@@ -137,6 +137,16 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Obje probne ponude (`primjer-sezonska-ponuda`, `primjer-riblji-svedski-stol`) dosad su se prikazivale s oznakom „Primjer”. Sada su arhivirane na sva tri jezika i ne prikazuju se.
 - TODO: potvrditi s hotelom razdoblje Zimskog menija. Dok nema krajnjeg datuma, ponuda se ne skriva sama.
 - Pitanje: na plakatu je za rezervacije naveden 099/2348-086 (recepcija), a ponuda švedskog stola navodi 099 228 3919 (restoran). Koji broj vrijedi za restoran?
+- Commit: `ae7f8cc`.
+
+**3. Nedjeljni ručak „Švedski stol”** – `content(restoran): Nedjeljni ručak – Švedski stol sa slikama`
+
+- Naziv je usklađen s mailom (HR i PL; na EN ostaje „Sunday lunch – buffet”).
+- Cijene za odrasle i djecu uklonjene su iz ponude, a time i iz strukturiranih podataka (JSON-LD).
+- Ponuda podržava samo jednu sliku. Glavna je švedski stol 4, jer je vodoravna i pristaje velikom bloku. Sve četiri slike su u galeriji, u kategoriji Restoran.
+- Datum početka 20. 9. 2026. ostao je kako je bio (izvor: zagi.hr). TODO: potvrditi s hotelom vrijeme posluživanja i kraj sezone.
+- Pitanje: stavka „Pečenica i krvavica / Pečenice, krvavice” iz maila nije mijenjana. Treba li je na popisu specijaliteta staviti u množinu?
+- Pitanje: fotografije `mail-468042780_n.jpg` i `mail-480717989_n.jpg` nisu korištene. Čemu služe?
 
 ## Z4
 
@@ -167,6 +177,7 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Pregled poljskog prijevoda (izvorni govornik).
 - Potvrda podržava li WebBooking poljski.
 - Razdoblje Zimskog menija (od – do).
+- Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola).
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Slike za „Zagorje oko nas” (Park Vranyczany, DSC_0007, DSC_0176, DSC_0192) kao privitak ili javna poveznica.

@@ -210,6 +210,17 @@
     ],
     "gen": "/uploads/_gen/restaurant/restoran-svecano-postavljen-stol"
   },
+  "/uploads/restaurant/restoran-svedski-stol-naresci.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-naresci"
+  },
   "/uploads/restaurant/restoran-svedski-stol-predjela.jpg": {
     "width": 1900,
     "height": 1425,
@@ -221,6 +232,41 @@
       1900
     ],
     "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-predjela"
+  },
+  "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-prilozi"
+  },
+  "/uploads/restaurant/restoran-svedski-stol-slastice.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-slastice"
+  },
+  "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-topla-jela"
   },
   "/uploads/restaurant/restoran-zagorska-juha.jpg": {
     "width": 1900,

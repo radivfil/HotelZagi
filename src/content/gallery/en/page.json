@@ -255,6 +255,30 @@
       "alt": "Plates, glasses and folded napkins on a long group table",
       "category": "restaurant",
       "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Hot buffet dishes: breaded and roasted meat, rice and vegetables",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Buffet with a red casserole, roasted peppers, spring onions and tomatoes",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Buffet with cold cuts on a wooden board and two red casseroles",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
+      "alt": "Cakes, pastries and strudels on the buffet",
+      "category": "restaurant",
+      "wide": false
     }
   ]
 }

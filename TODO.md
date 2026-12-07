@@ -21,7 +21,7 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 - [ ] **Google ocjena 4,4 / 1.800+ recenzija** – iz briefa, nije provjereno u izvorima. Dostaviti **Place ID** za izravnu poveznicu na recenzije (sada je poveznica na pretragu Google karata).
 - [ ] **EV punionica, najam bicikala, kućni ljubimci uz doplatu** – samo u briefu; na zagi.hr ni u brošurama nema potvrde (bike friendly je potvrđen: „Bike Professional”, partner za aktivni odmor). Iznos doplate za ljubimce, uvjeti, broj punjača i snaga.
 - [ ] **Cijene soba „od”** (33 / 48 / 62 / 74 / 120 €) preuzete s naslovnice zagi.hr – nisu u brošurama. Potvrditi ili isključiti (polje `priceFrom` u `src/content/rooms`).
-- [ ] **Nedjeljni švedski stol** – cijene 28 € / 16 € / besplatno (zagi.hr, 10. 9. 2026.); **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
+- [ ] **Nedjeljni švedski stol** – cijene su uklonjene s weba (Z3b); **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
 - [ ] **Radno vrijeme restorana i recepcije** – nije nigdje navedeno; nije prikazano.
 - [ ] **Check-in / check-out**, doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.
 - [ ] **Jednokrevetna soba i obiteljska soba za 7 osoba s balkonom** – postoje samo na naslovnici zagi.hr (cijena), bez opisa i fotografija; prikazane kao popis „Ostali tipovi soba”.
@@ -36,7 +36,7 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 
 - [x] **Probne ponude** `primjer-sezonska-ponuda.json` i `primjer-riblji-svedski-stol.json` (hr, en, pl) arhivirane su i ne prikazuju se na webu. Stvarna sezonska ponuda je `zimski-meni.json`.
 - [ ] **Zimski meni** – potvrditi s hotelom razdoblje (`validFrom`, `validTo`). Do tada je ponuda aktivna bez datuma.
-- [ ] **Nedjeljni švedski stol** premješten je iz stranice Restoran u kolekciju kao stvarna ponuda (cijene 28 € / 16 € / besplatno i početak 20. 9. 2026. sa zagi.hr). Nedostaje **vrijeme posluživanja** i **datum završetka sezone** (`validTo`).
+- [ ] **Nedjeljni švedski stol** premješten je iz stranice Restoran u kolekciju kao stvarna ponuda (početak 20. 9. 2026. sa zagi.hr; cijene se ne prikazuju). Nedostaje **vrijeme posluživanja** i **datum završetka sezone** (`validTo`).
 - [x] Dnevni build: na GitHub Pages ga radi `schedule` u `deploy.yml`. Pri prelasku na Cloudflare/Netlify postaviti deploy hook (docs/OBJAVA.md).
 - [ ] JSON-LD: `Restaurant.makesOffer` sadrži samo stvarne aktivne ponude s potvrđenom cijenom; `Menu` nije dodan dok jelovnik nije potvrđen.
 

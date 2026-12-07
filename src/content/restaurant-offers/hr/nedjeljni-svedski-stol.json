@@ -1,7 +1,7 @@
 {
   "id": "nedjeljni-svedski-stol",
   "type": "svedski-stol",
-  "title": "Nedjeljni ručak – švedski stol",
+  "title": "Nedjeljni ručak „Švedski stol”",
   "summary": "Neka nedjeljom ne kuhaju doma – mi kuhamo za vas. Švedski stol vratio se u ponudu još veći i bogatiji.",
   "details": [
     "Mesni, riblji, hladni i topli specijaliteti",
@@ -10,26 +10,9 @@
     "Rezervacije: 049 284 666 ili 099 228 3919"
   ],
   "image": {
-    "src": "/uploads/restaurant/restoran-nedjeljni-svedski-stol.jpg",
-    "alt": "Bogat švedski stol s narescima, salatama i toplim jelima"
+    "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
+    "alt": "Švedski stol s tortama, kolačima i štrudlama na drvenim daskama ispred zelenog zida od bilja"
   },
-  "prices": [
-    {
-      "label": "Odrasli",
-      "price": "28 €",
-      "amount": 28
-    },
-    {
-      "label": "Djeca od 6 do 12 godina",
-      "price": "16 €",
-      "amount": 16
-    },
-    {
-      "label": "Djeca do 6 godina",
-      "price": "besplatno",
-      "amount": 0
-    }
-  ],
   "schedule": {
     "days": "nedjeljom"
   },
