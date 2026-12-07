@@ -1,4 +1,8 @@
+STATUS: SVE GOTOVO
+
 # PROGRESS – finalizacija weba Hotela Zagi
+
+Zadaci Z1–Z9 su izvršeni, ali stranica još nije spremna za javnu objavu. Što nedostaje piše u sažetku na kraju odjeljka Z9 i u „Čeka vlasnika / hotel”.
 
 Ovdje se vodi evidencija po zadacima Z1–Z9: što je napravljeno (uz commit), što nije, što je blokirano i što čeka vlasnika.
 
@@ -21,6 +25,11 @@ Datum: 7. 12. 2026.
 | `npm run test:paths` | test putanja |
 | `npm run test:hero` | test slidera |
 | `npm run test:dashes` | test crtica |
+| `npm run test:booking` | WebBooking gumbi i traka s datumima (Z4) |
+| `npm run test:admin` | admin panel (Z5) |
+| `npm run test:chatbot` | baza znanja i prozorčić (Z6) |
+| `npm run test:seo` | SEO i `noindex` (Z7) |
+| `npm run test:legal` | pravne stranice, obrasci, kolačići (Z8) |
 
 Build se radi kao u CI-ju, s ovim varijablama okruženja:
 
@@ -187,7 +196,7 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Uklonjeno je i polje `priceFrom` iz sheme sadržaja i plana za admin, pa se cijena sobe više ne može slučajno upisati.
 - Wellness paket, naslovnica, meta opisi i JSON-LD nisu imali cijene. Cijena restorana i wellnessa na stranici nema (švedski stol je riješen u Z3b).
 - U tekstu izrađenih stranica (`dist/`) nema iznosa u €, EUR ni kn.
-- Nije provjereno: sadrže li PDF brošure za preuzimanje (opća iz 2019. i wellness) cijene. Alat za čitanje PDF-a nije dostupan izvršitelju.
+- PDF brošure za preuzimanje (opća iz 2019. i wellness) tada nisu bile provjerene. Pregledane su u Z9 i nemaju cijena.
 - Commit: `a6a9580`.
 
 **3. Kuhalo za vodu i aparat za kavu** – `content(smjestaj): kuhalo za vodu i aparat za kavu u svim sobama`
@@ -561,9 +570,71 @@ Datum: 7. 12. 2026. Commit: `feat(pravno): impressum, predlošci pravnih tekstov
 - Usluga za slanje obrazaca i pružatelj smještaja weba na konačnoj adresi.
 - Pravnik: treba li hotel na webu objaviti još nešto, npr. način podnošenja prigovora potrošača, bankovni račun ili službenika za zaštitu podataka?
 
-## Z9
+## Z9 – Završna provjera
 
-Čeka.
+Datum: 7. 12. 2026. Popravak: `67c97de`. Evidencija: `docs(progress): završna provjera i sažetak (Z9)`.
+
+### Rezultati
+
+| Provjera | Rezultat |
+| --- | --- |
+| `npm run check` | 0 grešaka, 0 upozorenja |
+| CI build | 38 stranica, `base=/HotelZagi` |
+| Devet `test:*` skripti | sve prolaze na završnom buildu |
+| Sve stranice (HR, EN, PL) na šest širina, 320–1920 px | nema JS grešaka, 404 ni neučitanih slika |
+| Vodoravni višak, 11 širina (396 prikaza) | nema ga nakon popravka |
+| Cijene | nema ih u HTML-u, bazi chatbota, JSON-LD-u, na plakatu Zimski meni ni u PDF brošurama |
+| `noindex, nofollow` | na svim stranicama i na 404; `robots.txt` blokira sve |
+| WebBooking gumbi i chatbot | rade na sva tri jezika, na mobitelu i računalu (Chromium) |
+| Osobni kontakt direktora | nije u `dist/` |
+
+**Pronađeno i popravljeno:** na engleskoj stranici restorana pri 1024 px popis jela izlazio je 4 px izvan zaslona. Promijenjen je samo raspored, ne i sadržaj.
+
+Lighthouse za mobitel, lokalno:
+
+| Stranica | Performanse | Pristupačnost | Najbolje prakse | SEO | Prije |
+| --- | --- | --- | --- | --- | --- |
+| Naslovnica | 97 (2 mjerenja) | 100 | 100 | 66 | 98/100/100/100 |
+| Restoran | 93–98, medijan 94 (5 mjerenja) | 100 | 100 | 66 | 99/100/100/100 |
+
+- SEO je 66 samo zbog obaveznog `noindex`; bez te provjere je 100 na obje stranice.
+- Performanse restorana nešto su niže nego prije. Mjerenja osciliraju, a dio opterećenja dolazi od pokretanja chatbota (vidi „Prijedlozi”).
+
+### Sažetak
+
+**Gotovo**
+
+| Zadatak | Commit |
+| --- | --- |
+| Z1–Z3 provjera grane, poljski, sadržaj i slike | vidi odjeljke Z1–Z3 |
+| Z4 WebBooking | `7cb507a`, `604758c`, `01dd423` |
+| Z5 admin panel | `bb28715` |
+| Z6 chatbot, faza 1 | `c70e2c4` |
+| Z7 SEO osnove | `508cee0` |
+| Z8 pravne stranice | `e7b38e8` |
+| Z9 završna provjera | `67c97de` i commit ove evidencije |
+
+**Nije napravljeno ili nije provjereno**
+
+- Stvarni WebBooking nije isproban; testovi ga ne pozivaju.
+- Safari i stvarni mobiteli nisu isprobani; iPhone i Android su emulirani u Chromiumu.
+- Admin panel radi samo lokalno; hotel mu ne može pristupiti preko interneta.
+- Obrasci nisu povezani s uslugom za slanje, nego otvaraju e-mail.
+- Vijesti, strojni prijevod i AI chatbot (faza 2) nisu rađeni jer traže odobrenje vlasnika.
+- CI pokreće samo četiri starija testa. `.github/` se nije smio mijenjati, pa pet novih zasad treba pokretati ručno.
+
+**Čeka hotel ili vlasnika** (cijeli popis je u sljedećem odjeljku)
+
+- Fotografije: raspored po sobama i slike za tri tipa soba.
+- Tekstovi i podaci: gosti i kreveti za nove tipove soba, radno vrijeme, razdoblje Zimskog menija. Na stranici Smještaj na tim mjestima piše TODO.
+- Pregled poljskog (izvorni govornik) i engleskog prijevoda.
+- Baza znanja: potvrda 11 odgovora, osam odgovora koji nedostaju i nesklad s podacima na stranici.
+- WebBooking: adresa, parametri i podrška za poljski.
+- Pravne stranice: podaci iz sudskog registra i pregled pravnika.
+
+**Prije pusha:** vlasnik mora odlučiti što s osobnim brojem direktora u `brief/`, jer je u povijesti gita. Ništa nije spojeno u `main` ni poslano na GitHub. Za pregled: `git diff main..finalizacija-2`.
+
+**Prije javne objave:** ukloniti sve vidljive TODO oznake (Smještaj, Impressum, Privatnost, Kolačići) i oznake predloška, pa tek onda isključiti `DEMO_MODE`.
 
 ## Čeka vlasnika / hotel
 
@@ -578,7 +649,6 @@ Datum: 7. 12. 2026. Commit: `feat(pravno): impressum, predlošci pravnih tekstov
 - Razdoblje Zimskog menija (od – do).
 - Vrijeme posluživanja i kraj sezone nedjeljnog švedskog stola.
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
-- Sadrže li PDF brošure za preuzimanje cijene i smiju li takve ostati na stranici?
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Raspored slika po sobama, uključujući slike za Standard dvokrevetnu s bračnim krevetom, „King” trokrevetnu i Apartman.
 - Broj gostiju za ta tri tipa te kreveti za „King” trokrevetnu i Apartman.
@@ -594,6 +664,9 @@ Datum: 7. 12. 2026. Commit: `feat(pravno): impressum, predlošci pravnih tekstov
 
 ## Prijedlozi (ne raditi bez odobrenja)
 
+- Pokretati chatbot tek kad preglednik miruje, da manje opterećuje učitavanje na mobitelu.
+- Dodati nove testove (`booking`, `admin`, `chatbot`, `seo`, `legal`) u `.github/workflows/deploy.yml`.
+- `test:hero`, `test:paths` i `test:dashes` trebali bi, kao noviji testovi, prvo provjeriti vraća li poslužitelj 200; `test:dashes` sada prolazi i na 404 stranicama.
 - U uvodu stranice O nama zamijeniti malu fotografiju pročelja (603 × 569 px) drugom slikom, jer ZD-4 iznad nje prikazuje istu zgradu.
 - Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
 - Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.
