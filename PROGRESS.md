@@ -183,6 +183,12 @@ Datum: 7. 12. 2026. Sve izmjene su na HR, EN i PL. Nove poljske tekstove i opise
 - Wellness paket, naslovnica, meta opisi i JSON-LD nisu imali cijene. Cijena restorana i wellnessa na stranici nema (švedski stol je riješen u Z3b).
 - U tekstu izrađenih stranica (`dist/`) nema iznosa u €, EUR ni kn.
 - Nije provjereno: sadrže li PDF brošure za preuzimanje (opća iz 2019. i wellness) cijene. Alat za čitanje PDF-a nije dostupan izvršitelju.
+- Commit: `a6a9580`.
+
+**3. Kuhalo za vodu i aparat za kavu** – `content(smjestaj): kuhalo za vodu i aparat za kavu u svim sobama`
+
+- Dodano u uvodni tekst stranice Smještaj i na popis opreme svake sobe. Kod wellness paketa prikazuje se popis „Ponuda uključuje”, pa tamo za opremu vrijedi uvodni tekst.
+- Odlomak o sustavu „Smart room”, detektorima dima i besplatnom parkiralištu ostao je kako je u mailu.
 
 ## Z4
 
