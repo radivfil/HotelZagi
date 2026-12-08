@@ -229,6 +229,101 @@ if (!process.argv.includes('--questions')) {
     await context.close();
   }
   await safari?.close();
+
+  // Tipkovnica na raznim zaslonima. `vv` glumi iOS i Android Chrome (smanji se samo vidljivi dio),
+  // a setViewportSize preglednike koji smanje cijelu stranicu.
+  const vv = (page, height, top, event = true) => page.evaluate(([height, top, event]) => {
+    for (const [k, v] of [['height', height], ['offsetTop', top]]) {
+      if (v === null) delete visualViewport[k];
+      else Object.defineProperty(visualViewport, k, { configurable: true, get: () => v });
+    }
+    if (event) visualViewport.dispatchEvent(new Event('resize'));
+  }, [height, top, event]);
+  const state = (page) => page.evaluate(() => {
+    const r = (el) => el.getBoundingClientRect();
+    const [d, log] = [document.querySelector('[data-chat-dialog]'), document.querySelector('[data-chat-log]')];
+    const [box, input, view] = [r(d), r(document.querySelector('[data-chat-input]')), r(log)];
+    const last = log.lastElementChild ? r(log.lastElementChild) : view;
+    return { top: box.top, bottom: box.bottom, left: box.left, width: box.width, height: box.height, inputTop: input.top, inputBottom: input.bottom, modal: d.matches(':modal'), lastVisible: last.bottom <= view.bottom + 1 && last.bottom > view.top, log: view.height, bodyPosition: getComputedStyle(document.body).position };
+  });
+  const talk = async (page) => {
+    const { input } = ui(page);
+    for (const q of ['Koje sobe imate?', 'parking', 'Mogu li dovesti psa?']) {
+      await input.fill(q);
+      await input.press('Enter');
+    }
+    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot').length === 4);
+  };
+  const near = (a, b) => Math.abs(a - b) <= 1;
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await open(context, 'hr', 'restoran/');
+    const { toggle, dialog, input, log } = ui(page);
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+    const styleBefore = await page.evaluate(() => [document.documentElement, document.body].map((e) => `${e.className}|${e.style.cssText}`).join());
+    await toggle.tap();
+    await page.locator('.chat__questions button').first().waitFor();
+    await talk(page);
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+    ok((await page.evaluate(() => window.scrollY === 0 && Math.round(document.body.getBoundingClientRect().top) === -900)) && (await state(page)).bodyPosition === 'fixed', '390×844: stranica ispod otvorenog prozora ne može se pomaknuti');
+    await vv(page, 480, 60);
+    let s = await state(page);
+    ok(near(s.top, 60) && near(s.bottom, 540) && s.inputTop >= 60 && s.inputBottom <= 540 && s.lastVisible, '390×844: dno prozora je točno iznad tipkovnice, vide se polje i zadnja poruka');
+    await log.evaluate((el) => (el.scrollTop = 0));
+    await page.evaluate(() => visualViewport.dispatchEvent(new Event('scroll')));
+    ok((await log.evaluate((el) => el.scrollTop)) === 0, '390×844: starije poruke mogu se čitati uz otvorenu tipkovnicu');
+    await input.fill('Imate li wifi?');
+    await input.press('Enter');
+    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot').length === 5);
+    ok((await state(page)).lastVisible, '390×844: nova poruka pomiče razgovor na kraj');
+    await vv(page, null, null);
+    s = await state(page);
+    ok(near(s.top, 0) && near(s.height, 844) && s.lastVisible, '390×844: nakon zatvaranja tipkovnice opet je cijeli zaslon');
+    // iOS ponekad ne javi promjenu: prozor se mora namjestiti i samo na fokus
+    await input.blur();
+    await page.waitForTimeout(1100);
+    await vv(page, 480, 0, false);
+    await log.evaluate((el) => (el.scrollTop = 0));
+    await input.focus();
+    await page.waitForTimeout(400);
+    s = await state(page);
+    ok(near(s.bottom, 480) && s.inputBottom <= 480 && s.lastVisible, '390×844: prozor se namjesti na fokus i bez događaja preglednika');
+    await vv(page, null, null);
+    await page.setViewportSize({ width: 390, height: 480 });
+    await page.waitForTimeout(200);
+    s = await state(page);
+    ok(near(s.height, 480) && s.inputBottom <= 480 && s.lastVisible, '390×844: isto vrijedi kad preglednik smanji cijelu stranicu');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('[data-chat-close]').tap();
+    const after = await page.evaluate(() => ({ y: window.scrollY, style: [document.documentElement, document.body].map((e) => `${e.className}|${e.style.cssText}`).join(), position: getComputedStyle(document.body).position }));
+    ok(after.y === 900 && after.style === styleBefore && after.position !== 'fixed' && !(await dialog.isVisible()) && (await toggle.evaluate((el) => el === document.activeElement)), `390×844: zatvaranje vraća položaj stranice (${after.y}), stilove i fokus`);
+    ok(page.errors.length === 0, `390×844: nema JS grešaka ${page.errors.join(' | ')}`);
+    await context.close();
+  }
+  for (const [name, width, height, visible, modal] of [['mobitel položen', 844, 390, 190, true], ['tablet', 1024, 768, 420, false]]) {
+    const context = await browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true });
+    const page = await open(context, 'hr', 'restoran/');
+    await ui(page).toggle.tap();
+    await page.locator('.chat__questions button').first().waitFor();
+    await talk(page);
+    await vv(page, visible, 0);
+    const s = await state(page);
+    ok(s.modal === modal && s.top >= 0 && s.inputBottom <= visible && s.bottom <= visible + 1 && s.lastVisible && s.log >= 40, `${name} ${width}×${height}: polje i zadnja poruka su iznad tipkovnice (razgovor ${Math.round(s.log)} px)`);
+    await context.close();
+  }
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await open(context, 'hr', 'restoran/');
+    await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+    await ui(page).toggle.click();
+    await page.locator('.chat__questions button').first().waitFor();
+    const s = await state(page);
+    const right = await page.evaluate(() => document.documentElement.clientWidth) - s.left - s.width;
+    await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }));
+    const y = await page.evaluate(() => window.scrollY);
+    ok(!s.modal && near(s.width, 384) && near(s.height, 576) && near(right, 16) && near(s.bottom, 784) && s.bodyPosition !== 'fixed' && y === 700, '1280 px: prozor je kao prije (384 × 576 px, dolje desno), a stranica se može pomicati');
+    await context.close();
+  }
   await browser.close();
 }
 

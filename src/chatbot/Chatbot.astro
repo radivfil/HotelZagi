@@ -77,10 +77,12 @@ const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href:
   }
   .chat__dialog {
     position: fixed;
-    /* --chat-raise: traka za rezervaciju na dnu zaslona ostaje vidljiva; gore ostaje zaglavlje */
-    inset: auto max(1rem, env(safe-area-inset-right)) calc(1rem + var(--chat-raise, 0px)) auto;
+    /* --chat-raise: traka za rezervaciju na dnu zaslona ostaje vidljiva; gore ostaje zaglavlje.
+       --chat-keyboard: visina zaslonske tipkovnice na tabletu */
+    --chat-bottom: max(var(--chat-raise, 0px), var(--chat-keyboard, 0px));
+    inset: auto max(1rem, env(safe-area-inset-right)) calc(1rem + var(--chat-bottom)) auto;
     width: 24rem;
-    height: min(36rem, calc(100dvh - var(--header-h) - 1.5rem - var(--chat-raise, 0px)));
+    height: min(36rem, calc(100dvh - var(--header-h) - 1.5rem - var(--chat-bottom)));
     max-width: none;
     max-height: none;
     margin: 0;
@@ -251,6 +253,9 @@ const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href:
     body:has(.chat) .mobile-cta {
       padding-right: calc(var(--gutter) + 56px);
     }
+  }
+  /* Mobitel uspravno i položeno: cijeli zaslon (isti uvjet je u client.ts) */
+  @media (max-width: 47.99em), (max-width: 59.99em) and (max-height: 30em) and (pointer: coarse) {
     .chat__dialog {
       inset: var(--chat-top, 0) 0 auto 0;
       width: 100%;
@@ -267,10 +272,18 @@ const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href:
     .chat__dialog[data-keyboard] .chat__privacy {
       display: none;
     }
-    .chat-fullscreen,
-    .chat-fullscreen body {
-      overflow: hidden;
-    }
+  }
+  /* Dok je prozor preko cijelog zaslona, stranica ispod stoji na mjestu; client.ts je pri zatvaranju vraća */
+  .chat-fullscreen,
+  .chat-fullscreen body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .chat-fullscreen body {
+    position: fixed;
+    top: var(--chat-scroll, 0);
+    right: 0;
+    left: 0;
   }
   /* Uska traka: uz poziv ostaje samo ikona (naziv je i dalje dostupan čitačima zaslona) */
   @media (max-width: 29.99em) {

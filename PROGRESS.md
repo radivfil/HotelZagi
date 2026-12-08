@@ -651,6 +651,29 @@ Provjere: `npm run check` bez grešaka, CI build bez podmape (38 stranica i pane
 
 Za znanje: snimak uz pitanja chatbota sadrži status potvrde i datum provjere, kojih nema u `dist/chatbot/*.json`. Vidi ih svatko tko zna adresu panela.
 
+## Chatbot iznad tipkovnice na mobitelu
+
+Datum: 8. 12. 2026. Grana: `pregled-panel`. Commit: `fix(chatbot): prozor ostaje iznad tipkovnice na mobitelu`.
+
+Vlasnik je javio da zaslonska tipkovnica prekriva polje za unos i poruke. Kvar nije ponovljen na uređaju, pa su uklonjeni vjerojatni uzroci:
+
+- Prozor je mjerio visinu samo kad preglednik javi promjenu. Sada mjeri i pri fokusu te nekoliko puta dok tipkovnica izlazi ili se zatvara.
+- Stranica ispod prozora bila je zaključana samo s `overflow: hidden`, što iOS može zaobići. Sada stoji na mjestu, a zatvaranje vraća isti položaj i stilove.
+- Mobitel u položenom položaju i tablet nisu pratili tipkovnicu. Položeni mobitel sada ima prozor preko cijelog zaslona, a na tabletu se prozor podigne iznad tipkovnice.
+- Razgovor se pomiče na zadnju poruku pri fokusu, novoj poruci i promjeni visine, ali ne dok gost čita starije poruke.
+
+Na računalu je prozor isti kao prije (384 × 576 px na 1280 × 800).
+
+Provjere: `npm run check` bez grešaka, CI build i svih deset `test:*` skripti prolaze. `test:chatbot` ima nove provjere na 390 × 844, 844 × 390, 1024 × 768 i 1280 × 800.
+
+**Treba provjeru na pravom mobitelu** (iPhone Safari i Android Chrome), jer je tipkovnica u testu samo simulirana u Chromiumu:
+
+1. Otvoriti chat, dodirnuti polje i poslati nekoliko pitanja: polje i zadnja poruka moraju ostati iznad tipkovnice.
+2. Povući razgovor, zaglavlje i polje: stranica ispod ne smije se pomicati.
+3. Zatvoriti tipkovnicu: prozor se vraća na cijeli zaslon.
+4. Okrenuti mobitel dok je tipkovnica otvorena.
+5. Zatvoriti chat: stranica je na istom mjestu kao prije.
+
 ## Čeka vlasnika / hotel
 
 - **Prije pusha:** `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita. Datoteke su već u lokalnim commitovima, pa bi uklanjanje samo novim commitom ostavilo broj u povijesti.

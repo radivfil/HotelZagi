@@ -26,6 +26,9 @@ function init(root: HTMLElement) {
   const form = $<HTMLFormElement>('form');
   const input = $<HTMLInputElement>('input');
   const small = window.matchMedia('(max-width: 47.99em)');
+  /** Prozor preko cijelog zaslona: mobitel uspravno i položeno. Isti uvjet je u Chatbot.astro. */
+  const full = window.matchMedia('(max-width: 47.99em), (max-width: 59.99em) and (max-height: 30em) and (pointer: coarse)');
+  const touch = window.matchMedia('(pointer: coarse)');
   let ready: Promise<{ bot: ReturnType<typeof createBot>; data: Data }> | undefined;
 
   // ---------------------------------------------------------------- razgovor
@@ -83,7 +86,7 @@ function init(root: HTMLElement) {
         b.addEventListener('click', () => {
           void ask(item.q);
           // Gumb ostaje u razgovoru; na mobitelu fokus ne ide u polje da se ne otvori tipkovnica
-          if (!small.matches) input.focus();
+          if (!full.matches) input.focus();
         });
         return b;
       }),
@@ -122,25 +125,62 @@ function init(root: HTMLElement) {
 
   // ---------------------------------------------------------------- otvaranje i zatvaranje
 
-  /** Na mobitelu prozor prati vidljivi dio zaslona, pa polje za unos ostaje iznad tipkovnice. */
+  const page = document.documentElement;
+  let logHeight = 0;
+  const setVar = (name: string, px?: number) => (px === undefined ? dialog.style.removeProperty(name) : dialog.style.setProperty(name, `${px}px`));
+
+  /**
+   * Prozor prati vidljivi dio zaslona, pa polje za unos ostaje iznad tipkovnice. Bez tipkovnice vrijedi CSS (cijeli zaslon).
+   * Na tabletu prozor zadržava izgled kao na računalu, ali se podigne iznad tipkovnice.
+   */
   function fit() {
     const vv = window.visualViewport;
-    if (!vv || !dialog.open) return;
-    dialog.style.setProperty('--chat-top', `${vv.offsetTop}px`);
-    dialog.style.setProperty('--chat-height', `${vv.height}px`);
+    // Uvećan prikaz (dva prsta) također smanjuje vidljivi dio, ali to nije tipkovnica
+    if (!vv || !dialog.open || vv.scale > 1.01) return;
+    const covered = page.clientHeight - vv.height;
+    const typing = document.activeElement === input;
+    const keyboard = covered > 150;
+    // iOS nakon zatvaranja tipkovnice zna zadržati mali pomak; tada se vraća cijeli zaslon
+    const follow = full.matches && covered > 1 && (typing || keyboard);
+    setVar('--chat-top', follow ? vv.offsetTop : undefined);
+    setVar('--chat-height', follow ? vv.height : undefined);
+    setVar('--chat-keyboard', !full.matches && touch.matches && typing && keyboard ? Math.max(0, covered - vv.offsetTop) : undefined);
     // Dok je tipkovnica otvorena, mjesto napomene o privatnosti dobiva razgovor
-    dialog.toggleAttribute('data-keyboard', small.matches && window.innerHeight - vv.height > 150);
-    if (small.matches) toEnd();
+    dialog.toggleAttribute('data-keyboard', full.matches && keyboard);
+    // Samo kad se visina promijeni, da gost može mirno čitati starije poruke
+    if ((full.matches || touch.matches) && log.clientHeight !== logHeight) toEnd();
+    logHeight = log.clientHeight;
+  }
+
+  /** Tipkovnica izlazi postupno, a iOS ne javi uvijek završnu visinu, pa se mjeri i nakon animacije. */
+  function settle() {
+    for (const ms of [0, 100, 300, 600, 1000]) setTimeout(fit, ms);
+  }
+
+  /** iOS pri unosu pomiče stranicu i uz overflow: hidden, zato se ona učvrsti na mjestu (.chat-fullscreen). */
+  let scrollBack: number | undefined;
+  function lock() {
+    scrollBack = window.scrollY;
+    page.style.setProperty('--chat-scroll', `${-scrollBack}px`);
+    page.classList.add('chat-fullscreen');
+  }
+  function unlock() {
+    if (scrollBack === undefined) return;
+    page.classList.remove('chat-fullscreen');
+    page.style.removeProperty('--chat-scroll');
+    window.scrollTo({ top: scrollBack, behavior: 'instant' });
+    scrollBack = undefined;
   }
 
   function show() {
     // Preko cijelog zaslona je modalan (ostatak stranice miruje), a na računalu nije
-    if (small.matches) dialog.showModal();
-    else dialog.show();
-    document.documentElement.classList.toggle('chat-fullscreen', small.matches);
+    if (full.matches) {
+      lock();
+      dialog.showModal();
+    } else dialog.show();
     toggle.setAttribute('aria-expanded', 'true');
     fit();
-    (small.matches ? $('close') : input).focus();
+    (full.matches ? $('close') : input).focus();
     if (!log.childElementCount) {
       say('bot', texts.greeting);
       load().then(
@@ -158,9 +198,9 @@ function init(root: HTMLElement) {
   }
 
   function restore() {
-    document.documentElement.classList.remove('chat-fullscreen');
+    unlock();
     toggle.setAttribute('aria-expanded', 'false'); // time gumb opet postaje vidljiv i može primiti fokus
-    toggle.focus();
+    toggle.focus({ preventScroll: true });
   }
   function hide() {
     dialog.close();
@@ -177,7 +217,23 @@ function init(root: HTMLElement) {
     e.stopPropagation();
     hide();
   });
-  small.addEventListener('change', () => {
+  // Na samoj stranici o privatnosti poveznica vodi na odjeljak ispod prozora
+  root.querySelector('.chat__privacy a')!.addEventListener('click', () => full.matches && hide());
+  input.addEventListener('focus', () => {
+    toEnd();
+    settle();
+  });
+  input.addEventListener('blur', settle);
+  // Povlačenje izvan razgovora pomicalo bi cijeli prozor iza tipkovnice
+  dialog.addEventListener(
+    'touchmove',
+    (e) => {
+      const scrollable = log.contains(e.target as Node) && log.scrollHeight > log.clientHeight;
+      if (full.matches && e.touches.length === 1 && e.cancelable && !scrollable) e.preventDefault();
+    },
+    { passive: false },
+  );
+  full.addEventListener('change', () => {
     // Okretanje uređaja: ponovno otvori u odgovarajućem načinu, razgovor ostaje
     if (!dialog.open) return;
     const typing = document.activeElement === input;
