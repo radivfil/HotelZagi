@@ -8,7 +8,7 @@ npm run admin:status   # ispis prijevoda koje treba ažurirati
 npm run test:admin     # provjera na privremenoj kopiji sadržaja
 ```
 
-Panel radi samo na računalu na kojem je pokrenut i zapisuje u `src/content/` i `public/uploads/`. Nema prijavu, pa ga ne izlažite na mrežu. Ne ulazi u `dist/` i ne objavljuje ništa.
+Panel radi samo na računalu na kojem je pokrenut i zapisuje u `src/content/` i `public/uploads/`. Nema prijavu, pa ga ne izlažite na mrežu. Ne ulazi u `dist/` i ne objavljuje ništa. Za pregled na internetu postoji zaseban demo (vidi niže).
 
 ## Uređivanje
 
@@ -29,6 +29,19 @@ Nakon uređivanja pregledajte stranicu (`npm run dev`), pa commitajte izmjene u 
 
 `prijevodi.json` za svako prevedeno polje čuva otisak hrvatskog teksta prema kojem je prijevod potvrđen. Kad se hrvatski tekst razlikuje od otiska, prijevod treba ažurirati. Oznaka se zato pojavi i nakon ručne izmjene JSON datoteke. Datoteku ne uređujte ručno.
 
+## Demo na internetu
+
+Uz `DEMO_MODE=true` `npm run build` nakon stranice izradi i `dist/admin-demo/`, dostupan na `/admin-demo/`. To je isto sučelje bez poslužitelja i prijave, namijenjeno pregledu na mobitelu. Bez `DEMO_MODE=true` ne nastaje.
+
+- Prikazuje snimak sadržaja iz trenutka builda (`snapshot.json`). Arhivirane i istekle ponude nisu u njemu jer nisu ni na stranici.
+- **Spremi** i **Dodaj ponudu** zapisuju samo u `localStorage` tog preglednika. Stranica se ne mijenja, a izmjene se ne vide na drugom uređaju.
+- **Vrati izvorno stanje** briše sve izmjene iz preglednika.
+- Nova fotografija sprema se smanjena na 800 px. Pohrana preglednika je ograničena (obično oko 5 MB); kad se napuni, panel to javi.
+- Pravila za unos iz `model.mjs` ponovljena su u `demo/demo.js`. Kad mijenjate jedno, uskladite i drugo.
+- Snimak je javan svakome tko zna adresu. Uz pitanja chatbota sadrži i status potvrde i datum provjere.
+
+Provjera: `npm run test:admin-demo`, uz poslužen `dist/` kao za ostale testove preglednika.
+
 ## Datoteke
 
 | Datoteka | Sadržaj |
@@ -37,6 +50,7 @@ Nakon uređivanja pregledajte stranicu (`npm run dev`), pa commitajte izmjene u 
 | `model.mjs` | čitanje, provjera unosa, spremanje i oznake |
 | `server.mjs` | lokalni poslužitelj |
 | `ui/` | sučelje |
+| `demo/` | zamjena za poslužitelj i stilovi za demo na internetu; gradi ga `scripts/build-admin-demo.mjs` |
 | `prijevodi.json` | stanje potvrđenih prijevoda (commita se) |
 
 Kad dodate novo prevedeno polje, označeno je kao „Treba ažurirati” dok ga netko ne potvrdi.

@@ -24,7 +24,8 @@ const decode = (s) => s.replace(/&#(?:x([\da-f]+)|(\d+));/gi, (_, h, d) => Strin
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/\s([\w:-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], decode(m[2] ?? '')]));
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'g'))].map((m) => attrs(m[0]));
 
-const files = readdirSync(DIST, { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html') && f !== 'index.html');
+// Demo panela (admin-demo/) nije stranica weba; njegov noindex provjerava test:admin-demo
+const files = readdirSync(DIST, { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.startsWith('admin-demo/'));
 const pages = files.map((file) => {
   const html = read(file);
   const metas = tags(html, 'meta');

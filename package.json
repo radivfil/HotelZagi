@@ -26,6 +26,8 @@
     "dev": "astro dev",
     "prebuild": "node scripts/optimize-images.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/build-admin-demo.mjs",
+    "build:admin-demo": "node scripts/build-admin-demo.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "screens": "node scripts/screens.mjs",
@@ -35,12 +37,13 @@
     "test:invisible": "node scripts/test-invisible.mjs",
     "test:booking": "node scripts/test-booking.mjs",
     "test:admin": "node scripts/test-admin.mjs",
+    "test:admin-demo": "node scripts/test-admin-demo.mjs",
     "test:chatbot": "node scripts/test-chatbot.mjs",
     "test:seo": "node scripts/test-seo.mjs",
     "test:legal": "node scripts/test-legal.mjs",
     "chatbot:import": "node scripts/chatbot-import.mjs",
     "admin": "node admin/server.mjs",
     "admin:status": "node admin/server.mjs --status",
-    "test": "node scripts/test-admin.mjs && node scripts/test-invisible.mjs && node scripts/test-seo.mjs && node scripts/test-paths.mjs && node scripts/test-hero.mjs && node scripts/test-dashes.mjs && node scripts/test-booking.mjs && node scripts/test-chatbot.mjs && node scripts/test-legal.mjs"
+    "test": "node scripts/test-admin.mjs && node scripts/test-invisible.mjs && node scripts/test-seo.mjs && node scripts/test-paths.mjs && node scripts/test-hero.mjs && node scripts/test-dashes.mjs && node scripts/test-booking.mjs && node scripts/test-chatbot.mjs && node scripts/test-legal.mjs && node scripts/test-admin-demo.mjs"
   }
 }

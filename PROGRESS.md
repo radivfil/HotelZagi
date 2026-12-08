@@ -636,6 +636,21 @@ Lighthouse za mobitel, lokalno:
 
 **Prije javne objave:** ukloniti sve vidljive TODO oznake (Smještaj, Impressum, Privatnost, Kolačići) i oznake predloška, pa tek onda isključiti `DEMO_MODE`.
 
+## Demo admin panela za pregled na mobitelu
+
+Datum: 8. 12. 2026. Grana: `pregled-panel`. Commit: `feat(admin): demo panela za pregled na internetu`.
+
+- Uz `DEMO_MODE=true` build izrađuje i `dist/admin-demo/` (adresa `/admin-demo/`): isto sučelje kao lokalni panel, bez poslužitelja, prijave i zapisivanja u sadržaj.
+- Izmjene ostaju samo u `localStorage` preglednika. Natpis DEMO stalno je vidljiv, a uz njega je gumb „Vrati izvorno stanje”.
+- Vrijede ista osnovna pravila: potvrda prijevoda, oznake „Treba ažurirati”, obavezna polja, bez cijena i bez neslužbenih kontakata.
+- Snimak ima 56 unosa. Dvije arhivirane probne ponude izostavljene su jer nisu na stranici.
+- `admin/ui/`, `admin/server.mjs`, `admin/model.mjs` i `admin/fields.mjs` nisu mijenjani.
+- `test:seo` i `test:legal` preskaču `admin-demo/` jer to nije stranica weba; njezin `noindex` provjerava novi `test:admin-demo`.
+
+Provjere: `npm run check` bez grešaka, CI build bez podmape (38 stranica i panel), svih deset `test:*` skripti prolazi. Rad pod `/HotelZagi` nije isproban u pregledniku jer izvršitelj nije smio pokrenuti takav poslužitelj; test potvrđuje samo da su putanje u `index.html` relativne. Izvršitelj nije smio pokrenuti ni `git tag`, pa oznaka `demo-v1` nije provjerena. Prikaz je provjeren na 360, 390 i 1024 px u Chromiumu; stvarni mobitel i Safari nisu isprobani.
+
+Za znanje: snimak uz pitanja chatbota sadrži status potvrde i datum provjere, kojih nema u `dist/chatbot/*.json`. Vidi ih svatko tko zna adresu panela.
+
 ## Čeka vlasnika / hotel
 
 - **Prije pusha:** `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita. Datoteke su već u lokalnim commitovima, pa bi uklanjanje samo novim commitom ostavilo broj u povijesti.
