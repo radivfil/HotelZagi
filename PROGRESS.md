@@ -674,6 +674,27 @@ Provjere: `npm run check` bez grešaka, CI build i svih deset `test:*` skripti p
 4. Okrenuti mobitel dok je tipkovnica otvorena.
 5. Zatvoriti chat: stranica je na istom mjestu kao prije.
 
+## Chatbot mozak (chatbot-mozak)
+
+Datum: 9. 12. 2026. Grana: `chatbot-mozak`.
+
+Dodan zaseban Cloudflare Worker `chatbot-worker/` (Anthropic Messages API, `claude-haiku-5-5`, effort low, 800 izlaznih tokena, cache sustavskih uputa), graditelj znanja `npm run chatbot:worker:build` (baza bez stavki koje čekaju hotel, nepotvrđene označene, javni tekst weba na hrvatskom, službeni kontakti; build pada na cijenu, neslužbeni kontakt ili osobni kontakt direktora) i test `npm run test:chatbot-worker` (bez mreže, dodan u `npm test`). Prozorčić s `PUBLIC_CHATBOT_API_URL` (puni URL endpointa, npr. `…workers.dev/api/chat`) šalje razgovor Workeru i pokazuje „asistent piše”; uz `{ offline: true }` ili bilo kakvu grešku odgovara lokalna baza kao prije. Prazna varijabla (zadano) = ponašanje točno kao prije, bez mrežnog poziva. Upute: `chatbot-worker/README.md`.
+
+- **Iz koda ništa nije objavljeno**: nema `wrangler deploy`, Workera, domene ni ključa. Objava, domena i ključ su Filipova odluka.
+- **Anthropic ključ je isključivo tajna Workera** (`wrangler secret put ANTHROPIC_API_KEY`), nikad u datoteci ili u `.env`.
+- **Privatnost:** odjeljak o virtualnom asistentu na stranici Privatnost (`#chatbot`) treba dopuniti za AI način (poruke idu poslužitelju hotela i Anthropicu) i dati na pravni pregled **prije nego što se AI način javno uključi**. Pravne stranice nisu mijenjane; napomena ispod prozora već ima AI inačicu teksta (HR/EN/PL, EN i PL čekaju jezični pregled).
+
+Provjere: `npm run check` bez grešaka, `test:chatbot` 107/107 (uz posluženi dist/), `test:chatbot-worker` 50/50, build sa `SITE_URL=https://hotel-zagi-pregled-g01w.pages.dev BASE_PATH='' DEMO_MODE=true` prolazi. Stvaran poziv Anthropica nije isproban (bez mreže i ključa).
+
+Otvorene točke:
+
+1. Objava Workera, ključ, workers.dev poddomena i postavljanje `PUBLIC_CHATBOT_API_URL` u buildu pregleda (Filip).
+2. Produkcijski izvor (npr. `https://www.zagi.hr`) dodati u `DOPUSTENI_IZVORI` i zamijeniti `SOL_IP` pri objavi.
+3. Dopuna i pravni pregled odjeljka Privatnost o virtualnom asistentu (vidi gore).
+4. Ograničenja (dnevno, mjesečni trošak) su u memoriji izolata, dakle meka; za strože brojanje trebao bi KV ili Durable Object.
+5. Cijene modela u `chatbot-worker/src/app.mjs` provjeriti prije objave; model bez cijene se ne pokreće.
+6. Prvi stvarni razgovori: provjeriti ton, jezik i da model ne izmišlja (osobito poljski) te znanje nakon svake izmjene baze ponovno izgraditi i objaviti.
+
 ## Čeka vlasnika / hotel
 
 - **Prije pusha:** `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita. Datoteke su već u lokalnim commitovima, pa bi uklanjanje samo novim commitom ostavilo broj u povijesti.
