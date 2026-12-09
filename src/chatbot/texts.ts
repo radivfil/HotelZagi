@@ -17,6 +17,8 @@ export const TEXTS = {
     book: 'Rezerviraj',
     error: 'Odgovori se trenutačno ne mogu učitati. Nazovite recepciju ili pokušajte ponovno.',
     privacy: 'Automatski odgovori iz pripremljene baze. Razgovor se ne sprema i ne šalje; molimo ne upisujte osobne podatke.',
+    privacyAi: 'Odgovore daje AI asistent. Vaše se poruke šalju poslužitelju hotela i AI usluzi (Anthropic) samo da bi se odgovorilo; hotel razgovor ne sprema. Molimo ne upisujte osobne podatke.',
+    typing: 'Asistent piše odgovor…',
     privacyLink: 'Privatnost',
   },
   en: {
@@ -36,6 +38,8 @@ export const TEXTS = {
     book: 'Book now',
     error: 'The answers cannot be loaded right now. Please call reception or try again.',
     privacy: 'Automatic answers from a prepared knowledge base. The chat is not stored or sent; please do not enter personal data.',
+    privacyAi: 'Answers are given by an AI assistant. Your messages are sent to the hotel’s server and to an AI service (Anthropic) only to answer them; the hotel does not store the chat. Please do not enter personal data.',
+    typing: 'The assistant is typing…',
     privacyLink: 'Privacy',
   },
   pl: {
@@ -55,6 +59,8 @@ export const TEXTS = {
     book: 'Zarezerwuj',
     error: 'Nie można teraz wczytać odpowiedzi. Prosimy zadzwonić do recepcji lub spróbować ponownie.',
     privacy: 'Automatyczne odpowiedzi z przygotowanej bazy. Rozmowa nie jest zapisywana ani wysyłana; prosimy nie podawać danych osobowych.',
+    privacyAi: 'Odpowiedzi udziela asystent AI. Twoje wiadomości są wysyłane do serwera hotelu i do usługi AI (Anthropic) wyłącznie w celu udzielenia odpowiedzi; hotel nie zapisuje rozmowy. Prosimy nie podawać danych osobowych.',
+    typing: 'Asystent pisze odpowiedź…',
     privacyLink: 'Prywatność',
   },
 };

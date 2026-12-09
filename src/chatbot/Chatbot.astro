@@ -17,7 +17,9 @@ interface Props {
 const { locale } = Astro.props;
 const lang = (locale in TEXTS ? locale : 'en') as keyof typeof TEXTS;
 const t = TEXTS[lang];
-const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href: bookingHref(locale), ...bookingTarget }, suggested: SUGGESTED, texts: t };
+/** Puni URL endpointa Workera (…/api/chat). Prazno = samo lokalna baza, bez ijednog mrežnog poziva. */
+const api = (import.meta.env.PUBLIC_CHATBOT_API_URL ?? '').trim();
+const config = { lang, data: withBase(`/chatbot/${lang}.json`), api, booking: { href: bookingHref(locale), ...bookingTarget }, suggested: SUGGESTED, texts: t };
 ---
 
 <div class="chat" data-chat={JSON.stringify(config)}>
@@ -38,7 +40,7 @@ const config = { lang, data: withBase(`/chatbot/${lang}.json`), booking: { href:
       <input id="chat-input" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder={t.placeholder} data-chat-input />
       <button type="submit">{t.send}</button>
     </form>
-    <p class="chat__privacy">{t.privacy} <a href={pathFor('privacy', locale, '#chatbot')}>{t.privacyLink}</a></p>
+    <p class="chat__privacy">{api ? t.privacyAi : t.privacy}<a href={pathFor('privacy', locale, '#chatbot')}>{t.privacyLink}</a></p>
   </dialog>
 </div>
 

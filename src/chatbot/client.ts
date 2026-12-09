@@ -1,10 +1,16 @@
-/** Ponašanje prozorčića. Razgovor postoji samo u otvorenoj stranici: ništa se ne sprema i ne šalje. */
+/**
+ * Ponašanje prozorčića. Razgovor postoji samo u otvorenoj stranici i ništa se ne sprema.
+ * Bez `api` ništa se ne šalje. S `api` (puni URL Workera) pitanja idu Workeru, a uz bilo kakvu grešku
+ * ili { offline: true } odgovara lokalna baza kao i bez Workera.
+ */
 import { createBot, type Item } from './engine';
 import type { Texts } from './texts';
 
 interface Config {
   lang: string;
   data: string;
+  /** Puni URL endpointa Workera (npr. https://…workers.dev/api/chat) ili '' */
+  api: string;
   booking: { href: string; target?: string; rel?: string };
   suggested: string[];
   texts: Texts;
@@ -19,7 +25,7 @@ if (root) init(root);
 
 function init(root: HTMLElement) {
   const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-chat-${name}]`)!;
-  const { lang, data, booking, suggested, texts }: Config = JSON.parse(root.dataset.chat!);
+  const { lang, data, api, booking, suggested, texts }: Config = JSON.parse(root.dataset.chat!);
   const toggle = $<HTMLButtonElement>('toggle');
   const dialog = $<HTMLDialogElement>('dialog');
   const log = $('log');
@@ -102,17 +108,60 @@ function init(root: HTMLElement) {
     return a;
   }
 
-  async function ask(question: string) {
-    say('you', question);
+  /** Razgovor za Worker (samo u memoriji otvorene stranice); pozdrav i prijedlozi nisu dio njega. */
+  const history: { role: 'user' | 'assistant'; text: string }[] = [];
+  const answer = (text: string, ...extra: (Node | false | undefined)[]) => {
+    history.push({ role: 'assistant', text: text.slice(0, 1200) });
+    say('bot', text, ...extra);
+  };
+
+  /** Odgovor Workera ili null; tada odgovara lokalna baza. Ograničenje i 503 s tekstom također se prikazuju. */
+  async function remote(): Promise<{ answer: string; book: boolean } | null> {
+    const typing = document.createElement('div');
+    typing.className = 'chat__msg chat__msg--bot chat__typing';
+    const p = document.createElement('p');
+    p.textContent = texts.typing;
+    typing.append(p);
+    log.append(typing);
+    toEnd();
+    try {
+      const r = await fetch(api, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ lang, messages: history.slice(-40) }),
+        credentials: 'omit',
+        signal: AbortSignal.timeout(20000),
+      });
+      const d = await r.json().catch(() => null);
+      if (d && typeof d.answer === 'string' && d.answer.trim() && (r.ok || d.limited || r.status === 503)) return { answer: d.answer, book: r.ok && d.book === true };
+    } catch {
+      // mreža, CORS ili istek roka: lokalna baza
+    } finally {
+      typing.remove();
+    }
+    return null;
+  }
+
+  async function reply(question: string) {
+    history.push({ role: 'user', text: question.slice(0, 300) });
+    const ai = api ? await remote() : null;
+    if (ai) return answer(ai.answer, ai.book && bookButton());
     try {
       const { bot, data } = await load();
       const reply = bot.ask(question);
-      if (reply.type === 'answer') say('bot', reply.item.a!, reply.item.book && bookButton());
-      else if (reply.type === 'greeting' || reply.type === 'thanks') say('bot', texts[reply.type]);
-      else say('bot', data.fallback, reply.type === 'unknown' && reply.similar.length > 0 && questions(texts.similar, reply.similar));
+      if (reply.type === 'answer') answer(reply.item.a!, reply.item.book && bookButton());
+      else if (reply.type === 'greeting' || reply.type === 'thanks') answer(texts[reply.type]);
+      else answer(data.fallback, reply.type === 'unknown' && reply.similar.length > 0 && questions(texts.similar, reply.similar));
     } catch {
       say('bot', texts.error);
     }
+  }
+
+  /** Odgovori stižu redom kojim su pitanja postavljena. */
+  let pending = Promise.resolve();
+  function ask(question: string) {
+    say('you', question);
+    return (pending = pending.then(() => reply(question)));
   }
 
   form.addEventListener('submit', (e) => {
