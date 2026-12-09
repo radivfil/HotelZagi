@@ -684,6 +684,8 @@ Dodan zaseban Cloudflare Worker `chatbot-worker/` (Anthropic Messages API, `clau
 - **Anthropic ključ je isključivo tajna Workera** (`wrangler secret put ANTHROPIC_API_KEY`), nikad u datoteci ili u `.env`.
 - **Privatnost:** odjeljak o virtualnom asistentu na stranici Privatnost (`#chatbot`) treba dopuniti za AI način (poruke idu poslužitelju hotela i Anthropicu) i dati na pravni pregled **prije nego što se AI način javno uključi**. Pravne stranice nisu mijenjane; napomena ispod prozora već ima AI inačicu teksta (HR/EN/PL, EN i PL čekaju jezični pregled).
 
+Popravak nakon testa uživo: Worker uklanja svaku oznaku `[[…]]` (i prevedenu, npr. `[[REZERWACJA]]`), a rezervacijska uključuje gumb. Upute modelu nose jezik stranice (`Website language: hr`), traže odgovor na jeziku zadnje poruke gosta (i za pravila o rezervaciji, cijenama i nepoznatom) bez promjene jezika usred razgovora, oznaku točno kao `[[REZERVACIJA]]` te nepotvrđene stavke strogo po tekstu uz potvrdu recepcije (primjer s kućnim ljubimcem). `test:chatbot-worker` 60/60.
+
 Provjere: `npm run check` bez grešaka, `test:chatbot` 107/107 (uz posluženi dist/), `test:chatbot-worker` 50/50, build sa `SITE_URL=https://hotel-zagi-pregled-g01w.pages.dev BASE_PATH='' DEMO_MODE=true` prolazi. Stvaran poziv Anthropica nije isproban (bez mreže i ključa).
 
 Otvorene točke:

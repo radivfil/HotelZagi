@@ -23,6 +23,9 @@ export const CIJENE = {
   'claude-haiku-5-5': { ulaz: 0.1, izlaz: 0.5, cacheCitanje: 0.01, cacheZapis: 0.125 },
 };
 export const OZNAKA_REZERVACIJE = '[[REZERVACIJA]]';
+/** Bilo koja oznaka [[…]] u odgovoru modela (slova, znamenke, razmaci, _ i -). */
+const OZNAKA = /\[\[[\p{L}\p{N} _-]*\]\]/giu;
+const REZERVACIJA = /rezerv|rezerw|reserv|book|buch/i;
 const DAN_MS = 24 * 3600 * 1000;
 
 const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -110,9 +113,16 @@ export function createApp({ model, znanje, predlozak, cijene, izvori, sol, sprem
     zapis({ event: 'model', stop_reason: r.razlogZavrsetka ?? null, output_tokens: r.izlazniTokeni ?? 0 });
     if (cijeneIspravne) spremiste.dodaj(mjesec, trosakUsd(r, cijene) * o.usdZaEur, 32 * DAN_MS);
 
-    let answer = String(r.tekst ?? '');
-    const book = answer.includes(OZNAKA_REZERVACIJE);
-    answer = answer.split(OZNAKA_REZERVACIJE).join('').replace(/[ \t]+\n/g, '\n').trim();
+    // Model zna prevesti oznaku ([[REZERWACJA]], [[BOOKING]] …): svaka [[…]] se uklanja, a rezervacijska uključuje gumb
+    let book = false;
+    let answer = String(r.tekst ?? '')
+      .replace(OZNAKA, (oznaka) => {
+        if (REZERVACIJA.test(oznaka)) book = true;
+        return '';
+      })
+      .replace(/\[\[|\]\]/g, '')
+      .replace(/[ \t]+\n/g, '\n')
+      .trim();
     // Prazan odgovor ili cijena / neslužbeni kontakt u odgovoru: gost dobiva samo službene kontakte
     if (!answer || problemi(answer, sluzbeni).length) answer = poruka('nepoznato', lang, kontakti);
     return json(200, { answer, book, remaining: Math.max(0, o.maxPitanja - pitanja) }, h);

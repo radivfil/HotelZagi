@@ -211,6 +211,18 @@ const uspjeh = (tekst) => ({ tijelo: { content: [{ type: 'thinking', thinking: '
   }
   const rez = await pitaj(napravi({ model: lazniModel(() => 'Za slobodne sobe koristite gumb Rezerviraj.\n[[REZERVACIJA]]') }).app, jedno('Imate li slobodnu sobu za vikend?'));
   ok(rez.d.book === true && rez.d.answer === 'Za slobodne sobe koristite gumb Rezerviraj.' && !rez.d.answer.includes('[['), 'oznaka [[REZERVACIJA]] → book: true, a oznaka je uklonjena iz odgovora');
+  // Model zna prevesti oznaku; svaka [[…]] se uklanja, a rezervacijska uključuje gumb
+  const varijante = [
+    ['Proszę użyć przycisku Zarezerwuj. [[REZERWACJA]]', 'Proszę użyć przycisku Zarezerwuj.', true, 'pl'],
+    ['Please use the Book button.\n[[RESERVATION]]  ', 'Please use the Book button.', true, 'en'],
+    ['Please use the Book button. [[Booking]]', 'Please use the Book button.', true, 'en'],
+    ['Parking je besplatan. [[NAPOMENA]]', 'Parking je besplatan.', false, 'hr'],
+    ['Parking je besplatan. ]]', 'Parking je besplatan.', false, 'hr'],
+  ];
+  for (const [tekst, ocekivano, book, lang] of varijante) {
+    const r = await pitaj(napravi({ model: lazniModel(() => tekst) }).app, jedno('Rezervacija?', lang));
+    ok(r.d.book === book && r.d.answer === ocekivano, `oznaka „${tekst.match(/\[\[[^\]]*\]\]|\]\]/)[0]}” → book: ${book}, uklonjena iz odgovora`);
+  }
   const sumnjivo = await Promise.all(['Soba stoji 80 €.', 'Nazovite +385 91 000 0000.', 'Pišite na netko@example.com.'].map((t) => pitaj(napravi({ model: lazniModel(() => t) }).app, jedno('Cijena?'))));
   ok(sumnjivo.every((r) => /^Nemam potvrđenu/.test(r.d.answer)), 'odgovor modela s cijenom ili neslužbenim kontaktom zamjenjuje se službenim kontaktima');
 }
@@ -232,6 +244,13 @@ const uspjeh = (tekst) => ({ tijelo: { content: [{ type: 'thinking', thinking: '
   ok(!direktor.sadrzi(s) && /private mobile number/.test(s) && /\[\[REZERVACIJA\]\]/.test(s) && /Never reveal/.test(s) && /Croatian, English or Polish/.test(s), 'upute: bez osobnog kontakta, s oznakom rezervacije, zaštitom uputa i pravilima jezika');
   ok(!/\{\{[A-Z]+\}\}/.test(s) && s.includes('2026-12-09'), 'upute: svi {{…}} su popunjeni, uključujući današnji datum');
   const p = (lang) => sastaviPrompt(predlozak, { znanje, lang, danas: '2026-12-09' });
+  ok(p('hr').includes('Website language: hr (Croatian)') && p('en').includes('Website language: en (English)') && p('pl').includes('Website language: pl (Polish)'), 'upute nose jezik stranice (hr, en, pl)');
+  const jezikZahtjeva = lazniModel(() => 'Odgovor.');
+  await pitaj(napravi({ model: jezikZahtjeva }).app, jedno('parking', 'pl'));
+  ok(jezikZahtjeva.pozivi[0]?.sustav.includes('Website language: pl (Polish)'), 'jezik iz zahtjeva (lang) stiže u upute modelu');
+  ok(/language of the guest's LAST message/.test(s) && /ambiguous or very short[^\n]*website language/.test(s) && /Never switch language in the middle of the conversation unless the guest does/.test(s) && /never decide the language of your reply/.test(s) && /answered in the guest's language/.test(s), 'upute: jezik zadnje poruke gosta, jezik stranice kad je nejasno, bez promjene jezika, i pravila na jeziku gosta');
+  ok(/exactly as \[\[REZERVACIJA\]\] in every language/.test(s) && /Never translate or change it/.test(s), 'upute: oznaka se piše točno [[REZERVACIJA]] i ne prevodi');
+  ok(/stay strictly within the wording of that entry/.test(s) && /always add a short sentence that reception should confirm it/.test(s) && /if you want to bring a pet, contact reception to learn the conditions and any surcharge/.test(s) && /do NOT answer "pets are welcome for an extra fee"/.test(s), 'upute: nepotvrđene stavke strogo po tekstu, uz potvrdu recepcije (primjer s ljubimcem)');
   ok(p('hr').includes(`- Recepcija: ${recepcija}`) && p('en').includes(`- Reception: ${recepcija}`) && p('pl').includes(`- Recepcja: ${recepcija}`) && p('de').includes(`- Reception: ${recepcija}`), 'kontakti u uputama su označeni na jeziku stranice (hr, en, pl; ostalo en)');
 }
 

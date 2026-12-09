@@ -20,6 +20,7 @@ export function sastaviPrompt(predlozak, { znanje, lang, danas }) {
   const o = OZNAKE[jezik(lang)];
   const vrijednosti = {
     DANAS: danas,
+    JEZIK: { hr: 'hr (Croatian)', en: 'en (English)', pl: 'pl (Polish)' }[jezik(lang)],
     TELEFONI: znanje.kontakti.telefoni.map((t) => `- ${o[t.oznaka] ?? t.oznaka}: ${t.broj}`).join('\n'),
     EMAILOVI: znanje.kontakti.emailovi.map((e) => `- ${o[e.oznaka] ?? e.oznaka}: ${e.adresa}`).join('\n'),
     ZNANJE: znanje.blok,
