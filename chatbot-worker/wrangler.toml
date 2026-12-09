@@ -1,0 +1,23 @@
+# Worker „mozga” chatbota Hotela Zagi. Upute: README.md u ovoj mapi.
+# Prije objave izgraditi znanje: npm run chatbot:worker:build (u korijenu repozitorija).
+#
+# ANTHROPIC_API_KEY je ISKLJUČIVO tajna Workera: `wrangler secret put ANTHROPIC_API_KEY`.
+# Nikad ga ne upisivati u ovu ni u bilo koju drugu datoteku. Bez ključa Worker radi offline.
+# Opcionalno: ANTHROPIC_MODEL (zadano claude-haiku-5-5; model bez upisane cijene se ne pokreće).
+
+name = "hotel-zagi-chatbot"
+main = "src/worker.mjs"
+compatibility_date = "2026-11-01"
+
+# Sustavske upute (prompt/system.md) uvoze se kao tekst
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+[vars]
+# Izvori (origin) kojima je dopušteno zvati /api/chat, odvojeni zarezom.
+# NAPOMENA: produkcijski izvor (npr. https://www.zagi.hr) dodaje se pri objavi.
+DOPUSTENI_IZVORI = "https://hotel-zagi-pregled-g01w.pages.dev,http://localhost:4321,http://localhost:4322,http://localhost:4323"
+# Sol za sažetak IP adrese u dnevnom ograničenju (IP se nikad ne sprema). Za produkciju zamijeniti.
+SOL_IP = "razvoj-sol-samo-za-preview"

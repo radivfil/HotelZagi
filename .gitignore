@@ -13,3 +13,5 @@ Thumbs.db
 test-results/
 # Izvorne fotografije klijenta se ne commitaju; u git idu samo optimizirane verzije koje stranica koristi
 brief/slike/originali/
+# Znanje za Worker chatbota gradi se iz src/ (npm run chatbot:worker:build)
+chatbot-worker/generated/
