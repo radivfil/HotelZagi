@@ -8,7 +8,7 @@
     "eyebrow": "Pravne informacije",
     "title": "Izjava o privatnosti"
   },
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "draft": true,
   "sections": [
     {
@@ -76,8 +76,12 @@
       "id": "chatbot",
       "heading": "Virtualni asistent (chatbot)",
       "paragraphs": [
-        "Virtualni asistent daje automatske odgovore iz unaprijed pripremljene baze pitanja i odgovora. Ne koristi umjetnu inteligenciju ni vanjske usluge.",
-        "Odgovor se traži u vašem pregledniku. Pitanja koja upišete ne šaljemo i ne spremamo, a asistent ne postavlja kolačiće. Razgovor nestaje kad napustite ili osvježite stranicu. Molimo vas da u razgovor ne upisujete osobne podatke."
+        "Virtualni asistent daje automatske odgovore iz unaprijed pripremljene baze pitanja i odgovora hotela. Radi na jedan od dva načina: samo u vašem pregledniku ili uz model umjetne inteligencije (AI način, opisan niže).",
+        "Kad asistent radi samo u pregledniku, odgovor se traži u vašem pregledniku. Pitanja koja upišete tada ne šaljemo i ne spremamo. Asistent ni u jednom načinu ne postavlja kolačiće, a razgovor nestaje kad napustite ili osvježite stranicu.",
+        "AI način: poruke se obrađuju preko Anthropic API-ja tvrtke Anthropic PBC iz SAD-a. Šalje se tekst razgovora iz otvorenog prozora (vaša pitanja i dotadašnji odgovori asistenta, najviše 40 poruka), jezik stranice i upute asistentu s javnim podacima hotela. Poruke najprije stižu na poslužitelj hotela (Cloudflare Worker), a odande Anthropicu; Anthropicu ne šaljemo vašu IP adresu, ime ni druge podatke o vama.",
+        "Poslužitelj hotela razgovor ne sprema i ne bilježi. Za dnevno ograničenje broja pitanja najdulje jedan dan čuva samo jednosmjerni sažetak (hash) IP adrese, nikad samu adresu. Anthropic prema svojim pravilima ulazne i izlazne podatke API-ja u pravilu briše u roku od 30 dana, a poruke koje njegovi sigurnosni sustavi označe kao kršenje pravila korištenja može čuvati do 2 godine.",
+        "Molimo vas da u razgovor ne upisujete osobne podatke (ime, broj telefona, e-mail, podatke o zdravlju, brojeve dokumenata ili kartica). Za rezervacije i osobne upite javite se izravno recepciji.",
+        "TODO: pravni pregled – pravna osnova obrade, prijenos podataka u SAD, ugovor o obradi podataka s Anthropicom i rokovi čuvanja."
       ]
     }
   ]

@@ -483,7 +483,7 @@
     "datum_provjere": "2026-12-07",
     "hr": {
       "pitanje": "Mogu li dovesti kućnog ljubimca?",
-      "odgovor": "Ako želite doći s kućnim ljubimcem, javite se unaprijed recepciji (+385 99 234 8086). Ondje ćete saznati uvjete i iznos eventualne doplate.",
+      "odgovor": "Za dolazak s kućnim ljubimcem molimo vas da se prije rezervacije javite recepciji (+385 99 234 8086). Recepcija će vam potvrditi je li boravak s ljubimcem moguć i pod kojim uvjetima.",
       "kljucne_rijeci": [
         "pas",
         "psa",
@@ -499,7 +499,7 @@
     },
     "en": {
       "pitanje": "Can I bring a pet?",
-      "odgovor": "If you would like to come with a pet, please contact reception in advance (+385 99 234 8086). They will tell you the conditions and the amount of any surcharge.",
+      "odgovor": "If you would like to come with a pet, please contact reception before booking (+385 99 234 8086). Reception will confirm whether a stay with a pet is possible and under what conditions.",
       "kljucne_rijeci": [
         "pet",
         "pets",
@@ -514,7 +514,7 @@
     },
     "pl": {
       "pitanje": "Czy mogę przyjechać ze zwierzęciem?",
-      "odgovor": "Jeśli chcą Państwo przyjechać ze zwierzęciem, prosimy o wcześniejszy kontakt z recepcją (+385 99 234 8086). Tam uzyskają Państwo informacje o warunkach i wysokości ewentualnej dopłaty.",
+      "odgovor": "Jeśli chcą Państwo przyjechać ze zwierzęciem, prosimy przed rezerwacją skontaktować się z recepcją (+385 99 234 8086). Recepcja potwierdzi, czy pobyt ze zwierzęciem jest możliwy i na jakich warunkach.",
       "kljucne_rijeci": [
         "pies",
         "psa",

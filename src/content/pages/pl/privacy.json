@@ -8,7 +8,7 @@
     "eyebrow": "Informacje prawne",
     "title": "Polityka prywatności"
   },
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "draft": true,
   "sections": [
     {
@@ -76,8 +76,12 @@
       "id": "chatbot",
       "heading": "Wirtualny asystent (chatbot)",
       "paragraphs": [
-        "Wirtualny asystent udziela automatycznych odpowiedzi z przygotowanej bazy pytań i odpowiedzi. Nie korzysta ze sztucznej inteligencji ani z usług zewnętrznych.",
-        "Odpowiedź jest wyszukiwana w Twojej przeglądarce. Wpisanych pytań nie wysyłamy ani nie zapisujemy, a asystent nie używa plików cookie. Rozmowa znika po opuszczeniu lub odświeżeniu strony. Prosimy nie podawać na czacie danych osobowych."
+        "Wirtualny asystent udziela automatycznych odpowiedzi z przygotowanej przez hotel bazy pytań i odpowiedzi. Działa na jeden z dwóch sposobów: wyłącznie w Twojej przeglądarce albo z użyciem modelu sztucznej inteligencji (tryb AI, opisany niżej).",
+        "Gdy asystent działa wyłącznie w przeglądarce, odpowiedź jest wyszukiwana w Twojej przeglądarce. Wpisanych pytań wtedy nie wysyłamy ani nie zapisujemy. W żadnym trybie asystent nie używa plików cookie, a rozmowa znika po opuszczeniu lub odświeżeniu strony.",
+        "Tryb AI: wiadomości są przetwarzane przez Anthropic API firmy Anthropic PBC z USA. Wysyłany jest tekst rozmowy z otwartego okna (Twoje pytania i wcześniejsze odpowiedzi asystenta, najwyżej 40 wiadomości), język strony oraz instrukcje dla asystenta z publicznymi informacjami o hotelu. Wiadomości trafiają najpierw na serwer hotelu (Cloudflare Worker), a stamtąd do Anthropic; nie przekazujemy Anthropic Twojego adresu IP, imienia ani innych danych o Tobie.",
+        "Serwer hotelu nie zapisuje ani nie rejestruje rozmowy. Na potrzeby dziennego limitu liczby pytań przechowuje najwyżej przez jeden dzień wyłącznie jednokierunkowy skrót (hash) adresu IP, nigdy sam adres. Zgodnie ze swoimi zasadami Anthropic co do zasady usuwa dane wejściowe i wyjściowe API w ciągu 30 dni, a wiadomości oznaczone przez jego systemy bezpieczeństwa jako naruszające zasady korzystania może przechowywać do 2 lat.",
+        "Prosimy nie podawać na czacie danych osobowych (imienia i nazwiska, numeru telefonu, adresu e-mail, informacji o zdrowiu, numerów dokumentów ani kart). W sprawie rezerwacji i spraw osobistych prosimy kontaktować się bezpośrednio z recepcją.",
+        "TODO: przegląd prawny – podstawa prawna, przekazywanie danych do USA, umowa powierzenia przetwarzania danych z Anthropic i okresy przechowywania."
       ]
     }
   ]
