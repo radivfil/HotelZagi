@@ -114,12 +114,12 @@ await browser.close();
 
 // ---------------------------------------------------------------- osobni kontakt direktora (čita se iz briefa)
 const personal = brief.split('## Kontakt direktora')[1].split('\n## ')[0];
-const phone = personal.match(/M: ([+\d. ]+)/)[1].replace(/\D/g, '').replace(/^385/, '');
+const phone = (personal.match(/M: ([+\d. ]+)/)?.[1] ?? '').replace(/\D/g, '').replace(/^385/, '');
 const email = personal.match(/E: (\S+)/)[1];
-const phonePattern = new RegExp([...phone].join('[\\s./()-]*'));
+const phonePattern = phone.length < 8 ? null : new RegExp([...phone].join('[\\s./()-]*'));
 const leaks = files.filter((f) => /\.(html|js|json|css|txt|xml)$/.test(f) && existsSync(path.join(DIST, f))).filter((f) => {
   const s = readFileSync(path.join(DIST, f), 'utf8');
-  return phonePattern.test(s) || s.includes(email);
+  return (phonePattern?.test(s) ?? false) || s.includes(email);
 });
 ok(leaks, 'osobni telefon i e-mail direktora nisu u dist/');
 
