@@ -703,6 +703,17 @@ Otvorene točke:
 5. Cijene modela u `chatbot-worker/src/app.mjs` provjeriti prije objave; model bez cijene se ne pokreće.
 6. Prvi stvarni razgovori: provjeriti ton, jezik i da model ne izmišlja (osobito poljski) te znanje nakon svake izmjene baze ponovno izgraditi i objaviti.
 
+### Privatnost za AI način i ublažen odgovor o ljubimcima
+
+Datum: 10. 12. 2026.
+
+- **Privatnost (HR, EN, PL), odjeljak `#chatbot`:** dopunjen za AI način. Poruke se obrađuju preko Anthropic API-ja (Anthropic PBC, SAD). Šalje se tekst razgovora iz otvorenog prozora (najviše 40 poruka), jezik stranice i upute s javnim podacima hotela. IP adresa se Anthropicu ne šalje. Worker razgovor ne sprema; za dnevno ograničenje najdulje dan čuva samo hash IP adrese. Anthropic prema svojim pravilima podatke API-ja u pravilu briše u roku od 30 dana, a označene kao kršenje pravila može čuvati do 2 godine. Uz to je molba da se ne unose osobni podaci i oznaka „TODO: pravni pregled”. Prva dva odlomka više ne tvrde da asistent ne koristi AI: opisuju oba načina rada. EN i PL čekaju jezični pregled.
+- **Kućni ljubimci (q010, HR/EN/PL):** odgovor više ne spominje doplatu ni uvjete. Gost se prije rezervacije javlja recepciji, koja potvrđuje je li boravak s ljubimcem moguć. EN i PL ostaju „treba pregled”. U promptu Workera (`prompt/system.md`) dodano je pravilo da bot o ljubimcima ne tvrdi ništa (ni „dobrodošli”, ni doplatu), čak ni kad to piše u tekstu weba; `test:chatbot-worker` to provjerava.
+- `q010` se sada razlikuje od `brief/chatbot.xlsx`. `npm run chatbot:import -- --update` bi vratio stari tekst, pa Excel treba uskladiti prije sljedećeg uvoza.
+- Nesklad: traka praktičnih informacija na stranici (`src/content/settings/{hr,en,pl}/site.json`, „Kućni ljubimci – Dobrodošli uz doplatu”) i dalje tvrdi da su ljubimci dobrodošli uz doplatu. Taj tekst nije mijenjan (vidi „Prijedlozi”).
+
+Provjere: `npm run check` bez grešaka, CI build, `npm test` (svih 11 skripti, 374 provjere; Worker 61/61).
+
 ## Čeka vlasnika / hotel
 
 - Fotografija u najavi O nama na naslovnici: ZD-4 ili z-74, z-76, z-101 (bira vlasnik).
@@ -730,6 +741,7 @@ Otvorene točke:
 
 ## Prijedlozi (ne raditi bez odobrenja)
 
+- Uskladiti stavku „Kućni ljubimci” u traci praktičnih informacija (`settings/{hr,en,pl}/site.json`) s ublaženim odgovorom chatbota dok hotel ne potvrdi uvjete, npr. „Javite se recepciji prije rezervacije”.
 - Pokretati chatbot tek kad preglednik miruje, da manje opterećuje učitavanje na mobitelu.
 - Dodati nove testove (`booking`, `admin`, `chatbot`, `seo`, `legal`) u `.github/workflows/deploy.yml`.
 - `test:hero`, `test:paths` i `test:dashes` trebali bi, kao noviji testovi, prvo provjeriti vraća li poslužitelj 200; `test:dashes` sada prolazi i na 404 stranicama.

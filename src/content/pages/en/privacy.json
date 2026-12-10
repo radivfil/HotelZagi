@@ -8,7 +8,7 @@
     "eyebrow": "Legal",
     "title": "Privacy policy"
   },
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "draft": true,
   "sections": [
     {
@@ -76,8 +76,12 @@
       "id": "chatbot",
       "heading": "Virtual assistant (chatbot)",
       "paragraphs": [
-        "The virtual assistant gives automatic answers from a prepared set of questions and answers. It does not use artificial intelligence or external services.",
-        "The answer is looked up in your browser. We do not send or store the questions you type, and the assistant does not set cookies. The conversation disappears when you leave or refresh the page. Please do not enter personal data in the chat."
+        "The virtual assistant gives automatic answers from the hotel's prepared set of questions and answers. It works in one of two ways: only in your browser, or with an artificial intelligence model (AI mode, described below).",
+        "When the assistant works only in your browser, the answer is looked up in your browser. We then do not send or store the questions you type. In neither mode does the assistant set cookies, and the conversation disappears when you leave or refresh the page.",
+        "AI mode: messages are processed via the Anthropic API of Anthropic PBC, USA. What is sent is the text of the conversation in the open window (your questions and the assistant's previous answers, at most 40 messages), the page language and the assistant's instructions with the hotel's public information. Messages first reach the hotel's server (Cloudflare Worker) and from there Anthropic; we do not send your IP address, name or other data about you to Anthropic.",
+        "The hotel's server does not store or log the conversation. For the daily limit on the number of questions it keeps, for at most one day, only a one-way hash of the IP address, never the address itself. Under its policies, Anthropic generally deletes API inputs and outputs within 30 days, and may keep messages flagged by its safety systems as violating its usage policy for up to 2 years.",
+        "Please do not enter personal data in the chat (name, phone number, e-mail, health information, document or card numbers). For bookings and personal enquiries, please contact reception directly.",
+        "TODO: legal review – legal basis, transfer of data to the USA, data processing agreement with Anthropic and retention periods."
       ]
     }
   ]
