@@ -1,8 +1,12 @@
-STATUS: SVE GOTOVO
-
 # PROGRESS – finalizacija weba Hotela Zagi
 
-Zadaci Z1–Z9 su izvršeni, ali stranica još nije spremna za javnu objavu. Što nedostaje piše u sažetku na kraju odjeljka Z9 i u „Čeka vlasnika / hotel”.
+Zadaci Z1–Z9 su gotovi, ali stranica čeka podatke hotela i još nije spremna za javnu objavu. Što nedostaje piše u sažetku na kraju odjeljka Z9 i u „Čeka vlasnika / hotel”.
+
+**Stanje 10. 12. 2026.**
+
+- Repozitorij je na GitHubu (radivfil/HotelZagi). Grane `finalizacija`, `finalizacija-2`, `pregled-1`, `pregled-panel` i `chatbot-mozak` te tag `demo-v1` postoje na originu. Ništa nije spojeno u `main`.
+- Direktorov privatni broj uklonjen je iz cijele povijesti gita 10. 12. 2026. (zamijenjen s `[UKLONJENO]`). Ta je stavka riješena.
+- Worker `hotel-zagi-chatbot` objavljen je na https://hotel-zagi-chatbot.lotastudio.workers.dev/api/chat sa zasebnim Anthropic ključem i povezan s pregledom https://hotel-zagi-pregled-g01w.pages.dev/. Test s 25 pitanja na HR, EN i PL je prošao.
 
 Ovdje se vodi evidencija po zadacima Z1–Z9: što je napravljeno (uz commit), što nije, što je blokirano i što čeka vlasnika.
 
@@ -13,7 +17,7 @@ Datum: 7. 12. 2026.
 - Radna grana je `finalizacija`, otvorena od `main` na commitu `677448e`.
 - Annotated tag `demo-v1` postoji na `677448e`. To je sigurna točka za povratak (stanje prije finalizacije).
 - Radni direktorij bio je čist.
-- Ništa nije poslano na GitHub: grana `finalizacija` i tag `demo-v1` postoje samo lokalno.
+- Ništa nije poslano na GitHub: grana `finalizacija` i tag `demo-v1` postoje samo lokalno. (Stanje 10. 12. 2026.: obje su na originu.)
 
 ## Kako provjeravamo
 
@@ -54,7 +58,7 @@ Stiglo 7. 12. 2026.:
 - `brief/slike/originali/zagorje/`: četiri fotografije za „Zagorje oko nas” iz maila direktora.
 - `brief/slike/originali/`: 173 izvorne fotografije klijenta (oko 159 MB). Mapa je u `.gitignore` i postoji samo lokalno; u git idu samo optimizirane verzije koje stranica koristi.
 
-> `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita.
+> Riješeno 10. 12. 2026.: osobni broj mobitela direktora uklonjen je iz `brief/` i iz cijele povijesti gita, a repozitorij je na GitHubu.
 
 Još čeka:
 
@@ -475,6 +479,8 @@ Baza i stranica se ne slažu u ovome (ništa nije mijenjano):
 
 ### Faza 2 (AI model) – nije rađena
 
+(Stanje 10. 12. 2026.: AI način napravljen je u odjeljku „Chatbot mozak” i radi na pregledu.)
+
 Trebalo bi:
 
 - poslužiteljski proxy, jer statična stranica ne može sakriti ključ
@@ -620,7 +626,7 @@ Lighthouse za mobitel, lokalno:
 - Safari i stvarni mobiteli nisu isprobani; iPhone i Android su emulirani u Chromiumu.
 - Admin panel radi samo lokalno; hotel mu ne može pristupiti preko interneta.
 - Obrasci nisu povezani s uslugom za slanje, nego otvaraju e-mail.
-- Vijesti, strojni prijevod i AI chatbot (faza 2) nisu rađeni jer traže odobrenje vlasnika.
+- Vijesti, strojni prijevod i AI chatbot (faza 2) nisu rađeni jer traže odobrenje vlasnika. (AI chatbot je u međuvremenu napravljen, vidi „Chatbot mozak”.)
 - CI pokreće samo četiri starija testa. `.github/` se nije smio mijenjati, pa pet novih zasad treba pokretati ručno.
 
 **Čeka hotel ili vlasnika** (cijeli popis je u sljedećem odjeljku)
@@ -632,7 +638,7 @@ Lighthouse za mobitel, lokalno:
 - WebBooking: adresa, parametri i podrška za poljski.
 - Pravne stranice: podaci iz sudskog registra i pregled pravnika.
 
-**Prije pusha:** vlasnik mora odlučiti što s osobnim brojem direktora u `brief/`, jer je u povijesti gita. Ništa nije spojeno u `main` ni poslano na GitHub. Za pregled: `git diff main..finalizacija-2`.
+**GitHub:** osobni broj direktora uklonjen je iz cijele povijesti 10. 12. 2026. i grane su na originu. Ništa nije spojeno u `main`. Za pregled: `git diff main..finalizacija-2`.
 
 **Prije javne objave:** ukloniti sve vidljive TODO oznake (Smještaj, Impressum, Privatnost, Kolačići) i oznake predloška, pa tek onda isključiti `DEMO_MODE`.
 
@@ -680,17 +686,17 @@ Datum: 9. 12. 2026. Grana: `chatbot-mozak`.
 
 Dodan zaseban Cloudflare Worker `chatbot-worker/` (Anthropic Messages API, `claude-haiku-5-5`, effort low, 800 izlaznih tokena, cache sustavskih uputa), graditelj znanja `npm run chatbot:worker:build` (baza bez stavki koje čekaju hotel, nepotvrđene označene, javni tekst weba na hrvatskom, službeni kontakti; build pada na cijenu, neslužbeni kontakt ili osobni kontakt direktora) i test `npm run test:chatbot-worker` (bez mreže, dodan u `npm test`). Prozorčić s `PUBLIC_CHATBOT_API_URL` (puni URL endpointa, npr. `…workers.dev/api/chat`) šalje razgovor Workeru i pokazuje „asistent piše”; uz `{ offline: true }` ili bilo kakvu grešku odgovara lokalna baza kao prije. Prazna varijabla (zadano) = ponašanje točno kao prije, bez mrežnog poziva. Upute: `chatbot-worker/README.md`.
 
-- **Iz koda ništa nije objavljeno**: nema `wrangler deploy`, Workera, domene ni ključa. Objava, domena i ključ su Filipova odluka.
+- **Objava:** Filip je objavio Worker `hotel-zagi-chatbot` na https://hotel-zagi-chatbot.lotastudio.workers.dev/api/chat sa zasebnim Anthropic ključem i povezao ga s pregledom https://hotel-zagi-pregled-g01w.pages.dev/. Test s 25 pitanja na HR, EN i PL je prošao.
 - **Anthropic ključ je isključivo tajna Workera** (`wrangler secret put ANTHROPIC_API_KEY`), nikad u datoteci ili u `.env`.
 - **Privatnost:** odjeljak o virtualnom asistentu na stranici Privatnost (`#chatbot`) treba dopuniti za AI način (poruke idu poslužitelju hotela i Anthropicu) i dati na pravni pregled **prije nego što se AI način javno uključi**. Pravne stranice nisu mijenjane; napomena ispod prozora već ima AI inačicu teksta (HR/EN/PL, EN i PL čekaju jezični pregled).
 
 Popravak nakon testa uživo: Worker uklanja svaku oznaku `[[…]]` (i prevedenu, npr. `[[REZERWACJA]]`), a rezervacijska uključuje gumb. Upute modelu nose jezik stranice (`Website language: hr`), traže odgovor na jeziku zadnje poruke gosta (i za pravila o rezervaciji, cijenama i nepoznatom) bez promjene jezika usred razgovora, oznaku točno kao `[[REZERVACIJA]]` te nepotvrđene stavke strogo po tekstu uz potvrdu recepcije (primjer s kućnim ljubimcem). `test:chatbot-worker` 60/60.
 
-Provjere: `npm run check` bez grešaka, `test:chatbot` 107/107 (uz posluženi dist/), `test:chatbot-worker` 50/50, build sa `SITE_URL=https://hotel-zagi-pregled-g01w.pages.dev BASE_PATH='' DEMO_MODE=true` prolazi. Stvaran poziv Anthropica nije isproban (bez mreže i ključa).
+Provjere: `npm run check` bez grešaka, `test:chatbot` 107/107 (uz posluženi dist/), `test:chatbot-worker` 50/50, build sa `SITE_URL=https://hotel-zagi-pregled-g01w.pages.dev BASE_PATH='' DEMO_MODE=true` prolazi. Stvaran poziv Anthropica isproban je nakon objave (test s 25 pitanja, vidi gore).
 
 Otvorene točke:
 
-1. Objava Workera, ključ, workers.dev poddomena i postavljanje `PUBLIC_CHATBOT_API_URL` u buildu pregleda (Filip).
+1. ~~Objava Workera, ključ, workers.dev poddomena i postavljanje `PUBLIC_CHATBOT_API_URL` u buildu pregleda (Filip).~~ Riješeno.
 2. Produkcijski izvor (npr. `https://www.zagi.hr`) dodati u `DOPUSTENI_IZVORI` i zamijeniti `SOL_IP` pri objavi.
 3. Dopuna i pravni pregled odjeljka Privatnost o virtualnom asistentu (vidi gore).
 4. Ograničenja (dnevno, mjesečni trošak) su u memoriji izolata, dakle meka; za strože brojanje trebao bi KV ili Durable Object.
@@ -699,7 +705,6 @@ Otvorene točke:
 
 ## Čeka vlasnika / hotel
 
-- **Prije pusha:** `brief/email-klijent-2026-11-09.md` (i `brief/podaci-tvrtke.md`) sadrži osobni broj mobitela direktora. Prije bilo kakvog pusha na GitHub (repozitorij radivfil/HotelZagi) potrebna je odluka vlasnika (Filip): ostaviti, ukloniti ili izdvojiti iz gita. Datoteke su već u lokalnim commitovima, pa bi uklanjanje samo novim commitom ostavilo broj u povijesti.
 - Fotografija u najavi O nama na naslovnici: ZD-4 ili z-74, z-76, z-101 (bira vlasnik).
 - Pregled poljskog prijevoda (izvorni govornik).
 - Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
