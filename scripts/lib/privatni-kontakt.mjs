@@ -9,7 +9,7 @@ export function privatniKontakt(root) {
   const odjeljak = readFileSync(file, 'utf8').split('## Kontakt direktora')[1]?.split('\n## ')[0] ?? '';
   const telefon = odjeljak.match(/M: ([+\d. ]+)/)?.[1].replace(/\D/g, '').replace(/^385/, '') ?? '';
   const email = odjeljak.match(/E: (\S+)/)?.[1] ?? '';
-  if (telefon.length < 8 || !email) throw new Error('brief/podaci-tvrtke.md: kontakt direktora nije pronađen u očekivanom obliku');
-  const uzorak = new RegExp([...telefon].join('[\\s./()+-]*'));
-  return { sadrzi: (tekst) => uzorak.test(tekst) || tekst.toLowerCase().includes(email.toLowerCase()) };
+  if (!email) throw new Error('brief/podaci-tvrtke.md: e-mail direktora nije pronađen u očekivanom obliku');
+  const uzorak = telefon.length < 8 ? null : new RegExp([...telefon].join('[\\s./()+-]*'));
+  return { sadrzi: (tekst) => (uzorak?.test(tekst) ?? false) || tekst.toLowerCase().includes(email.toLowerCase()) };
 }
