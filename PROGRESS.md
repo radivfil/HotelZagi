@@ -728,6 +728,13 @@ Otvorene točke:
 - Potvrda direktora prije bilo kakve objave njegova osobnog kontakta.
 - `tekstovi.md` i `webbooking.md`.
 
+## Usklađivanje kućnih ljubimaca (10. 12. 2026.)
+
+- Traka praktičnih informacija više ne kaže „Dobrodošli uz doplatu”. Na sva tri jezika piše da se gost prije rezervacije javi recepciji za uvjete i eventualnu doplatu (`src/content/settings/{hr,en,pl}/site.json`), isto kao odgovor chatbota q010. Usklađen je i opis u `docs/CHATBOT-PLAN.md`.
+- `brief/chatbot.xlsx` (q010) već je imao isti tekst kao baza: `npm run chatbot:import -- --update` ne mijenja ništa (0 promijenjenih), pa Excel nije diran.
+- Uvjeti i iznos doplate i dalje čekaju potvrdu hotela (q010, TODO.md).
+- check 0 grešaka, build prošao, `npm test` prolazi.
+
 ## Prijedlozi (ne raditi bez odobrenja)
 
 - Pokretati chatbot tek kad preglednik miruje, da manje opterećuje učitavanje na mobitelu.

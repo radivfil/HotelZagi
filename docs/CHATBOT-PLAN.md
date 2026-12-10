@@ -35,7 +35,7 @@ Prilagodba konkretnom pružatelju radi se samo u funkciji `load()` u `ChatWidget
 - **Restoran:** ponuda, zagorski specijaliteti, nedjeljni švedski stol (rezervacija stola; bez cijena), proslave, catering.
 - **Wellness:** sadržaji (saune, whirlpool, relax zona), radno vrijeme, paketi, rezervacija termina.
 - **Kongresna dvorana:** kapacitet (60 + 30), oprema, rasporedi, upit.
-- **Praktično:** besplatan parking (i autobusi), EV punionica, doručak, kućni ljubimci uz doplatu, bike friendly, udaljenost od Zagreba i A2, upute za dolazak.
+- **Praktično:** besplatan parking (i autobusi), EV punionica, doručak, kućni ljubimci (uvjeti i eventualna doplata uz prethodni upit recepciji), bike friendly, udaljenost od Zagreba i A2, upute za dolazak.
 - **Kontakt:** telefoni, e-mail, adresa, poveznica na kartu.
 
 Preporuka: bot se hrani izvozom JSON sadržaja pri svakom buildu (npr. `dist/chatbot-knowledge.json`), pa je uvijek usklađen s webom.
