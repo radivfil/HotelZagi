@@ -49,7 +49,7 @@ Gdje se koristi: chatbot (q038, q039 nemaju odgovor, pa bot gosta upućuje na re
 ## B. Restoran
 
 **B1. Broj mjesta u restoranu – nesklad**
-Na stranici Restoran piše **150 mjesta** u restoranu (podatak iz brošure iz 2019.). U bazi znanja chatbota, koju smo dobili od hotela, stoji **220 mjesta** sa statusom „Potvrđeno” (izvor: stara stranica zagi.hr, O nama). Stara stranica zagi.hr na stranici Restoran navodi i „dvije dvorane za 90 osoba i dvije terase za 40 osoba”.
+Na stranici Restoran piše **150 mjesta** u restoranu (podatak iz brošure iz 2019.). U bazi znanja chatbota stoji **220 mjesta** (podatak sa stare stranice zagi.hr, O nama). Stara stranica zagi.hr na stranici Restoran navodi i „dvije dvorane za 90 osoba i dvije terase za 40 osoba”.
 Trebamo: koliko mjesta restoran stvarno ima, i po mogućnosti koliko stane u svaku dvoranu i na terase.
 Gdje se koristi: stranica Restoran (brojke ispod naslova: „150 mjesta u restoranu”, „2 + 2 dvorane i terase”) i chatbot (odgovor q022 „à la carte restoran s 220 mjesta”). Nakon vašeg odgovora uskladit ćemo oba mjesta.
 
@@ -124,9 +124,13 @@ Gdje se koristi: svi gumbi „Rezerviraj”.
 
 ## E. Chatbot – baza znanja
 
-Chatbot odgovara samo iz baze znanja koju smo dobili od hotela. Odgovore iz dijelova A–C upisat ćemo u bazu čim stignu. Ovdje su stavke koje treba potvrditi, a nisu već navedene gore.
+Chatbot odgovara samo iz svoje baze znanja. Bazu smo sastavili mi, iz podataka sa stare stranice zagi.hr, brošura i vašeg maila; hotel je još nije pregledao. Zato vas molimo da potvrdite ili ispravite odgovore, i one koji su na popisu niže i one koji se već smatraju točnima. Odgovore iz dijelova A–C upisat ćemo u bazu čim stignu.
 
-**E1. Odgovori sa statusom „Potvrditi s hotelom”**
+**E0. Pregled cijele baze znanja**
+Trebamo: da netko iz hotela pročita sva pitanja i odgovore chatbota (41 stavka) i potvrdi da su točni. Popis možemo poslati kao tablicu.
+Gdje se koristi: chatbot na svim stranicama (HR, EN, PL).
+
+**E1. Odgovori u kojima su izvori neusklađeni ili nepotpuni**
 Bot ih već koristi, ali oprezno i uz uputu na recepciju. Trebamo potvrdu ili ispravak za:
 
 | Stavka | Što treba potvrditi | Vidi |
@@ -150,7 +154,7 @@ Jelovnik, radno vrijeme recepcije, otkazivanje, plaćanje, dječji krevetić, pr
 - Mjesta u restoranu: baza 220, stranica 150 (vidi B1).
 - Punionica: stranica je navodi, a baza traži potvrdu (A7).
 - Broj soba i kapacitet dvorane: stranica 60 i 60, baza „58 do 60” i „55 do 60” (A5, C3).
-- Bazeni: baza (q021, „Potvrđeno”) kaže da wellness paket sa smještajem uključuje neograničeno korištenje bazena u obližnjim toplicama, a opis paketa na stranici Smještaj to ne navodi. Trebamo potvrdu vrijedi li to i treba li dodati u opis paketa.
+- Bazeni: baza (q021) kaže da wellness paket sa smještajem uključuje neograničeno korištenje bazena u obližnjim toplicama, a opis paketa na stranici Smještaj to ne navodi. Trebamo potvrdu vrijedi li to i treba li dodati u opis paketa.
 
 Gdje se koristi: chatbot na svim stranicama (HR, EN, PL) i podaci za Google.
 
