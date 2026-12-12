@@ -8,7 +8,7 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 | Podatak | Brošura | zagi.hr | Brief | Na webu |
 |---|---|---|---|---|
 | Broj soba | 60 soba / 150 kreveta | 60 (Smještaj), **58** (O nama), **55** (Kongresna dvorana) | 58–60 | **60** |
-| Kapacitet restorana | **150 osoba** | **220** mjesta (O nama); „dvije dvorane za 90 osoba i dvije terase za 40 osoba” (Restoran) | ~220 | **150**, „2 dvorane + 2 terase” |
+| Kapacitet restorana | **150 osoba** (gazda 12. 12. 2026.: 150 + 70 = **220**, na webu 220) | **220** mjesta (O nama); „dvije dvorane za 90 osoba i dvije terase za 40 osoba” (Restoran) | ~220 | **150**, „2 dvorane + 2 terase” |
 | Kongresna dvorana | **60** + manja dvorana **30** | 60 (O nama), **55** (Kongresna dvorana) | ~60 | **60 + 30** |
 | Udaljenost od Zagreba | – | **30 km / 30 min** (O nama), **35 km** (Kongresna) | 30 km / 30 min | **30 km / 30 min** |
 | Mob. 099 228 3919 | wellness brošura: „Recepcija” | „restoran” | – | neutralno „Mobitel” |

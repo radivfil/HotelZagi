@@ -714,9 +714,36 @@ Datum: 10. 12. 2026.
 
 Provjere: `npm run check` bez grešaka, CI build, `npm test` (svih 11 skripti, 374 provjere; Worker 61/61).
 
+## Izmjene gazde s pregleda na mobitelu (12. 12. 2026.)
+
+Grana `izmjene-gazda-prosinac`, otvorena od `chatbot-mozak` (`066a622`). Gazda je bilješke pisao na snimkama zaslona starog pregleda (`main` / `demo-v1`), pa je dio njih već bio riješen.
+
+| Bilješka | Stanje |
+| --- | --- |
+| Hero slider 3–4 s | već riješeno (Z3a, 3,5 s) |
+| Maknuti cijenu noćenja iz svih soba | već riješeno (Z3c) |
+| Crno-bijela slika Zagija iz 1986. | **napravljeno**: najava „Od 1986. · Mjesto na koje se vraća” na naslovnici (HR, EN, PL) |
+| Restoran 150 + 70 mjesta, ukupno 220 | **napravljeno**: brojka na stranici Restoran je 220 (HR, EN, PL); chatbot je već imao 220 |
+| 3–4 recenzije gostiju uz Google ocjenu | čeka: Google i Booking nisu dostupni iz cloud sesije, a recenzije se ne izmišljaju |
+| Klijenti kongresne dvorane na dnu stranice | čeka: popis tvrtki i dopuštenje (rješava se s klijentima kasnije) |
+
+Detalji:
+
+- Crno-bijela fotografija (stari restoran Zagi, 800 × 557 px, poslao Filip) spremljena je kao `public/uploads/hotel/restoran-zagi-1986.jpg` (siva, bez metapodataka). Na naslovnici zamjenjuje ZD-4. **ZD-4 ostaje na stranici O nama** (glavna slika i slika za dijeljenje), kako traži mail od 9. 11. 2026.
+- Blok na naslovnici rezao je sliku na uspravni format 4:5, pa se okrugli natpis „Restaurant Zagi” nije vidio. Za tu najavu omjer je sada 10:7 (`HomePage.astro`); ostali blokovi tekst + slika nisu mijenjani.
+- Opis slike (alt) kaže da je fotografija iz 1986., kako je napisao gazda. EN i PL opise treba pregledati.
+- Raspodjela 150 + 70 (npr. restoran i terase) nije navedena na stranici jer nije potvrđeno na što se 70 odnosi. Brojka „2 + 2 dvorane i terase” ostala je.
+- Provjere: `npm run check` 0 grešaka, CI build (36 stranica + 404), `npm test` 374 provjere prolaze.
+
+Pitanja:
+
+- Recenzije: Filip šalje 3–4 odabrane Google recenzije (snimka zaslona ili tekst, ime kako je na Googleu). Prijedlog: prikazati ime i inicijal prezimena, ocjenu i mjesec, uz poveznicu na sve recenzije; EN i PL prijevod s oznakom „prevedeno”.
+- Odnosi li se 70 mjesta na terase? Ako da, ispod brojke 220 može pisati „150 u restoranu + 70 na terasama”.
+
 ## Čeka vlasnika / hotel
 
-- Fotografija u najavi O nama na naslovnici: ZD-4 ili z-74, z-76, z-101 (bira vlasnik).
+- Fotografija u najavi O nama na naslovnici: riješeno 12. 12. 2026., crno-bijela fotografija iz 1986.
+- 3–4 recenzije gostiju s Googlea (tekst šalje Filip) i popis klijenata kongresne dvorane.
 - Pregled poljskog prijevoda (izvorni govornik).
 - Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
 - WebBooking (`brief/webbooking.md`): potvrda adrese, hotelId-a i parametara, podrška za poljski, poveznica ili widget te adresa rezervacija nakon zamjene weba zagi.hr (vidi Z4).
