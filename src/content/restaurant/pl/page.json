@@ -91,7 +91,7 @@
     "Zupa zagorska i zupa dyniowa",
     "Indyczka lub kaczka z mlincami",
     "Gotowana golonka (buncek)",
-    "Kiełbasy pečenica i krvavica",
+    "Kiełbasy pečenice i krvavice",
     "Wypieki bučnica i zlevanka",
     "Strucla orzechowa i strucla makowa",
     "Zagorskie štrukli – gotowane lub zapiekane"
@@ -124,19 +124,19 @@
     "gallery": [
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
-        "alt": "Długi stół dla grup w sali restauracji z obrazami na ścianie"
+        "alt": "Sala restauracji przygotowana dla grupy"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
-        "alt": "Długi stół dla grup z krzesłami w paski, widok z boku"
+        "alt": "Długi stół dla większego towarzystwa"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
-        "alt": "Długi stół dla grup i bufet w głębi sali"
+        "alt": "Długi stół nakryty na przyjazd grupy"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
-        "alt": "Talerze, kieliszki i złożone serwetki na długim stole dla grup"
+        "alt": "Nakryty stół gotowy na przyjęcie gości"
       }
     ]
   },

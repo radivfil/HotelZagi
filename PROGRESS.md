@@ -830,4 +830,6 @@ Grana `slike-po-mailu-gazde`; stanje prije izmjena je na grani `sigurnosna-kopij
 - Klik na sliku u nizu otvara je preko cijelog zaslona (`PhotoStrip.astro`).
 - Dodatne fotografije zasad se ne mogu mijenjati u admin panelu.
 - Poljski i engleski naslov niza treba pregledati s ostalim prijevodima.
-- Čeka hotel: popis slika po sobama (tri tipa soba nemaju sliku) te „Pečenica i krvavica” ili množina.
+- Čeka hotel: popis slika po sobama (tri tipa soba nemaju sliku).
+- Opisi fotografija restorana, grupa i švedskog stola skraćeni su i uljepšani (vide se ispod otvorene slike), na HR, EN i PL.
+- „Pečenica i krvavica” je sada „Pečenice i krvavice” (mail od 9. 11.). Iz maila čeka samo popis slika po sobama, koji šalje hotel.

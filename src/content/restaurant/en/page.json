@@ -91,7 +91,7 @@
     "Zagorje soup and pumpkin soup",
     "Turkey or duck with mlinci",
     "Boiled pork knuckle (buncek)",
-    "Pečenica and krvavica sausages",
+    "Pečenice and krvavice sausages",
     "Bučnica and zlevanka pastries",
     "Walnut and poppy seed rolls",
     "Zagorje štrukli – boiled or baked"
@@ -124,19 +124,19 @@
     "gallery": [
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
-        "alt": "Long group table in the dining room with paintings on the wall"
+        "alt": "Restaurant hall set for a group"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
-        "alt": "Long group table with striped chairs, seen from the side"
+        "alt": "Long table for larger parties"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
-        "alt": "Long group table and a serving counter at the end of the dining room"
+        "alt": "Long table laid for a group visit"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
-        "alt": "Plates, glasses and folded napkins on a long group table"
+        "alt": "Table laid and ready for guests"
       }
     ]
   },

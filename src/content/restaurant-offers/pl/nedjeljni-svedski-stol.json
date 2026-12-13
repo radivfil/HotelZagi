@@ -16,15 +16,15 @@
   "gallery": [
     {
       "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
-      "alt": "Ciepłe dania na szwedzkim stole: panierowane i pieczone mięso, ryż i warzywa"
+      "alt": "Ciepłe dania na szwedzkim stole"
     },
     {
       "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
-      "alt": "Szwedzki stół z czerwonym garnkiem, pieczoną papryką, młodą cebulą i pomidorami"
+      "alt": "Ciepłe dania, dodatki i świeże warzywa na szwedzkim stole"
     },
     {
       "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
-      "alt": "Szwedzki stół z wędlinami na drewnianej desce i dwoma czerwonymi garnkami"
+      "alt": "Szwedzki stół z wędlinami i domowymi daniami"
     }
   ],
   "schedule": {

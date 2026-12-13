@@ -91,7 +91,7 @@
     "Zagorska juha i juha od buče",
     "Purica ili patka s mlincima",
     "Kuhani buncek",
-    "Pečenica i krvavica",
+    "Pečenice i krvavice",
     "Bučnica i zlevanka",
     "Orahnjača i makovnjača",
     "Zagorski štrukli – kuhani ili zapečeni"
@@ -124,19 +124,19 @@
     "gallery": [
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
-        "alt": "Dugi stol za grupe u dvorani restorana sa slikama na zidu"
+        "alt": "Dvorana restorana postavljena za grupu"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
-        "alt": "Dugi stol za grupe s prugastim stolicama, pogled sa strane"
+        "alt": "Dugi stol za veća društva"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
-        "alt": "Dugi stol za grupe i pult za posluživanje u dnu dvorane"
+        "alt": "Dugi stol postavljen za grupni dolazak"
       },
       {
         "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
-        "alt": "Tanjuri, čaše i složene salvete na dugom stolu za grupe"
+        "alt": "Postavljen stol spreman za goste"
       }
     ]
   },
