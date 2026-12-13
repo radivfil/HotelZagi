@@ -742,6 +742,8 @@ Pitanja:
 - Google karte (12. 12. 2026.) prikazuju ocjenu 4,4, hotel s 3 zvjezdice, prijavu u 14:00 i odjavu u 12:00. Podaci nisu preneseni na stranicu bez potvrde hotela.
 - Pregled na Cloudflare Pages: projekt `hotel-zagi-pregled-g01w`, produkcijska grana projekta `pregled-1`. Token samo za Pages spremljen je u okruženju cloud sesije HotelZagi (mrežna tajna, nije u repozitoriju) i ispravan je, ali `wrangler pages deploy` iz cloud sesije ne prolazi: proxy sesije u svaki zahtjev na `api.cloudflare.com` upisuje token, pa prepiše privremeni ključ za prijenos datoteka (`/pages/assets/*`, „Authorization failed”). Pregled se zato prenosi ručno, kao zip iz `dist/` (Create deployment u Cloudflareu).
 - Objava grane na GitHub Pages odbijena je jer okruženje `github-pages` dopušta samo `main` (build je prošao).
+- Chatbot, lokalna baza (rezervni način bez AI-ja): pitanje „Gdje je Zagi?” sastojalo se samo od zanemarenih riječi, pa je dobivalo „nemam pouzdanu informaciju”. Stavci q001 (lokacija) dodani su doslovni izrazi i riječi na HR, EN i PL („gdje je Zagi”, „gdje ste”, „gdje se nalazite”, „mapa”, „where is Zagi”, „gdzie jest Zagi” i sl.). Probna pitanja o wellnessu, restoranu i parkingu i dalje idu na svoje stavke. Znanje Workera se nije promijenilo (ključne riječi u njemu nisu), pa Worker ne treba ponovno objavljivati. `npm run chatbot:import` ključne riječi ne dira.
+- Objavljeno 13. 12. 2026. na Cloudflare Pages kao Production (grana projekta `pregled-1`), ručno iz zipa; Filip je potvrdio da AI chatbot radi.
 - Odnosi li se 70 mjesta na terase? Ako da, ispod brojke 220 može pisati „150 u restoranu + 70 na terasama”.
 
 ## Čeka vlasnika / hotel
