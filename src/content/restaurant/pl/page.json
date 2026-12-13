@@ -23,7 +23,17 @@
     "image": {
       "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
       "alt": "Nakryty stół z czerwonymi świecami, różą i winem w coolerze na tle zielonej ściany z roślin"
-    }
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Odświętnie nakryty stół w restauracji"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detal odświętnie nakrytego stołu"
+      }
+    ]
   },
   "facts": [
     {
@@ -109,7 +119,26 @@
     "image": {
       "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
       "alt": "Długi stół nakryty dla większej grupy, z kwiatami i serwetkami złożonymi w wachlarz"
-    }
+    },
+    "galleryHeading": "Restauracja na przyjazdy grupowe",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Długi stół dla grup w sali restauracji z obrazami na ścianie"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Długi stół dla grup z krzesłami w paski, widok z boku"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Długi stół dla grup i bufet w głębi sali"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Talerze, kieliszki i złożone serwetki na długim stole dla grup"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Wino",

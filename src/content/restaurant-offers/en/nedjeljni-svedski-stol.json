@@ -13,6 +13,20 @@
     "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
     "alt": "Buffet with cakes, pastries and strudels on wooden boards in front of a green plant wall"
   },
+  "gallery": [
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Hot buffet dishes: breaded and roasted meat, rice and vegetables"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Buffet with a red casserole, roasted peppers, spring onions and tomatoes"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Buffet with cold cuts on a wooden board and two red casseroles"
+    }
+  ],
   "schedule": {
     "days": "on Sundays"
   },

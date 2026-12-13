@@ -9,6 +9,7 @@
 import Picture from './Picture.astro';
 import Button from './Button.astro';
 import FeatureList from './FeatureList.astro';
+import PhotoStrip from './PhotoStrip.astro';
 import { useTranslations, type UiKey } from '@/i18n';
 import { offerPhase, sortOffers, todayIso, formatDate, type Offer } from '@/lib/offers';
 import { telHref } from '@/lib/content';
@@ -97,6 +98,11 @@ const cardRatio = (src: string) => {
               <Button href={telHref(phones.main)} variant="ghost" iconStart="phone">{phones.main}</Button>
             </div>
           </div>
+          {o.gallery.length > 0 && (
+            <div class="feature__gallery">
+              <PhotoStrip locale={locale} images={o.gallery} columns={3} />
+            </div>
+          )}
         </article>
       ))
     }
@@ -255,6 +261,9 @@ const cardRatio = (src: string) => {
   .feature__meta dt {
     color: var(--c-on-dark-muted);
   }
+  .feature__gallery {
+    padding: 0 var(--gutter) clamp(var(--s-4), 4vw, var(--s-6));
+  }
   .feature__title {
     font-size: var(--step-3);
   }
@@ -299,6 +308,10 @@ const cardRatio = (src: string) => {
   @media (min-width: 64em) {
     .feature {
       grid-template-columns: 1fr 1fr;
+    }
+    .feature__gallery {
+      grid-column: 1 / -1;
+      padding-top: clamp(var(--s-4), 4vw, var(--s-6));
     }
     .feature__body {
       padding-inline: clamp(var(--s-5), 6vw, var(--s-7));

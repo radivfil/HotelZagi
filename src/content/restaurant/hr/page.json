@@ -23,7 +23,17 @@
     "image": {
       "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
       "alt": "Postavljen stol s crvenim svijećama, ružom i vinom u hladnjaku ispred zelenog zida od bilja"
-    }
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Svečano postavljen stol u restoranu"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detalj svečano postavljenog stola"
+      }
+    ]
   },
   "facts": [
     {
@@ -109,7 +119,26 @@
     "image": {
       "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
       "alt": "Dugi stol postavljen za veću grupu, s cvijećem i salvetama složenima u lepezu"
-    }
+    },
+    "galleryHeading": "Restoran za grupne dolaske",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Dugi stol za grupe u dvorani restorana sa slikama na zidu"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Dugi stol za grupe s prugastim stolicama, pogled sa strane"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Dugi stol za grupe i pult za posluživanje u dnu dvorane"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Tanjuri, čaše i složene salvete na dugom stolu za grupe"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Vino",

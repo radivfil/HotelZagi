@@ -819,3 +819,15 @@ Pitanja za direktora (WebBooking i web se ne slažu ili podatka nema):
 - U uvodu stranice O nama zamijeniti malu fotografiju pročelja (603 × 569 px) drugom slikom, jer ZD-4 iznad nje prikazuje istu zgradu.
 - Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
 - Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.
+
+## Fotografije na stranici Restoran (13. 12. 2026.)
+
+Grana `slike-po-mailu-gazde`; stanje prije izmjena je na grani `sigurnosna-kopija-2026-12-13`. Vrijedi za HR, EN i PL.
+
+- „Naša priča”: uz zagi43_080424 dodane su zagi44_080424 i zagi45_080424.
+- Proslave: novi niz „Restoran za grupne dolaske” sa z-1, z-2, z-3 i z-5; z-4 je velika slika iznad njega.
+- Nedjeljni ručak „Švedski stol”: uz glavnu sliku 4 dodane su slike 1, 2 i 3.
+- Klik na sliku u nizu otvara je preko cijelog zaslona (`PhotoStrip.astro`).
+- Dodatne fotografije zasad se ne mogu mijenjati u admin panelu.
+- Poljski i engleski naslov niza treba pregledati s ostalim prijevodima.
+- Čeka hotel: popis slika po sobama (tri tipa soba nemaju sliku) te „Pečenica i krvavica” ili množina.

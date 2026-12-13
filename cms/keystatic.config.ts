@@ -176,6 +176,7 @@ export default config({
           summary: fields.text({ label: 'Kratki opis', multiline: true }),
           details: fields.array(fields.text({ label: 'Stavka' }), { label: 'Opis ili popis jela', itemLabel: (d) => d.value }),
           image: img('restaurant'),
+          gallery: fields.array(img('restaurant'), { label: 'Dodatne fotografije (samo istaknuta ponuda)', itemLabel: (i) => i.fields.alt.value }),
           prices: fields.array(
             fields.object({
               label: fields.text({ label: 'Za koga (npr. Odrasli)' }),

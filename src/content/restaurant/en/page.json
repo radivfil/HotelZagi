@@ -23,7 +23,17 @@
     "image": {
       "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
       "alt": "Laid table with red candles, a rose and wine in a cooler in front of a green plant wall"
-    }
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Festively laid table in the restaurant"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detail of a festive table"
+      }
+    ]
   },
   "facts": [
     {
@@ -109,7 +119,26 @@
     "image": {
       "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
       "alt": "Long table laid for a larger group, with flowers and fan-folded napkins"
-    }
+    },
+    "galleryHeading": "Our restaurant for group visits",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Long group table in the dining room with paintings on the wall"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Long group table with striped chairs, seen from the side"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Long group table and a serving counter at the end of the dining room"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Plates, glasses and folded napkins on a long group table"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Wine",

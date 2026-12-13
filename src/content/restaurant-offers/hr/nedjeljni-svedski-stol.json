@@ -13,6 +13,20 @@
     "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
     "alt": "Švedski stol s tortama, kolačima i štrudlama na drvenim daskama ispred zelenog zida od bilja"
   },
+  "gallery": [
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Topla jela na švedskom stolu: pohano i pečeno meso, riža i povrće"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Švedski stol s crvenim loncem, pečenom paprikom, mladim lukom i rajčicama"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Švedski stol s narescima na drvenoj dasci i dva crvena lonca"
+    }
+  ],
   "schedule": {
     "days": "nedjeljom"
   },
