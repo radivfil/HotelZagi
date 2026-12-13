@@ -2,13 +2,18 @@
   "order": 2,
   "name": "Standard double room with a double bed",
   "summary": "A modern room with a double bed and a private bathroom.",
-  "beds": "Double bed",
+  "description": [
+    "Up to 18 m²."
+  ],
+  "beds": "Double bed 160 × 200 cm",
+  "maxGuests": 2,
   "features": [
-    "Private bathroom",
+    "Bathroom with shower or bathtub and hairdryer",
     "TV with satellite channels",
+    "Fridge",
     "Kettle and coffee machine",
     "Direct-dial telephone",
-    "Internet access",
+    "Desk with internet connection",
     "“Smart room” system and smoke detector"
   ]
 }

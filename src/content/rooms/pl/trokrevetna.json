@@ -3,16 +3,18 @@
   "name": "Pokój trzyosobowy Standard",
   "summary": "Łóżko małżeńskie i dodatkowe łóżko – miejsce dla rodziny z dzieckiem lub trojga przyjaciół.",
   "description": [
+    "Powierzchnia do 22 m².",
     "Pokój trzyosobowy jest wyposażony w duże łóżko małżeńskie i jedno łóżko o szerokości 90 cm."
   ],
-  "beds": "Łóżko małżeńskie + 1 łóżko (90 cm)",
+  "beds": "1 łóżko 90 × 200 cm i 1 łóżko 160 × 200 cm",
   "maxGuests": 3,
   "features": [
     "Bezpłatne Wi-Fi",
     "Telewizor LED z programami satelitarnymi",
+    "Lodówka",
     "Czajnik i ekspres do kawy",
     "Biurko",
-    "Łazienka z prysznicem i suszarką do włosów",
+    "Łazienka z prysznicem lub wanną i suszarką do włosów",
     "Klimatyzacja latem, ogrzewanie zimą",
     "Telefon z bezpośrednim wybieraniem numerów",
     "Obsługa pokoju na życzenie"

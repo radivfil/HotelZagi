@@ -746,6 +746,37 @@ Pitanja:
 - Objavljeno 13. 12. 2026. na Cloudflare Pages kao Production (grana projekta `pregled-1`), ručno iz zipa; Filip je potvrdio da AI chatbot radi.
 - Odnosi li se 70 mjesta na terase? Ako da, ispod brojke 220 može pisati „150 u restoranu + 70 na terasama”.
 
+## Specifikacije soba s WebBookinga (13. 12. 2026.)
+
+Izvor: snimke zaslona stranice https://www.zagi.hr/booknow.php?jez=hr&source=novi-web (Filip, 13. 12. 2026.). Iz cloud sesije WebBooking nije dostupan. Upisano na HR, EN i PL; EN i PL treba pregledati.
+
+| Soba na webu | WebBooking | Površina | Kreveti | Gostiju |
+| --- | --- | --- | --- | --- |
+| „King” dvokrevetna s bračnim krevetom i balkonom | "King size" Double room | do 22 m², balkon | 160 × 200 ili 180 × 200 cm | 2 |
+| Standard dvokrevetna s bračnim krevetom | Standard Double room | do 18 m² | bračni 160 × 200 cm | 2 |
+| Standard „Twin” | Twin Double room | do 18 m² | 2 × 90 × 200 cm ili 90 × 200 + 160 × 200 cm | 2 |
+| „King” trokrevetna s balkonom | "King size" Three bed room | do 24 m², balkon | 90 × 200 + 160 × 200 ili 180 × 200 cm | 3 |
+| Standard trokrevetna | Three bed room | do 22 m² | 90 × 200 + 160 × 200 cm | 3 |
+| Obiteljska soba | Family room | do 26 m², balkon | 2 × 90 × 200 + 160 × 200 ili 180 × 200 cm | 4 |
+| Apartman | Apartment | 50 m², terasa | 4 × 90 × 200 + 160 × 200 + 180 × 200 cm | 7 |
+
+- Na stranici Smještaj više nema „TODO: potvrditi s hotelom” (kreveti i broj gostiju upisani za svih 7 tipova).
+- Površina je dodana kao prvi odlomak opisa. WebBooking piše „minimalnih dimenzija”; na webu su navedene dimenzije bez toga.
+- Oprema prema WebBookingu dodana svim sobama: hladnjak, kupaonica „s tušem ili kadom”; trima novim tipovima i radni stol s priključkom za internet, apartmanu terasa. Postojeće stavke (Wi-Fi, klimatizacija, posluga u sobu) nisu uklonjene.
+- Cijene s WebBookinga nisu prenesene.
+- Chatbot: znanje Workera gradi se i iz teksta weba; nove specifikacije AI chatbot dobiva tek nakon `npm run chatbot:worker:build` i ponovne objave Workera (Grokbotov token). Lokalna baza (q-stavke o sobama) nije mijenjana.
+
+Pitanja za direktora (WebBooking i web se ne slažu ili podatka nema):
+
+- Jednokrevetna soba, obiteljska soba s balkonom za do 7 osoba i wellness paket nisu među sobama na WebBookingu. Ostaju li na webu?
+- WebBooking: hotel ima **58** smještajnih jedinica; web kaže 60 soba (150 kreveta).
+- Ikone na WebBookingu: šapa (kućni ljubimci) kod soba, a uvjeti za ljubimce još nisu potvrđeni. Minibar/bar i posluga u sobu (zvonce) prikazani su samo kod „King” dvokrevetne; web navodi poslugu u sobu na upit kod svih starijih tipova. Što vrijedi?
+- Klimatizacija i Wi-Fi na WebBookingu su samo ikone; kuhalo za vodu i aparat za kavu ondje se ne spominju (dodano prema mailu). Uskladiti WebBooking?
+- Koje sobe imaju kadu, a koje tuš?
+- Twin: kreveti 2 × 90 ili 90 + 160 – opis na webu govori samo o dva odvojena ležaja od 90 cm.
+- Apartman za 7 osoba: koliko spavaćih soba/kupaonica, kat, pogled?
+- Opis hotela na WebBookingu kaže restoran s 220 mjesta (u skladu s webom).
+
 ## Čeka vlasnika / hotel
 
 - Fotografija u najavi O nama na naslovnici: riješeno 12. 12. 2026., crno-bijela fotografija iz 1986.
@@ -761,7 +792,7 @@ Pitanja:
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Raspored slika po sobama, uključujući slike za Standard dvokrevetnu s bračnim krevetom, „King” trokrevetnu i Apartman.
-- Broj gostiju za ta tri tipa te kreveti za „King” trokrevetnu i Apartman.
+- Broj gostiju i kreveti za nove tipove soba: riješeno 13. 12. 2026. prema WebBookingu.
 - Ostaju li na stranici wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba (nisu na popisu iz maila)?
 - Smije li se „sa bračnim krevetom” u nazivu „King” dvokrevetne ispraviti u „s bračnim krevetom”?
 - Treba li na fotografiji ZD-4 zamutiti registarske oznake vozila?

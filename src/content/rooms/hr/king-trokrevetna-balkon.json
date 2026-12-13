@@ -2,13 +2,19 @@
   "order": 4,
   "name": "„King” Trokrevetna soba s balkonom",
   "summary": "Moderno opremljena trokrevetna soba s balkonom i vlastitom kupaonicom.",
+  "description": [
+    "Površina do 24 m², s balkonom."
+  ],
+  "beds": "1 krevet 90 × 200 cm i 1 krevet 160 × 200 cm ili 180 × 200 cm",
+  "maxGuests": 3,
   "features": [
     "Balkon",
-    "Vlastita kupaonica",
+    "Kupaonica s tušem ili kadom i sušilom za kosu",
     "Televizor sa satelitskim programima",
+    "Hladnjak",
     "Kuhalo za vodu i aparat za kavu",
     "Telefon s izravnom linijom",
-    "Internetska veza",
+    "Radni stol s priključkom za internet",
     "Sustav „Smart room“ i detektor dima"
   ]
 }

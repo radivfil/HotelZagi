@@ -2,12 +2,19 @@
   "order": 7,
   "name": "Apartman",
   "summary": "Moderno opremljen apartman s vlastitom kupaonicom.",
+  "description": [
+    "Površina 50 m², s terasom."
+  ],
+  "beds": "4 kreveta 90 × 200 cm, 1 krevet 160 × 200 cm i 1 krevet 180 × 200 cm",
+  "maxGuests": 7,
   "features": [
-    "Vlastita kupaonica",
+    "Terasa",
+    "Kupaonica s tušem ili kadom i sušilom za kosu",
     "Televizor sa satelitskim programima",
+    "Hladnjak",
     "Kuhalo za vodu i aparat za kavu",
     "Telefon s izravnom linijom",
-    "Internetska veza",
+    "Radni stol s priključkom za internet",
     "Sustav „Smart room“ i detektor dima"
   ]
 }
