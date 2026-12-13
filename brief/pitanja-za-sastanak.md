@@ -63,6 +63,28 @@ Standard dvokrevetna s bračnim krevetom, „King” trokrevetna i Apartman na w
 **N15. Podaci s Google karata**
 Google karte navode: ocjena 4,4, hotel s 3 zvjezdice, prijava od 14:00, odjava do 12:00. Jesu li točni? Ako da, upisujemo ih u chatbot i podatke za Google.
 
+### Novosti i ponude
+
+Hotel sada kroz administraciju može sam dodavati samo ponude restorana („Aktualna ponuda” na stranici Restoran). Za ostale novosti na stranici nema mjesta. Prijedlog: nova cjelina „Novosti” u administraciji (naslov, datum, fotografija, tekst, objavljeno ili skriveno), 2–3 najnovije novosti na naslovnici i posebna stranica „Novosti” s popisom svih. Pitanje I5 iz prvog dokumenta (vijesti) sada je N16–N21.
+
+**N16. Želite li novosti na stranici**
+Trebamo: odluku želite li novosti uz ponude restorana i što bi u njih išlo (događanja, ponude smještaja i wellnessa, praznici, obavijesti o radnom vremenu i sl.).
+
+**N17. Tko upisuje i koliko često**
+Trebamo: tko u hotelu upisuje novosti i koliko često otprilike (tjedno, mjesečno, povremeno). Ako se ne upisuju redovito, na naslovnici bi stajale stare novosti, pa ih možemo i ne prikazivati na naslovnici.
+
+**N18. Gdje se prikazuju**
+Trebamo: potvrdu prijedloga (2–3 najnovije na naslovnici i posebna stranica „Novosti” u izborniku) ili vašu želju, npr. samo posebna stranica.
+
+**N19. Prijevodi**
+Trebamo: trebaju li novosti biti i na engleskom i poljskom ili samo na hrvatskom. Ako i na EN i PL, tko ih prevodi (vidi i strojni prijevod iz I5).
+
+**N20. Trajanje novosti**
+Trebamo: odluku nestaju li novosti same nakon određenog datuma (npr. ponuda do kraja mjeseca) ili ostaju dok ih netko ne skrije.
+
+**N21. Cijene u novostima**
+Trebamo: smiju li novosti i ponude sadržavati cijene koje hotel sam upiše (isto pitanje kao I4 za ponude restorana). Zasad se na stranici ne objavljuje nijedna cijena.
+
 ---
 
 ## 2. Još otvoreno iz prvog dokumenta
@@ -91,7 +113,7 @@ Brojevi su iz dokumenta „Pitanja za Hotel Zagi”. A3, A5, G1 i G4 sada su N5,
 - **G3** Zamutiti registarske oznake na fotografiji ZD-4?
 - **G5–G6** Nove fotografije i originali, službeni znak za ikonu stranice.
 - **H1–H3** Tko pregledava engleski i poljski prijevod.
-- **I1–I5** Tko uređuje sadržaj, administracija, cijene u ponudama, vijesti, strojni prijevod.
+- **I1–I5** Tko uređuje sadržaj, administracija, cijene u ponudama, strojni prijevod (vijesti: vidi N16–N21).
 - **I6** Društvene mreže (Facebook, Instagram, stari „Pansion ZAGI”).
 - **I7** `tekstovi.md` i `webbooking.md`.
 
