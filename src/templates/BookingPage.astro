@@ -1,8 +1,9 @@
 ---
 /**
- * PRIPREMA za ugrađenu rezervaciju (WebBookingPro, bez iframea).
- * Uključuje se jednom zastavicom: PUBLIC_WBP_EMBED_ENABLED=true.
- * - window.wbpSettings = { hotelId, language, currency, showLogo, showFooter }
+ * Ugrađena rezervacija (WebBookingPro, bez iframea). Zadano uključena;
+ * isključuje se zastavicom PUBLIC_WBP_EMBED_ENABLED=false (tada gumbi vode na booknow.php).
+ * - window.wbpSettings = { hotelId, language, currency, showLogo, showFooter, darktheme }
+ * - blok oko #wbproot je pune širine (100 %), prema uputi WebBookingProa
  * - parametri iz URL-a (checkin_date, checkout_date, adults …) nadjačavaju wbpSettings
  * - source=novi-web radi praćenja
  * Stranica je uvijek noindex i nije u sitemapu.
@@ -35,60 +36,64 @@ const wbpSettings = {
   currency: BOOKING.currency,
   showLogo: '0',
   showFooter: '0',
+  darktheme: '0',
   source: BOOKING.source,
 };
 ---
 
 <BaseLayout locale={locale} pageKey="booking" seo={{ ...page.seo, noindex: true }} contentLocale={contentLocale} crumbs={crumbs} showMobileCta={false}>
   <PageHero {...page.hero} crumbs={crumbs} locale={locale} />
-  <Section tight>
-    {
-      BOOKING.embedEnabled ? (
-        <div class="wbp">
-          <h2 class="visually-hidden">{t('book.embedTitle')}</h2>
+  {
+    BOOKING.embedEnabled ? (
+      <section class="wbp" aria-labelledby="wbp-title">
+        <h2 id="wbp-title" class="visually-hidden">{t('book.embedTitle')}</h2>
+        {/* WebBookingPro: kontejner widgeta mora biti pune širine (bez max-width okvira stranice) */}
+        <div class="wbp__full">
           <div id="wbproot" data-wbp-root>
-            <p class="wbp__loading">{t('book.embedLoading')}</p>
+            <p class="wbp__loading container">{t('book.embedLoading')}</p>
           </div>
-          <p class="wbp__fallback small muted">
-            {t('book.embedFallback')} <a href={externalUrl} target="_blank" rel="noopener">{t('book.embedFallbackLink')}<span class="visually-hidden"> {t('common.newWindow')}</span></a>.
-          </p>
-          <script
-            is:inline
-            define:vars={{ settings: wbpSettings, manifestUrl: BOOKING.embedManifestUrl, baseUrl: BOOKING.embedBaseUrl, params: BOOKING.params }}
-          >
-            // Parametri iz URL-a nadjačavaju zadane postavke (npr. datumi iz booking trake)
-            var query = new URLSearchParams(window.location.search);
-            var allowed = ['language', 'currency', params.checkIn, params.checkOut, params.guests, 'children', 'roomId', 'promoCode', params.source];
-            var merged = Object.assign({}, settings);
-            allowed.forEach(function (key) {
-              if (query.has(key)) merged[key] = query.get(key);
-            });
-            window.wbpSettings = merged;
-            // Isti način učitavanja kao na postojećoj booknow.php stranici (asset-manifest)
-            fetch(manifestUrl)
-              .then(function (r) {
-                return r.json();
-              })
-              .then(function (data) {
-                (data.entrypoints || []).forEach(function (file) {
-                  var el;
-                  if (file.endsWith('.css')) {
-                    el = document.createElement('link');
-                    el.rel = 'stylesheet';
-                    el.href = baseUrl + file;
-                  } else if (file.endsWith('.js')) {
-                    el = document.createElement('script');
-                    el.src = baseUrl + file;
-                  }
-                  if (el) document.head.appendChild(el);
-                });
-              })
-              .catch(function () {
-                document.querySelector('.wbp__fallback').classList.add('is-visible');
-              });
-          </script>
         </div>
-      ) : (
+        <p class="wbp__fallback small muted container">
+          {t('book.embedFallback')} <a href={externalUrl} target="_blank" rel="noopener">{t('book.embedFallbackLink')}<span class="visually-hidden"> {t('common.newWindow')}</span></a>.
+        </p>
+        <script
+          is:inline
+          define:vars={{ settings: wbpSettings, manifestUrl: BOOKING.embedManifestUrl, baseUrl: BOOKING.embedBaseUrl, params: BOOKING.params }}
+        >
+          // Parametri iz URL-a nadjačavaju zadane postavke (npr. datumi iz booking trake)
+          var query = new URLSearchParams(window.location.search);
+          var allowed = ['language', 'currency', params.checkIn, params.checkOut, params.guests, 'children', 'roomId', 'promoCode', params.source];
+          var merged = Object.assign({}, settings);
+          allowed.forEach(function (key) {
+            if (query.has(key)) merged[key] = query.get(key);
+          });
+          window.wbpSettings = merged;
+          // Isti način učitavanja kao na postojećoj booknow.php stranici (asset-manifest)
+          fetch(manifestUrl)
+            .then(function (r) {
+              return r.json();
+            })
+            .then(function (data) {
+              (data.entrypoints || []).forEach(function (file) {
+                var el;
+                if (file.endsWith('.css')) {
+                  el = document.createElement('link');
+                  el.rel = 'stylesheet';
+                  el.href = baseUrl + file;
+                } else if (file.endsWith('.js')) {
+                  el = document.createElement('script');
+                  el.src = baseUrl + file;
+                }
+                if (el) document.head.appendChild(el);
+              });
+            })
+            .catch(function () {
+              document.querySelector('.wbp__fallback').classList.add('is-visible');
+            });
+        </script>
+      </section>
+    ) : (
+      <Section tight>
         <div class="wbp-off">
           <p>{t('book.embedDisabled')}</p>
           <Button {...bookingLink(locale)} size="l" icon="arrowRight">
@@ -98,14 +103,21 @@ const wbpSettings = {
             <BookingBar locale={locale} id="booking-page" />
           </div>
         </div>
-      )
-    }
-  </Section>
+      </Section>
+    )
+  }
 </BaseLayout>
 
 <style>
   .wbp {
     min-height: 60vh;
+    padding-block: calc(var(--section-y) * 0.6);
+  }
+  .wbp__full,
+  #wbproot {
+    display: block;
+    width: 100%;
+    max-width: none;
   }
   .wbp__loading {
     padding: var(--s-5) 0;

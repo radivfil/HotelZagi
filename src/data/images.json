@@ -78,6 +78,16 @@
     ],
     "gen": "/uploads/_gen/hotel/oroslavje-iz-zraka"
   },
+  "/uploads/hotel/restoran-zagi-1986.jpg": {
+    "width": 800,
+    "height": 557,
+    "widths": [
+      480,
+      768,
+      800
+    ],
+    "gen": "/uploads/_gen/hotel/restoran-zagi-1986"
+  },
   "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg": {
     "width": 1900,
     "height": 1425,

@@ -8,6 +8,8 @@ import PdfDownload from '@/components/PdfDownload.astro';
 import InquiryForm from '@/components/InquiryForm.astro';
 import Button from '@/components/Button.astro';
 import Icon from '@/components/Icon.astro';
+import PhotoStrip from '@/components/PhotoStrip.astro';
+import Lightbox from '@/components/Lightbox.astro';
 import RestaurantOffers from '@/components/RestaurantOffers.astro';
 import { useTranslations } from '@/i18n';
 import { pathFor } from '@/i18n/routes';
@@ -67,6 +69,13 @@ const jsonLd = [
         }
       </dl>
     </TextImage>
+    {
+      r.story.gallery && (
+        <div class="photos">
+          <PhotoStrip locale={locale} images={r.story.gallery} columns={2} />
+        </div>
+      )
+    }
   </Section>
 
   <Section id="jela" tone="surface" heading={r.dishes.heading} lead={r.dishes.lead}>
@@ -117,6 +126,14 @@ const jsonLd = [
     >
       <Button href="#upit" variant="link" icon="arrowRight">{t('restaurant.inquiry')}</Button>
     </TextImage>
+    {
+      r.catering.gallery && (
+        <div class="photos" id="grupe">
+          {r.catering.galleryHeading && <h3>{r.catering.galleryHeading}</h3>}
+          <PhotoStrip locale={locale} images={r.catering.gallery} columns={4} />
+        </div>
+      )
+    }
   </Section>
 
   <Section tone="surface" tight>
@@ -148,6 +165,7 @@ const jsonLd = [
     </p>
     <InquiryForm locale={locale} kind="restaurant" email={g.emails.info} />
   </Section>
+  <Lightbox locale={locale} />
 </BaseLayout>
 
 <style>
@@ -178,6 +196,11 @@ const jsonLd = [
   .facts dt {
     font-size: var(--step--1);
     color: var(--c-text-muted);
+  }
+  .photos {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: clamp(var(--s-4), 4vw, var(--s-6));
   }
   .dishes {
     display: grid;

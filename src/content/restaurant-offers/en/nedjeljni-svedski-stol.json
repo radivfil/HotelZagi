@@ -13,6 +13,20 @@
     "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
     "alt": "Buffet with cakes, pastries and strudels on wooden boards in front of a green plant wall"
   },
+  "gallery": [
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Hot dishes on the buffet"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Hot dishes, sides and fresh vegetables on the buffet"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Buffet with cold cuts and home-style dishes"
+    }
+  ],
   "schedule": {
     "days": "on Sundays"
   },

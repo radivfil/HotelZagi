@@ -6,7 +6,7 @@ Astro (statični izlaz) + TypeScript + čisti CSS s custom properties. Bez tešk
 | | |
 |---|---|
 | Jezici | hrvatski (zadani, `/hr/`), engleski (`/en/`) i poljski (`/pl/`); cs, nl pripremljeni, isključeni |
-| Rezervacije | postojeći WebBookingPro (`booknow.php`), ugrađivanje pripremljeno iza jedne zastavice |
+| Rezervacije | postojeći WebBookingPro (`booknow.php`), ugrađeni widget na /hr/rezervacija/ (zastavica `PUBLIC_WBP_EMBED_ENABLED`) |
 | Sadržaj | Astro Content Collections (JSON + Zod sheme) – spremno za Keystatic |
 | Lighthouse (lokalno) | mobitel 98–99 / 100 / 100 / 100 · računalo 100 / 100 / 100 / 100 |
 
@@ -95,19 +95,17 @@ Napomena: `robots.txt` na project site adresi (`korisnik.github.io/repozitorij/`
 
 ## WebBooking (WebBookingPro, Sigma Grupa)
 
-Trenutačno (demo): svi gumbi „Rezerviraj” i booking traka vode na postojeću stranicu
-`https://www.zagi.hr/booknow.php?jez=hr|en` (poljski koristi `en`) i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`.
-Isti parametri datuma već se koriste na postojećem zagi.hr obrascu.
-
-Poveznice i booking traka otvaraju se u novoj kartici (`rel="noopener"`). Web ne sprema podatke o gostima.
+Ugrađena rezervacija je uključena (zadano `PUBLIC_WBP_EMBED_ENABLED=true`, bez iframea):
+- svi gumbi „Rezerviraj” i booking traka vode na `/hr/rezervacija/`, `/en/booking/` i `/pl/rezerwacja/` u istoj kartici (isti layout weba),
+- stranica postavlja `window.wbpSettings = { hotelId, language, currency: 'EUR', showLogo: '0', showFooter: '0', darktheme: '0', source }` i učitava WBP skriptu istim mehanizmom kao postojeća booknow.php (asset-manifest); blok oko `#wbproot` je pune širine,
+- parametri iz URL-a (`checkin_date`, `checkout_date`, `adults`, `children`, `roomId`, `promoCode`, `language`, `currency`, `source`) nadjačavaju `wbpSettings`,
+- stranice rezervacije uvijek su `noindex` i nisu u sitemapu,
+- ispod widgeta ostaje rezervna poveznica na postojeću booknow.php (nova kartica), za slučaj da se widget ne učita.
 
 Sve je na jednom mjestu, u `src/config/site.ts` → `BOOKING` (adresa, parametri, podržani jezici). Nadjačavanje kroz `.env`: `PUBLIC_WEBBOOKING_URL`, `PUBLIC_WBP_HOTEL_ID` (pročitan s booknow.php: `33419`).
 
-**Uključivanje ugrađene rezervacije** (bez iframea): `PUBLIC_WBP_EMBED_ENABLED=true`. Tada:
-- svi gumbi vode na `/hr/rezervacija/`, `/en/booking/` i `/pl/rezerwacja/` (isti layout weba),
-- stranica postavlja `window.wbpSettings = { hotelId, language, currency: 'EUR', showLogo: '0', showFooter: '0', source }` i učitava WBP skriptu istim mehanizmom kao postojeća booknow.php (asset-manifest),
-- parametri iz URL-a (`checkin_date`, `checkout_date`, `adults`, `children`, `roomId`, `promoCode`, `language`, `currency`, `source`) nadjačavaju `wbpSettings`,
-- stranice rezervacije uvijek su `noindex` i nisu u sitemapu.
+**Povratak na staru stranicu:** `PUBLIC_WBP_EMBED_ENABLED=false`. Tada gumbi vode na
+`https://www.zagi.hr/booknow.php?jez=hr|en` (poljski koristi `en`) u novoj kartici (`rel="noopener"`) i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`. Web ne sprema podatke o gostima.
 
 Prije uključivanja od Sigme treba: potvrda hotelId-a, dopuštenje nove domene, nazivi parametara i stilske smjernice (vidi `TODO.md`).
 

@@ -23,11 +23,21 @@
     "image": {
       "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
       "alt": "Postavljen stol s crvenim svijećama, ružom i vinom u hladnjaku ispred zelenog zida od bilja"
-    }
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Svečano postavljen stol u restoranu"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detalj svečano postavljenog stola"
+      }
+    ]
   },
   "facts": [
     {
-      "value": "150",
+      "value": "220",
       "label": "mjesta u restoranu"
     },
     {
@@ -81,7 +91,7 @@
     "Zagorska juha i juha od buče",
     "Purica ili patka s mlincima",
     "Kuhani buncek",
-    "Pečenica i krvavica",
+    "Pečenice i krvavice",
     "Bučnica i zlevanka",
     "Orahnjača i makovnjača",
     "Zagorski štrukli – kuhani ili zapečeni"
@@ -109,7 +119,26 @@
     "image": {
       "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
       "alt": "Dugi stol postavljen za veću grupu, s cvijećem i salvetama složenima u lepezu"
-    }
+    },
+    "galleryHeading": "Restoran za grupne dolaske",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Dvorana restorana postavljena za grupu"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Dugi stol za veća društva"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Dugi stol postavljen za grupni dolazak"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Postavljen stol spreman za goste"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Vino",

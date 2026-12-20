@@ -15,3 +15,6 @@ test-results/
 brief/slike/originali/
 # Znanje za Worker chatbota gradi se iz src/ (npm run chatbot:worker:build)
 chatbot-worker/generated/
+
+# Zipovi za ručni pregled na Cloudflare Pages (ne idu u git)
+pregled-*.zip

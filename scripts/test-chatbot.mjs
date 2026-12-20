@@ -109,7 +109,8 @@ if (!process.argv.includes('--questions')) {
     await page.locator('.chat__questions button').first().click();
     await page.locator('.chat__book').waitFor();
     const book = await page.locator('.chat__book').evaluate((a) => ({ href: a.href, target: a.target, rel: a.rel }));
-    ok(book.href.includes(`jez=${lang === 'hr' ? 'hr' : 'en'}`) && book.target === '_blank' && book.rel === 'noopener', `${lang} računalo: predloženo pitanje o rezervaciji nudi gumb za WebBooking`);
+    const bookingPath = { hr: 'rezervacija', en: 'booking', pl: 'rezerwacja' }[lang];
+    ok(new URL(book.href).pathname.endsWith(`/${lang}/${bookingPath}/`) && book.target !== '_blank', `${lang} računalo: predloženo pitanje o rezervaciji nudi gumb za stranicu rezervacije (ista kartica)`);
     ok(await log.evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight < 2), `${lang} računalo: razgovor je pomaknut na zadnju poruku`);
     await shot(page, `${lang}-racunalo-razgovor`);
     const stored = await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length);

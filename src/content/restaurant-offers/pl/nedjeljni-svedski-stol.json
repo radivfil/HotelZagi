@@ -13,6 +13,20 @@
     "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
     "alt": "Szwedzki stół z tortami, ciastkami i strudlami na drewnianych deskach na tle zielonej ściany z roślin"
   },
+  "gallery": [
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Ciepłe dania na szwedzkim stole"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Ciepłe dania, dodatki i świeże warzywa na szwedzkim stole"
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Szwedzki stół z wędlinami i domowymi daniami"
+    }
+  ],
   "schedule": {
     "days": "w niedziele"
   },

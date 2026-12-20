@@ -2,12 +2,19 @@
   "order": 7,
   "name": "Apartment",
   "summary": "A modern apartment with a private bathroom.",
+  "description": [
+    "50 m², with a terrace."
+  ],
+  "beds": "4 beds 90 × 200 cm, 1 bed 160 × 200 cm and 1 bed 180 × 200 cm",
+  "maxGuests": 7,
   "features": [
-    "Private bathroom",
+    "Terrace",
+    "Bathroom with shower or bathtub and hairdryer",
     "TV with satellite channels",
+    "Fridge",
     "Kettle and coffee machine",
     "Direct-dial telephone",
-    "Internet access",
+    "Desk with internet connection",
     "“Smart room” system and smoke detector"
   ]
 }

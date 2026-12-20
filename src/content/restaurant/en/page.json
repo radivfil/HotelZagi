@@ -23,11 +23,21 @@
     "image": {
       "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
       "alt": "Laid table with red candles, a rose and wine in a cooler in front of a green plant wall"
-    }
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Festively laid table in the restaurant"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detail of a festive table"
+      }
+    ]
   },
   "facts": [
     {
-      "value": "150",
+      "value": "220",
       "label": "restaurant seats"
     },
     {
@@ -81,7 +91,7 @@
     "Zagorje soup and pumpkin soup",
     "Turkey or duck with mlinci",
     "Boiled pork knuckle (buncek)",
-    "Pečenica and krvavica sausages",
+    "Pečenice and krvavice sausages",
     "Bučnica and zlevanka pastries",
     "Walnut and poppy seed rolls",
     "Zagorje štrukli – boiled or baked"
@@ -109,7 +119,26 @@
     "image": {
       "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
       "alt": "Long table laid for a larger group, with flowers and fan-folded napkins"
-    }
+    },
+    "galleryHeading": "Our restaurant for group visits",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Restaurant hall set for a group"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Long table for larger parties"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Long table laid for a group visit"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Table laid and ready for guests"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Wine",

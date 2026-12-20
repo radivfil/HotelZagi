@@ -3,16 +3,18 @@
   "name": "Pokój dwuosobowy Standard „Twin” z oddzielnymi łóżkami",
   "summary": "Praktyczny pokój z dwoma oddzielnymi łóżkami – dla przyjaciół, kolegów z pracy lub na podróż służbową.",
   "description": [
+    "Powierzchnia do 18 m².",
     "Pokój dwuosobowy jest wyposażony w dwa oddzielne łóżka o szerokości 90 cm. To doskonały wybór dla gości biznesowych, uczestników seminariów i przyjaciół w podróży."
   ],
-  "beds": "Dwa oddzielne łóżka (90 cm)",
+  "beds": "2 łóżka 90 × 200 cm lub 1 łóżko 90 × 200 cm i 1 łóżko 160 × 200 cm",
   "maxGuests": 2,
   "features": [
     "Bezpłatne Wi-Fi",
     "Telewizor LED z programami satelitarnymi",
+    "Lodówka",
     "Czajnik i ekspres do kawy",
     "Biurko",
-    "Łazienka z prysznicem i suszarką do włosów",
+    "Łazienka z prysznicem lub wanną i suszarką do włosów",
     "Klimatyzacja latem, ogrzewanie zimą",
     "Telefon z bezpośrednim wybieraniem numerów",
     "Obsługa pokoju na życzenie"

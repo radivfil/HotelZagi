@@ -2,13 +2,19 @@
   "order": 4,
   "name": "“King” triple room with a balcony",
   "summary": "A modern triple room with a balcony and a private bathroom.",
+  "description": [
+    "Up to 24 m², with a balcony."
+  ],
+  "beds": "1 bed 90 × 200 cm and 1 bed 160 × 200 cm or 180 × 200 cm",
+  "maxGuests": 3,
   "features": [
     "Balcony",
-    "Private bathroom",
+    "Bathroom with shower or bathtub and hairdryer",
     "TV with satellite channels",
+    "Fridge",
     "Kettle and coffee machine",
     "Direct-dial telephone",
-    "Internet access",
+    "Desk with internet connection",
     "“Smart room” system and smoke detector"
   ]
 }

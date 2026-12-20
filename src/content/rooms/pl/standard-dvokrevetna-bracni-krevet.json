@@ -2,13 +2,18 @@
   "order": 2,
   "name": "Pokój dwuosobowy Standard z łóżkiem małżeńskim",
   "summary": "Nowocześnie wyposażony pokój z łóżkiem małżeńskim i własną łazienką.",
-  "beds": "Łóżko małżeńskie",
+  "description": [
+    "Powierzchnia do 18 m²."
+  ],
+  "beds": "Łóżko małżeńskie 160 × 200 cm",
+  "maxGuests": 2,
   "features": [
-    "Własna łazienka",
+    "Łazienka z prysznicem lub wanną i suszarką do włosów",
     "Telewizor z programami satelitarnymi",
+    "Lodówka",
     "Czajnik i ekspres do kawy",
     "Telefon z bezpośrednią linią",
-    "Łącze internetowe",
+    "Biurko z dostępem do internetu",
     "System „Smart room” i czujnik dymu"
   ]
 }

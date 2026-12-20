@@ -714,9 +714,75 @@ Datum: 10. 12. 2026.
 
 Provjere: `npm run check` bez grešaka, CI build, `npm test` (svih 11 skripti, 374 provjere; Worker 61/61).
 
+## Izmjene gazde s pregleda na mobitelu (12. 12. 2026.)
+
+Grana `izmjene-gazda-prosinac`, otvorena od `chatbot-mozak` (`066a622`). Gazda je bilješke pisao na snimkama zaslona starog pregleda (`main` / `demo-v1`), pa je dio njih već bio riješen.
+
+| Bilješka | Stanje |
+| --- | --- |
+| Hero slider 3–4 s | već riješeno (Z3a, 3,5 s) |
+| Maknuti cijenu noćenja iz svih soba | već riješeno (Z3c) |
+| Crno-bijela slika Zagija iz 1986. | **napravljeno**: najava „Od 1986. · Mjesto na koje se vraća” na naslovnici (HR, EN, PL) |
+| Restoran 150 + 70 mjesta, ukupno 220 | **napravljeno**: brojka na stranici Restoran je 220 (HR, EN, PL); chatbot je već imao 220 |
+| 3–4 recenzije gostiju uz Google ocjenu | čeka: Google i Booking nisu dostupni iz cloud sesije, a recenzije se ne izmišljaju |
+| Klijenti kongresne dvorane na dnu stranice | čeka: popis tvrtki i dopuštenje (rješava se s klijentima kasnije) |
+
+Detalji:
+
+- Crno-bijela fotografija (stari restoran Zagi, 800 × 557 px, poslao Filip) spremljena je kao `public/uploads/hotel/restoran-zagi-1986.jpg` (siva, bez metapodataka). Na naslovnici zamjenjuje ZD-4. **ZD-4 ostaje na stranici O nama** (glavna slika i slika za dijeljenje), kako traži mail od 9. 11. 2026.
+- Blok na naslovnici rezao je sliku na uspravni format 4:5, pa se okrugli natpis „Restaurant Zagi” nije vidio. Za tu najavu omjer je sada 10:7 (`HomePage.astro`); ostali blokovi tekst + slika nisu mijenjani.
+- Opis slike (alt) kaže da je fotografija iz 1986., kako je napisao gazda. EN i PL opise treba pregledati.
+- Raspodjela 150 + 70 (npr. restoran i terase) nije navedena na stranici jer nije potvrđeno na što se 70 odnosi. Brojka „2 + 2 dvorane i terase” ostala je.
+- Provjere: `npm run check` 0 grešaka, CI build (36 stranica + 404), `npm test` 374 provjere prolaze.
+
+Pitanja:
+
+- Recenzije: Filip pita gazdu koje 3–4 Google recenzije želi i šalje ih (snimka zaslona ili tekst, ime kako je na Googleu). Prijedlog: prikazati ime i inicijal prezimena, ocjenu i mjesec, uz poveznicu na sve recenzije; EN i PL prijevod s oznakom „prevedeno”.
+- Poveznica „Pročitajte recenzije na Googleu” vodi izravno na hotel u Google kartama (`https://www.google.com/maps?cid=10252369644899007836`, oznaka mjesta pročitana s Google karata 12. 12. 2026.), a ne više na pretragu. Recenzije se iz cloud sesije ne mogu pročitati: bez prijave Google karte daju ograničeni prikaz, a pretraga traži captchu.
+- Google karte (12. 12. 2026.) prikazuju ocjenu 4,4, hotel s 3 zvjezdice, prijavu u 14:00 i odjavu u 12:00. Podaci nisu preneseni na stranicu bez potvrde hotela.
+- Pregled na Cloudflare Pages: projekt `hotel-zagi-pregled-g01w`, produkcijska grana projekta `pregled-1`. Token samo za Pages spremljen je u okruženju cloud sesije HotelZagi (mrežna tajna, nije u repozitoriju) i ispravan je, ali `wrangler pages deploy` iz cloud sesije ne prolazi: proxy sesije u svaki zahtjev na `api.cloudflare.com` upisuje token, pa prepiše privremeni ključ za prijenos datoteka (`/pages/assets/*`, „Authorization failed”). Pregled se zato prenosi ručno, kao zip iz `dist/` (Create deployment u Cloudflareu).
+- Objava grane na GitHub Pages odbijena je jer okruženje `github-pages` dopušta samo `main` (build je prošao).
+- Chatbot, lokalna baza (rezervni način bez AI-ja): pitanje „Gdje je Zagi?” sastojalo se samo od zanemarenih riječi, pa je dobivalo „nemam pouzdanu informaciju”. Stavci q001 (lokacija) dodani su doslovni izrazi i riječi na HR, EN i PL („gdje je Zagi”, „gdje ste”, „gdje se nalazite”, „mapa”, „where is Zagi”, „gdzie jest Zagi” i sl.). Probna pitanja o wellnessu, restoranu i parkingu i dalje idu na svoje stavke. Znanje Workera se nije promijenilo (ključne riječi u njemu nisu), pa Worker ne treba ponovno objavljivati. `npm run chatbot:import` ključne riječi ne dira.
+- Objavljeno 13. 12. 2026. na Cloudflare Pages kao Production (grana projekta `pregled-1`), ručno iz zipa; Filip je potvrdio da AI chatbot radi.
+- Novi zip za pregled 13. 12. 2026. (navečer): build sa `SITE_URL=https://hotel-zagi-pregled-g01w.pages.dev BASE_PATH='' DEMO_MODE=true PUBLIC_CHATBOT_API_URL=https://hotel-zagi-chatbot.lotastudio.workers.dev/api/chat`, 38 stranica, `noindex` i `robots.txt Disallow` provjereni, `test:chatbot-worker` 61/61. Zip nije u gitu; prenosi ga Filip (Create deployment). Worker iz cloud sesije nije dostupan (host nije na popisu mreže), pa poziv uživo nije provjeren ovdje. Znanje Workera ne sadrži specifikacije soba ni nove opise restorana dok se ne pokrene `npm run chatbot:worker:build` i Worker ponovno objavi.
+- Prijedlog (čeka razgovor s hotelom): „Novosti” za hotel. Ponude restorana već se dodaju kroz admin panel (kolekcija `restaurant-offers`, „Aktualna ponuda” na stranici Restoran). Za novosti bi trebala nova kolekcija (naslov, datum, slika, tekst, status, HR/EN/PL), cjelina u admin panelu, kratki niz zadnje 2–3 novosti na naslovnici i stranica „Novosti” s popisom. Pitanja: tko upisuje, koliko često, trebaju li prijevodi na EN/PL, ističu li novosti same (datum do), smiju li sadržavati cijene, jesu li to samo restoran ili i smještaj/wellness/događanja.
+- Odnosi li se 70 mjesta na terase? Ako da, ispod brojke 220 može pisati „150 u restoranu + 70 na terasama”.
+
+## Specifikacije soba s WebBookinga (13. 12. 2026.)
+
+Izvor: snimke zaslona stranice https://www.zagi.hr/booknow.php?jez=hr&source=novi-web (Filip, 13. 12. 2026.). Iz cloud sesije WebBooking nije dostupan. Upisano na HR, EN i PL; EN i PL treba pregledati.
+
+| Soba na webu | WebBooking | Površina | Kreveti | Gostiju |
+| --- | --- | --- | --- | --- |
+| „King” dvokrevetna s bračnim krevetom i balkonom | "King size" Double room | do 22 m², balkon | 160 × 200 ili 180 × 200 cm | 2 |
+| Standard dvokrevetna s bračnim krevetom | Standard Double room | do 18 m² | bračni 160 × 200 cm | 2 |
+| Standard „Twin” | Twin Double room | do 18 m² | 2 × 90 × 200 cm ili 90 × 200 + 160 × 200 cm | 2 |
+| „King” trokrevetna s balkonom | "King size" Three bed room | do 24 m², balkon | 90 × 200 + 160 × 200 ili 180 × 200 cm | 3 |
+| Standard trokrevetna | Three bed room | do 22 m² | 90 × 200 + 160 × 200 cm | 3 |
+| Obiteljska soba | Family room | do 26 m², balkon | 2 × 90 × 200 + 160 × 200 ili 180 × 200 cm | 4 |
+| Apartman | Apartment | 50 m², terasa | 4 × 90 × 200 + 160 × 200 + 180 × 200 cm | 7 |
+
+- Na stranici Smještaj više nema „TODO: potvrditi s hotelom” (kreveti i broj gostiju upisani za svih 7 tipova).
+- Površina je dodana kao prvi odlomak opisa. WebBooking piše „minimalnih dimenzija”; na webu su navedene dimenzije bez toga.
+- Oprema prema WebBookingu dodana svim sobama: hladnjak, kupaonica „s tušem ili kadom”; trima novim tipovima i radni stol s priključkom za internet, apartmanu terasa. Postojeće stavke (Wi-Fi, klimatizacija, posluga u sobu) nisu uklonjene.
+- Cijene s WebBookinga nisu prenesene.
+- Chatbot: znanje Workera gradi se i iz teksta weba; nove specifikacije AI chatbot dobiva tek nakon `npm run chatbot:worker:build` i ponovne objave Workera (Grokbotov token). Lokalna baza (q-stavke o sobama) nije mijenjana.
+
+Pitanja za direktora (WebBooking i web se ne slažu ili podatka nema):
+
+- Jednokrevetna soba, obiteljska soba s balkonom za do 7 osoba i wellness paket nisu među sobama na WebBookingu. Ostaju li na webu?
+- WebBooking: hotel ima **58** smještajnih jedinica; web kaže 60 soba (150 kreveta).
+- Ikone na WebBookingu: šapa (kućni ljubimci) kod soba, a uvjeti za ljubimce još nisu potvrđeni. Minibar/bar i posluga u sobu (zvonce) prikazani su samo kod „King” dvokrevetne; web navodi poslugu u sobu na upit kod svih starijih tipova. Što vrijedi?
+- Klimatizacija i Wi-Fi na WebBookingu su samo ikone; kuhalo za vodu i aparat za kavu ondje se ne spominju (dodano prema mailu). Uskladiti WebBooking?
+- Koje sobe imaju kadu, a koje tuš?
+- Twin: kreveti 2 × 90 ili 90 + 160 – opis na webu govori samo o dva odvojena ležaja od 90 cm.
+- Apartman za 7 osoba: koliko spavaćih soba/kupaonica, kat, pogled?
+- Opis hotela na WebBookingu kaže restoran s 220 mjesta (u skladu s webom).
+
 ## Čeka vlasnika / hotel
 
-- Fotografija u najavi O nama na naslovnici: ZD-4 ili z-74, z-76, z-101 (bira vlasnik).
+- Fotografija u najavi O nama na naslovnici: riješeno 12. 12. 2026., crno-bijela fotografija iz 1986.
+- 3–4 recenzije gostiju s Googlea (tekst šalje Filip) i popis klijenata kongresne dvorane.
 - Pregled poljskog prijevoda (izvorni govornik).
 - Pregled engleskog i poljskog prijevoda teksta o teambuildingu.
 - WebBooking (`brief/webbooking.md`): potvrda adrese, hotelId-a i parametara, podrška za poljski, poveznica ili widget te adresa rezervacija nakon zamjene weba zagi.hr (vidi Z4).
@@ -728,7 +794,7 @@ Provjere: `npm run check` bez grešaka, CI build, `npm test` (svih 11 skripti, 3
 - Broj mobitela za rezervacije u restoranu: 099 2348 086 (plakat Zimski meni) ili 099 228 3919 (ponuda švedskog stola). Brojevi za rezervacije restorana ostaju kakvi jesu; odluka kasnije (vlasnik).
 - Potvrda čemu služe dvije fotografije `*_n.jpg` iz privitka.
 - Raspored slika po sobama, uključujući slike za Standard dvokrevetnu s bračnim krevetom, „King” trokrevetnu i Apartman.
-- Broj gostiju za ta tri tipa te kreveti za „King” trokrevetnu i Apartman.
+- Broj gostiju i kreveti za nove tipove soba: riješeno 13. 12. 2026. prema WebBookingu.
 - Ostaju li na stranici wellness paket, jednokrevetna soba i obiteljska soba s balkonom za do 7 osoba (nisu na popisu iz maila)?
 - Smije li se „sa bračnim krevetom” u nazivu „King” dvokrevetne ispraviti u „s bračnim krevetom”?
 - Treba li na fotografiji ZD-4 zamutiti registarske oznake vozila?
@@ -755,3 +821,45 @@ Provjere: `npm run check` bez grešaka, CI build, `npm test` (svih 11 skripti, 3
 - U uvodu stranice O nama zamijeniti malu fotografiju pročelja (603 × 569 px) drugom slikom, jer ZD-4 iznad nje prikazuje istu zgradu.
 - Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
 - Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.
+
+## Fotografije na stranici Restoran (13. 12. 2026.)
+
+Grana `slike-po-mailu-gazde`; stanje prije izmjena je na grani `sigurnosna-kopija-2026-12-13`. Vrijedi za HR, EN i PL.
+
+- „Naša priča”: uz zagi43_080424 dodane su zagi44_080424 i zagi45_080424.
+- Proslave: novi niz „Restoran za grupne dolaske” sa z-1, z-2, z-3 i z-5; z-4 je velika slika iznad njega.
+- Nedjeljni ručak „Švedski stol”: uz glavnu sliku 4 dodane su slike 1, 2 i 3.
+- Klik na sliku u nizu otvara je preko cijelog zaslona (`PhotoStrip.astro`).
+- Dodatne fotografije zasad se ne mogu mijenjati u admin panelu.
+- Poljski i engleski naslov niza treba pregledati s ostalim prijevodima.
+- Čeka hotel: popis slika po sobama (tri tipa soba nemaju sliku).
+- Opisi fotografija restorana, grupa i švedskog stola skraćeni su i uljepšani (vide se ispod otvorene slike), na HR, EN i PL.
+- „Pečenica i krvavica” je sada „Pečenice i krvavice” (mail od 9. 11.). Iz maila čeka samo popis slika po sobama, koji šalje hotel.
+
+## Ugrađeni WebBooking (20. 12. 2026.)
+
+Grana `claude/determined-ritchie-ys9fko`, PR u `chatbot-mozak`. Vrijedi za HR, EN i PL.
+
+- `BOOKING.embedEnabled` je zadano `true` (`src/config/site.ts`, `.env.example`). Svi gumbi „Rezerviraj”, booking traka i gumb u chatbotu vode na /hr/rezervacija/, /en/booking/ i /pl/rezerwacja/ u istoj kartici, a ne na booknow.php.
+- `wbpSettings` ima `darktheme: '0'`. Blok s `#wbproot` je izvan okvira stranice i pune je širine (100 %).
+- Ispod widgeta ostaje rezervna poveznica na booknow.php (nova kartica) za slučaj da se widget ne učita.
+- `test:booking` provjerava ugrađeni booking; `test:chatbot` i `test:legal` usklađeni su (WBP smije učitavati samo stranica rezervacije).
+- Povratak na staro: `PUBLIC_WBP_EMBED_ENABLED=false`.
+- Pitanje za Filipa: stranica Kolačići kaže da web „ne učitava vanjske skripte”. Stranica rezervacije sada učitava skriptu s booking.webbookingpro.com, a ne znamo sprema li ona kolačiće. Tekst kolačića i privatnosti treba uskladiti kad Sigma potvrdi što widget sprema.
+- Widget radi na pregledu https://hotel-zagi-pregled-g01w.pages.dev/hr/rezervacija/ (Filip, 20. 12. 2026., mobitel): učitavaju se sobe, slike, opisi, ponude i cijene, a domena pregleda nije morala biti posebno odobrena. Zip: `pregled-2026-12-20-ugradeni-booking.zip` (nije u gitu).
+- check 0 grešaka, build prošao, svi testovi prolaze.
+
+## Imena grana s datumom i opisom (20. 12. 2026.)
+
+Filip je tražio jednoznačna imena grana: datum zadnjeg rada i kratak opis (`GGGG-MM-DD-opis`). Napravljene su kopije s istim commitom; stare grane nisu obrisane (brisanje grana radi samo Filip). PR #5 i dalje stoji na `claude/determined-ritchie-ys9fko`.
+
+| Stara grana | Nova grana | Što je u njoj |
+| --- | --- | --- |
+| `ccr-289e2320-5dttkl` | `2026-12-10-stanje-worker-i-uklonjen-broj` | PROGRESS nakon objave Workera i uklanjanja broja; testovi bez broja (PR #1) |
+| `claude/hotel-questions-brief-wwybbx` | `2026-12-10-pitanja-za-hotel` | brief i PDF pitanja za hotel (PR #2) |
+| `claude/chatbot-privatnost-ljubimci` | `2026-12-10-chatbot-privatnost-ljubimci` | privatnost za AI način chatbota, odgovor o ljubimcima (PR #3) |
+| `ccr-f5e62afa-klin43` | `2026-12-10-ljubimci-recepcija` | kućni ljubimci: javiti se recepciji (PR #4) |
+| `ccr-c0e98688-dthzhf` | `2026-12-13-restoran-sobe-brief` | fotografije i opisi restorana, specifikacije soba, pitanja za sastanak |
+| `claude/determined-ritchie-ys9fko` | `2026-12-20-ugradeni-booking` | ugrađeni WebBookingPro (PR #5) |
+
+Grane s ručno danim imenima (`finalizacija`, `pregled-1`, `chatbot-mozak`, `slike-po-mailu-gazde` …) nisu dirane. Nove grane ubuduće otvarati odmah u ovom obliku.

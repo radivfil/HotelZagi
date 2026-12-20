@@ -2,13 +2,18 @@
   "order": 2,
   "name": "Standard dvokrevetna soba s bračnim krevetom",
   "summary": "Moderno opremljena soba s bračnim krevetom i vlastitom kupaonicom.",
-  "beds": "Bračni krevet",
+  "description": [
+    "Površina do 18 m²."
+  ],
+  "beds": "Bračni krevet 160 × 200 cm",
+  "maxGuests": 2,
   "features": [
-    "Vlastita kupaonica",
+    "Kupaonica s tušem ili kadom i sušilom za kosu",
     "Televizor sa satelitskim programima",
+    "Hladnjak",
     "Kuhalo za vodu i aparat za kavu",
     "Telefon s izravnom linijom",
-    "Internetska veza",
+    "Radni stol s priključkom za internet",
     "Sustav „Smart room“ i detektor dima"
   ]
 }

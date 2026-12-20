@@ -23,11 +23,21 @@
     "image": {
       "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
       "alt": "Nakryty stół z czerwonymi świecami, różą i winem w coolerze na tle zielonej ściany z roślin"
-    }
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Odświętnie nakryty stół w restauracji"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detal odświętnie nakrytego stołu"
+      }
+    ]
   },
   "facts": [
     {
-      "value": "150",
+      "value": "220",
       "label": "miejsc w restauracji"
     },
     {
@@ -81,7 +91,7 @@
     "Zupa zagorska i zupa dyniowa",
     "Indyczka lub kaczka z mlincami",
     "Gotowana golonka (buncek)",
-    "Kiełbasy pečenica i krvavica",
+    "Kiełbasy pečenice i krvavice",
     "Wypieki bučnica i zlevanka",
     "Strucla orzechowa i strucla makowa",
     "Zagorskie štrukli – gotowane lub zapiekane"
@@ -109,7 +119,26 @@
     "image": {
       "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
       "alt": "Długi stół nakryty dla większej grupy, z kwiatami i serwetkami złożonymi w wachlarz"
-    }
+    },
+    "galleryHeading": "Restauracja na przyjazdy grupowe",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Sala restauracji przygotowana dla grupy"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Długi stół dla większego towarzystwa"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Długi stół nakryty na przyjazd grupy"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Nakryty stół gotowy na przyjęcie gości"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Wino",

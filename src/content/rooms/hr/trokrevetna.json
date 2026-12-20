@@ -3,16 +3,18 @@
   "name": "Standard trokrevetna soba",
   "summary": "Bračni krevet i dodatni ležaj – mjesta za obitelj s djetetom ili troje prijatelja.",
   "description": [
+    "Površina do 22 m².",
     "Trokrevetna soba opremljena je velikim bračnim krevetom i jednim ležajem širine 90 cm."
   ],
-  "beds": "Bračni krevet + 1 ležaj (90 cm)",
+  "beds": "1 krevet 90 × 200 cm i 1 krevet 160 × 200 cm",
   "maxGuests": 3,
   "features": [
     "Besplatan Wi-Fi",
     "LED TV sa satelitskim programima",
+    "Hladnjak",
     "Kuhalo za vodu i aparat za kavu",
     "Radni stol",
-    "Kupaonica s tušem i sušilom za kosu",
+    "Kupaonica s tušem ili kadom i sušilom za kosu",
     "Klimatizacija ljeti, grijanje zimi",
     "Telefon s izravnim biranjem",
     "Posluga u sobu na upit"

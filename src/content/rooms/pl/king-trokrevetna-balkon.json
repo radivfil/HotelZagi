@@ -2,13 +2,19 @@
   "order": 4,
   "name": "Pokój trzyosobowy „King” z balkonem",
   "summary": "Nowocześnie wyposażony pokój trzyosobowy z balkonem i własną łazienką.",
+  "description": [
+    "Powierzchnia do 24 m², z balkonem."
+  ],
+  "beds": "1 łóżko 90 × 200 cm i 1 łóżko 160 × 200 cm lub 180 × 200 cm",
+  "maxGuests": 3,
   "features": [
     "Balkon",
-    "Własna łazienka",
+    "Łazienka z prysznicem lub wanną i suszarką do włosów",
     "Telewizor z programami satelitarnymi",
+    "Lodówka",
     "Czajnik i ekspres do kawy",
     "Telefon z bezpośrednią linią",
-    "Łącze internetowe",
+    "Biurko z dostępem do internetu",
     "System „Smart room” i czujnik dymu"
   ]
 }

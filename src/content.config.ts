@@ -38,7 +38,8 @@ const textSection = z.object({
   paragraphs: z.array(z.string()).default([]).describe('Odlomci teksta'),
   list: z.array(z.string()).optional().describe('Popis (natuknice)'),
   image: image.optional(),
-  gallery: z.array(image).optional().describe('Dodatne fotografije ispod bloka (samo stranica O nama)'),
+  gallery: z.array(image).optional().describe('Dodatne fotografije ispod bloka (stranice O nama i Restoran)'),
+  galleryHeading: z.string().optional().describe('Naslov iznad dodatnih fotografija (samo stranica Restoran)'),
 });
 
 const pageHero = z.object({
@@ -173,6 +174,7 @@ const restaurantOffers = defineCollection({
     summary: z.string().describe('Kratki opis (1–2 rečenice)'),
     details: z.array(z.string()).default([]).describe('Detaljni opis ili popis jela – samo potvrđeni podaci'),
     image: image.optional(),
+    gallery: z.array(image).default([]).describe('Dodatne fotografije – prikazuju se samo u istaknutoj ponudi (veliki blok)'),
     prices: z
       .array(
         z.object({

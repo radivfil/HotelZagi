@@ -3,16 +3,18 @@
   "name": "Family room",
   "summary": "A family room with a double bed and two single beds – the whole family under one roof.",
   "description": [
+    "Up to 26 m², with a balcony.",
     "The family room has a large double bed and two 90 cm single beds. Hotel Zagi is family friendly – children are always welcome."
   ],
-  "beds": "Double bed + 2 single beds (90 cm)",
+  "beds": "2 beds 90 × 200 cm and 1 bed 160 × 200 cm or 180 × 200 cm",
   "maxGuests": 4,
   "features": [
     "Free Wi-Fi",
     "LED TV with satellite channels",
+    "Fridge",
     "Kettle and coffee machine",
     "Work desk",
-    "Bathroom with shower and hairdryer",
+    "Bathroom with shower or bathtub and hairdryer",
     "Air conditioning in summer, heating in winter",
     "Direct-dial telephone",
     "Room service on request"

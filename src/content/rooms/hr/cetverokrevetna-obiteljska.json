@@ -3,16 +3,18 @@
   "name": "Obiteljska soba",
   "summary": "Obiteljska soba s bračnim krevetom i dva ležaja – za cijelu obitelj pod jednim krovom.",
   "description": [
+    "Površina do 26 m², s balkonom.",
     "Obiteljska soba opremljena je velikim bračnim krevetom i dva ležaja širine 90 cm. Hotel Zagi je family friendly – djeca su kod nas uvijek dobrodošla."
   ],
-  "beds": "Bračni krevet + 2 ležaja (90 cm)",
+  "beds": "2 kreveta 90 × 200 cm i 1 krevet 160 × 200 cm ili 180 × 200 cm",
   "maxGuests": 4,
   "features": [
     "Besplatan Wi-Fi",
     "LED TV sa satelitskim programima",
+    "Hladnjak",
     "Kuhalo za vodu i aparat za kavu",
     "Radni stol",
-    "Kupaonica s tušem i sušilom za kosu",
+    "Kupaonica s tušem ili kadom i sušilom za kosu",
     "Klimatizacija ljeti, grijanje zimi",
     "Telefon s izravnim biranjem",
     "Posluga u sobu na upit"

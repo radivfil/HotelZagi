@@ -13,7 +13,18 @@
         "lokacija",
         "udaljenost od Zagreba",
         "koliko ste daleko od Zagreba",
-        "Oroslavje"
+        "Oroslavje",
+        "gdje je Zagi",
+        "gdje se nalazi Zagi",
+        "gdje je hotel",
+        "gdje je hotel Zagi",
+        "gdje ste",
+        "gdje se nalazite",
+        "gdje ste smješteni",
+        "u kojem ste mjestu",
+        "lokacija hotela",
+        "mapa",
+        "Google karte"
       ]
     },
     "en": {
@@ -24,7 +35,15 @@
         "location",
         "distance from Zagreb",
         "how far from Zagreb",
-        "Oroslavje"
+        "Oroslavje",
+        "where is Zagi",
+        "where is the hotel",
+        "where is Hotel Zagi",
+        "where are you",
+        "where are you located",
+        "hotel location",
+        "map",
+        "Google Maps"
       ]
     },
     "pl": {
@@ -36,7 +55,15 @@
         "położenie",
         "odległość od Zagrzebia",
         "jak daleko od Zagrzebia",
-        "Oroslavje"
+        "Oroslavje",
+        "gdzie jest Zagi",
+        "gdzie jest hotel",
+        "gdzie jest Hotel Zagi",
+        "gdzie jesteście",
+        "gdzie się znajdujecie",
+        "lokalizacja hotelu",
+        "mapa",
+        "Mapy Google"
       ]
     },
     "pregled": {
