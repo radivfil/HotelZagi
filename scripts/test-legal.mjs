@@ -32,7 +32,10 @@ await hideDevToolbar(context);
 const page = await context.newPage();
 const external = new Set();
 const origin = new URL(BASE).origin;
-page.on('request', (r) => !r.url().startsWith(origin) && !/^(data|blob):/.test(r.url()) && external.add(r.url()));
+// Iznimka: ugrađeni WebBookingPro (odobren) smije se učitati samo na stranicama rezervacije
+const BOOKING_PAGES = /^\/(?:[^/]+\/)*(?:hr\/rezervacija|en\/booking|pl\/rezerwacja)\/$/;
+const isWbp = (r) => new URL(r.url()).hostname === 'booking.webbookingpro.com' && BOOKING_PAGES.test(new URL(r.frame().url()).pathname);
+page.on('request', (r) => !r.url().startsWith(origin) && !/^(data|blob):/.test(r.url()) && !isWbp(r) && external.add(r.url()));
 const errors = { links: [], stored: [], overflow: [], forms: [], sent: [] };
 
 for (const file of pages) {

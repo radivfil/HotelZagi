@@ -12,8 +12,8 @@ export interface BookingParams {
 }
 
 /**
- * URL rezervacije. Uz WBP_EMBED_ENABLED=false vodi na postojeću stranicu hotela
- * (booknow.php?jez=hr), inače na ugrađenu stranicu /hr/rezervacija/.
+ * URL rezervacije. Zadano (WBP_EMBED_ENABLED=true) vodi na ugrađenu stranicu /hr/rezervacija/,
+ * a uz WBP_EMBED_ENABLED=false na postojeću stranicu hotela (booknow.php?jez=hr).
  */
 export function bookingHref(locale: string, params: BookingParams = {}): string {
   const p = BOOKING.params;

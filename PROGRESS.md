@@ -821,6 +821,7 @@ Pitanja za direktora (WebBooking i web se ne slažu ili podatka nema):
 - U uvodu stranice O nama zamijeniti malu fotografiju pročelja (603 × 569 px) drugom slikom, jer ZD-4 iznad nje prikazuje istu zgradu.
 - Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
 - Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.
+- Imena grana uskladiti s datumom i sadržajem (Filip, 20. 12. 2026.), npr. `2026-12-20-ugradeni-booking`. Automatski nazivi (`ccr-…`, `claude/determined-ritchie-…`) ne govore što je u grani. Grane se po pravilima ne brišu: preimenovanje znači novu granu s istim commitom, a staru briše Filip ako želi.
 
 ## Fotografije na stranici Restoran (13. 12. 2026.)
 
@@ -835,3 +836,16 @@ Grana `slike-po-mailu-gazde`; stanje prije izmjena je na grani `sigurnosna-kopij
 - Čeka hotel: popis slika po sobama (tri tipa soba nemaju sliku).
 - Opisi fotografija restorana, grupa i švedskog stola skraćeni su i uljepšani (vide se ispod otvorene slike), na HR, EN i PL.
 - „Pečenica i krvavica” je sada „Pečenice i krvavice” (mail od 9. 11.). Iz maila čeka samo popis slika po sobama, koji šalje hotel.
+
+## Ugrađeni WebBooking (20. 12. 2026.)
+
+Grana `claude/determined-ritchie-ys9fko`, PR u `chatbot-mozak`. Vrijedi za HR, EN i PL.
+
+- `BOOKING.embedEnabled` je zadano `true` (`src/config/site.ts`, `.env.example`). Svi gumbi „Rezerviraj”, booking traka i gumb u chatbotu vode na /hr/rezervacija/, /en/booking/ i /pl/rezerwacja/ u istoj kartici, a ne na booknow.php.
+- `wbpSettings` ima `darktheme: '0'`. Blok s `#wbproot` je izvan okvira stranice i pune je širine (100 %).
+- Ispod widgeta ostaje rezervna poveznica na booknow.php (nova kartica) za slučaj da se widget ne učita.
+- `test:booking` provjerava ugrađeni booking; `test:chatbot` i `test:legal` usklađeni su (WBP smije učitavati samo stranica rezervacije).
+- Povratak na staro: `PUBLIC_WBP_EMBED_ENABLED=false`.
+- Pitanje za Filipa: stranica Kolačići kaže da web „ne učitava vanjske skripte”. Stranica rezervacije sada učitava skriptu s booking.webbookingpro.com, a ne znamo sprema li ona kolačiće. Tekst kolačića i privatnosti treba uskladiti kad Sigma potvrdi što widget sprema.
+- Widget se iz cloud sesije nije mogao učitati (booking.webbookingpro.com nije dopušten u mreži), pa izgled widgeta treba provjeriti na pregledu.
+- check 0 grešaka, build prošao, svi testovi prolaze.

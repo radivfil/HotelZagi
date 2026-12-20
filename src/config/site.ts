@@ -36,9 +36,10 @@ export const BOOKING = {
   hotelId: env.PUBLIC_WBP_HOTEL_ID || '33419',
   /**
    * WBP_EMBED_ENABLED – jedna zastavica za uključivanje ugrađenog widgeta.
-   * false: gumbi vode na `url`. true: gumbi vode na /hr/rezervacija/, /en/booking/ i /pl/rezerwacja/.
+   * true (zadano): gumbi vode na /hr/rezervacija/, /en/booking/ i /pl/rezerwacja/ u istoj kartici.
+   * false: gumbi vode na `url` (stari booknow.php) u novoj kartici.
    */
-  embedEnabled: flag(env.PUBLIC_WBP_EMBED_ENABLED, false),
+  embedEnabled: flag(env.PUBLIC_WBP_EMBED_ENABLED, true),
   /** Manifest WBP skripte (isti način učitavanja kao na postojećoj booknow.php) */
   embedManifestUrl: 'https://booking.webbookingpro.com/asset-manifest.json',
   embedBaseUrl: 'https://booking.webbookingpro.com/',
