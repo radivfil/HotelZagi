@@ -821,7 +821,6 @@ Pitanja za direktora (WebBooking i web se ne slažu ili podatka nema):
 - U uvodu stranice O nama zamijeniti malu fotografiju pročelja (603 × 569 px) drugom slikom, jer ZD-4 iznad nje prikazuje istu zgradu.
 - Naziv države u adresi („Hrvatska” u `settings/global.json`) prevesti po jeziku; sada je isti na HR, EN i PL.
 - Naziv restorana u strukturiranim podacima („Restoran Hotel Zagi”) prevesti po jeziku; sada je isti na HR, EN i PL.
-- Imena grana uskladiti s datumom i sadržajem (Filip, 20. 12. 2026.), npr. `2026-12-20-ugradeni-booking`. Automatski nazivi (`ccr-…`, `claude/determined-ritchie-…`) ne govore što je u grani. Grane se po pravilima ne brišu: preimenovanje znači novu granu s istim commitom, a staru briše Filip ako želi.
 
 ## Fotografije na stranici Restoran (13. 12. 2026.)
 
@@ -849,3 +848,18 @@ Grana `claude/determined-ritchie-ys9fko`, PR u `chatbot-mozak`. Vrijedi za HR, E
 - Pitanje za Filipa: stranica Kolačići kaže da web „ne učitava vanjske skripte”. Stranica rezervacije sada učitava skriptu s booking.webbookingpro.com, a ne znamo sprema li ona kolačiće. Tekst kolačića i privatnosti treba uskladiti kad Sigma potvrdi što widget sprema.
 - Widget se iz cloud sesije nije mogao učitati (booking.webbookingpro.com nije dopušten u mreži), pa izgled widgeta treba provjeriti na pregledu.
 - check 0 grešaka, build prošao, svi testovi prolaze.
+
+## Imena grana s datumom i opisom (20. 12. 2026.)
+
+Filip je tražio jednoznačna imena grana: datum zadnjeg rada i kratak opis (`GGGG-MM-DD-opis`). Napravljene su kopije s istim commitom; stare grane nisu obrisane (brisanje grana radi samo Filip). PR #5 i dalje stoji na `claude/determined-ritchie-ys9fko`.
+
+| Stara grana | Nova grana | Što je u njoj |
+| --- | --- | --- |
+| `ccr-289e2320-5dttkl` | `2026-12-10-stanje-worker-i-uklonjen-broj` | PROGRESS nakon objave Workera i uklanjanja broja; testovi bez broja (PR #1) |
+| `claude/hotel-questions-brief-wwybbx` | `2026-12-10-pitanja-za-hotel` | brief i PDF pitanja za hotel (PR #2) |
+| `claude/chatbot-privatnost-ljubimci` | `2026-12-10-chatbot-privatnost-ljubimci` | privatnost za AI način chatbota, odgovor o ljubimcima (PR #3) |
+| `ccr-f5e62afa-klin43` | `2026-12-10-ljubimci-recepcija` | kućni ljubimci: javiti se recepciji (PR #4) |
+| `ccr-c0e98688-dthzhf` | `2026-12-13-restoran-sobe-brief` | fotografije i opisi restorana, specifikacije soba, pitanja za sastanak |
+| `claude/determined-ritchie-ys9fko` | `2026-12-20-ugradeni-booking` | ugrađeni WebBookingPro (PR #5) |
+
+Grane s ručno danim imenima (`finalizacija`, `pregled-1`, `chatbot-mozak`, `slike-po-mailu-gazde` …) nisu dirane. Nove grane ubuduće otvarati odmah u ovom obliku.
