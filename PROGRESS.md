@@ -846,7 +846,7 @@ Grana `claude/determined-ritchie-ys9fko`, PR u `chatbot-mozak`. Vrijedi za HR, E
 - `test:booking` provjerava ugrađeni booking; `test:chatbot` i `test:legal` usklađeni su (WBP smije učitavati samo stranica rezervacije).
 - Povratak na staro: `PUBLIC_WBP_EMBED_ENABLED=false`.
 - Pitanje za Filipa: stranica Kolačići kaže da web „ne učitava vanjske skripte”. Stranica rezervacije sada učitava skriptu s booking.webbookingpro.com, a ne znamo sprema li ona kolačiće. Tekst kolačića i privatnosti treba uskladiti kad Sigma potvrdi što widget sprema.
-- Widget se iz cloud sesije nije mogao učitati (booking.webbookingpro.com nije dopušten u mreži), pa izgled widgeta treba provjeriti na pregledu.
+- Widget radi na pregledu https://hotel-zagi-pregled-g01w.pages.dev/hr/rezervacija/ (Filip, 20. 12. 2026., mobitel): učitavaju se sobe, slike, opisi, ponude i cijene, a domena pregleda nije morala biti posebno odobrena. Zip: `pregled-2026-12-20-ugradeni-booking.zip` (nije u gitu).
 - check 0 grešaka, build prošao, svi testovi prolaze.
 
 ## Imena grana s datumom i opisom (20. 12. 2026.)
