@@ -863,3 +863,20 @@ Filip je tražio jednoznačna imena grana: datum zadnjeg rada i kratak opis (`GG
 | `claude/determined-ritchie-ys9fko` | `2026-12-20-ugradeni-booking` | ugrađeni WebBookingPro (PR #5) |
 
 Grane s ručno danim imenima (`finalizacija`, `pregled-1`, `chatbot-mozak`, `slike-po-mailu-gazde` …) nisu dirane. Nove grane ubuduće otvarati odmah u ovom obliku.
+
+## Aktualno, recenzije i izmjene sadržaja (26. 12. 2026.)
+
+Grana `2026-12-26-aktualno-recenzije-izmjene` (od `2026-12-20-ugradeni-booking`, `da98ce9`). Vrijedi za HR, EN i PL. Ništa nije spojeno ni poslano na GitHub.
+
+- **Sobe:** uklonjeni „Dvokrevetna soba s wellness paketom” (`rooms/*/wellness-paket.json`) i odjeljak „Ostali tipovi soba” (jednokrevetna i obiteljska za 7 osoba). Uklonjene su i njihove oznake prijevoda u `admin/prijevodi.json`. Wellness paketi na stranici Wellness i u chatbotu ostaju jer nisu tip sobe.
+- **O nama:** u uvodu je umjesto rozog pročelja (`hotel/hotel-zagi-procelje.jpg`, iz brošure) nova fotografija bijelog pročelja `hotel/hotel-zagi-bijelo-procelje.jpg` (optimizirana z-74 iz `brief/slike/originali/web – kopija/`, 1920 px, bez EXIF-a). Izrez je 4/3. ZD-4 na vrhu stranice i u galeriji nije diran. Rozo pročelje ostaje u galeriji.
+- **Kontakti** (Filip je tražio ovu izmjenu, iznimka od pravila o brojevima): oznaka „Mobitel” je uklonjena. Ključ `phones.mobile` preimenovan je u `phones.restaurant`, broj je isti. Stranica Kontakt, podnožje, JSON-LD (`contactPoint`) i chatbot (q003, znanje Workera) prikazuju Hotel +385 49 284 666, Restoran +385 99 228 3919, Recepcija +385 99 234 8086 te info@, recepcija@ i novu adresu uprava@zagi.hr (`emails.management`).
+- **Aktualno** (`/hr/aktualno/`, `/en/news/`, `/pl/aktualnosci/`): peta stavka glavnog izbornika i stavka u podnožju. Objave su u kolekciji `news` (`src/content/news/<jezik>/*.json`): naslov, datum, sažetak, tekst, fotografija s opisom, kategorija, isticanje i oznaka aktivnosti (aktivno, završeno, skriveno). Zasad nema nijedne objave. Stranica prikazuje dvije potvrđene aktivne ponude restorana (nedjeljni švedski stol, zimski meni) s poveznicom na Restoran. Kad nema ničega, prikazuje se prazno stanje. Između 1024 i 1279 px izbornik je malo gušći, da sva tri jezika stanu u jedan red.
+- **Admin panel:** nova cjelina „Aktualno / Novosti” po uzoru na Bunčićev panel novosti: dodavanje, uređivanje, skrivanje (oznaka „Skriveno”) i brisanje objave na svim jezicima. Isto radi i u demo panelu (samo localStorage). `test:admin` i `test:admin-demo` to provjeravaju.
+- **Recenzije:** na naslovnici je 7 Google recenzija s 5/5 koje je poslao Filip, uz postojeću ocjenu i poveznicu. Na računalu su stupci kartica, na mobitelu klizač. EN i PL su vjerni prijevodi s oznakom „Google review” / „Opinia Google · Przetłumaczono z chorwackiego”. Recenzije ne ulaze u znanje chatbota.
+
+Prijedlozi i pitanja (ne raditi bez odobrenja):
+
+- `test:legal` pada na „nijedna stranica ne poziva druge poslužitelje”. Na stranicama rezervacije widget WebBookingPro sada učitava i `secure.webbookingpro.com` (bapi) i `cdn.webbookingpro.com` (slike soba), a iznimka u testu dopušta samo `booking.webbookingpro.com`. Booking nije diran na ovoj grani. Treba odlučiti hoće li se iznimka proširiti na te dvije domene, uz usklađivanje teksta o kolačićima (vidi gore, 20. 12.).
+- Na fotografiji z-74 vide se automobili. Registarske oznake su sitne i pod kutom, ali vrijedi isto pitanje kao za ZD-4 (G3).
+- Pitanje za hotel: tko uređuje objave za Aktualno i koje kategorije žele (sada: Novost, Ponuda, Događanje, Obavijest)?
