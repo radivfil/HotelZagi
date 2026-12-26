@@ -1,5 +1,9 @@
 const LANG = { hr: 'Hrvatski', en: 'Engleski', pl: 'Poljski' };
 const OFFER_STATUS = { aktivno: 'Aktivno', uskoro: 'Uskoro', arhivirano: 'Arhivirano' };
+const NEWS_STATUS = { aktivno: 'Aktivno', zavrseno: 'Završeno', skriveno: 'Skriveno' };
+const isNews = (id) => id.startsWith('objava/');
+/** 2026-12-26 → 26. 12. 2026. */
+const hrDate = (iso) => (iso ? iso.split('-').map(Number).reverse().join('. ') + '.' : '');
 const $ = (id) => document.getElementById(id);
 let dirty = false;
 let current = location.hash;
@@ -79,8 +83,18 @@ function sectionPage(section) {
     el('li', {},
       el('a', { href: entryHref(e.id) }, e.title),
       e.offerStatus && badge(OFFER_STATUS[e.offerStatus], e.offerStatus === 'aktivno' ? 'ok' : 'plain'),
+      e.newsStatus && badge(NEWS_STATUS[e.newsStatus], e.newsStatus === 'aktivno' ? 'ok' : 'plain'),
+      e.date && el('span', { className: 'hint' }, hrDate(e.date)),
       ['en', 'pl'].map((l) => e.status[l].missing ? badge(`${l.toUpperCase()}: nema prijevoda`) : e.status[l].stale.length > 0 && badge(`${l.toUpperCase()}: ažurirati ${e.status[l].stale.length}`))));
-  return [el('h1', {}, section.title), section.images > 0 && el('p', { className: 'lead' }, `Mjesta za fotografije u ovoj cjelini: ${section.images}`), el('ul', { className: 'entries' }, rows), section.id === 'ponude' && newOfferForm()].filter(Boolean);
+  const news = section.id === 'aktualno';
+  return [
+    el('h1', {}, section.title),
+    news && el('p', { className: 'lead' }, 'Objave za stranicu Aktualno: novosti, obavijesti, događanja i ponude. Objavu sakrijete oznakom „Skriveno”, a trajno je uklanjate gumbom „Obriši objavu” na dnu objave.'),
+    !news && section.images > 0 && el('p', { className: 'lead' }, `Mjesta za fotografije u ovoj cjelini: ${section.images}`),
+    rows.length ? el('ul', { className: 'entries' }, rows) : el('p', { className: 'hint', id: 'no-entries' }, 'Još nema objava. Stranica Aktualno prikazuje aktualne ponude restorana ili poruku da trenutačno nema novosti.'),
+    section.id === 'ponude' && newOfferForm(),
+    news && newNewsForm(),
+  ].filter(Boolean);
 }
 
 function newOfferForm() {
@@ -104,6 +118,48 @@ function newOfferForm() {
     }
   });
   return form;
+}
+
+function newNewsForm() {
+  const error = el('p', { className: 'error', role: 'alert' });
+  const form = el('form', { className: 'panel', id: 'new-news' },
+    el('h2', {}, 'Nova objava'),
+    el('p', { className: 'hint' }, 'Nova objava nastaje skrivena, s današnjim datumom. Na stranici se vidi kad joj oznaku aktivnosti promijenite u „Aktivno” ili „Završeno”, i to samo na jezicima na kojima je prevedena.'),
+    el('label', {}, 'Naslov', el('input', { name: 'title', required: true, maxLength: 120 })),
+    el('label', {}, 'Sažetak', el('textarea', { name: 'summary', required: true, rows: 2, maxLength: 300 })),
+    error,
+    el('button', { className: 'btn' }, 'Dodaj objavu'));
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    error.textContent = '';
+    try {
+      const { id } = await api('/api/news', Object.fromEntries(new FormData(form)));
+      dirty = false;
+      location.hash = entryHref(id);
+    } catch (e) {
+      error.textContent = e.message;
+    }
+  });
+  return form;
+}
+
+/** Trajno brisanje objave (svi jezici), uz potvrdu. */
+function deleteNewsButton(entry) {
+  const error = el('p', { className: 'error', role: 'alert' });
+  const button = el('button', { type: 'button', className: 'btn btn--danger', id: 'delete-news' }, 'Obriši objavu');
+  button.addEventListener('click', async () => {
+    if (!confirm(`Trajno obrisati objavu „${entry.title}” na svim jezicima? Ako je želite samo maknuti sa stranice, odaberite oznaku „Skriveno”.`)) return;
+    error.textContent = '';
+    try {
+      await api(`/api/news-delete?id=${encodeURIComponent(entry.id)}`, { version: entry.version });
+      dirty = false;
+      toast('Objava je obrisana.');
+      location.hash = '#/cjelina/aktualno';
+    } catch (e) {
+      error.textContent = e.message;
+    }
+  });
+  return el('section', { className: 'panel danger' }, el('h2', {}, 'Brisanje'), el('p', { className: 'hint' }, 'Briše objavu na hrvatskom, engleskom i poljskom.'), error, button);
 }
 
 // ---------------------------------------------------------------- uređivanje unosa
@@ -224,7 +280,7 @@ function entryPage(entry) {
       touch();
     });
     return el('div', { className: 'notice' },
-      el('p', {}, `${LANG[lang]}: ponuda još nema prijevod i na tom se jeziku ne prikazuje. Popunite sva polja koja su popunjena na hrvatskom, pa potvrdite.`),
+      el('p', {}, `${LANG[lang]}: ${isNews(entry.id) ? 'objava' : 'ponuda'} još nema prijevod i na tom se jeziku ne prikazuje. Popunite sva polja koja su popunjena na hrvatskom, pa potvrdite.`),
       el('label', { className: 'check' }, check, `Cijeli prijevod je provjeren (${LANG[lang].toLowerCase()})`));
   });
 
@@ -255,7 +311,7 @@ function entryPage(entry) {
       saveBtn.disabled = false;
     }
   });
-  return [el('h1', {}, entry.title), form];
+  return [el('h1', {}, entry.title), form, isNews(entry.id) && deleteNewsButton(entry)].filter(Boolean);
 }
 
 // ---------------------------------------------------------------- navigacija

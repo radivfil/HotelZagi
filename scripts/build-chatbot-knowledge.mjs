@@ -25,11 +25,12 @@ const kontakti = {
   telefoni: [
     { oznaka: 'reception', broj: g.phones.reception },
     { oznaka: 'main', broj: g.phones.main },
-    { oznaka: 'mobile', broj: g.phones.mobile },
+    { oznaka: 'restaurant', broj: g.phones.restaurant },
   ].filter((t) => t.broj),
   emailovi: [
     { oznaka: 'reception', adresa: g.emails.reception },
     { oznaka: 'info', adresa: g.emails.info },
+    { oznaka: 'management', adresa: g.emails.management },
   ].filter((e) => e.adresa),
 };
 const sluzbeni = { telefoni: Object.values(g.phones), emailovi: Object.values(g.emails) };
@@ -39,7 +40,7 @@ const sluzbeniBlok = [
   '# Official hotel data',
   `${g.hotelName} (${g.legalName}), ${g.stars}-star hotel, open since ${g.foundedYear}.`,
   `Address: ${a.street}, ${a.postalCode} ${a.city}, ${a.region}, ${a.country}.`,
-  `Phones: reception ${g.phones.reception}; main line ${g.phones.main}; hotel mobile ${g.phones.mobile}. E-mail: reception ${g.emails.reception}; general ${g.emails.info}.`,
+  `Phones: reception ${g.phones.reception}; main line ${g.phones.main}; restaurant ${g.phones.restaurant}. E-mail: reception ${g.emails.reception}; general ${g.emails.info}; management ${g.emails.management}.`,
   `Facts: ${f.rooms} rooms, ${f.beds} beds; restaurant seats ${f.restaurantSeats}; conference hall up to ${f.conferenceCapacity} people, small hall up to ${f.smallHallCapacity}; about ${f.distanceZagrebKm} km / ${f.distanceZagrebMin} minutes by car from Zagreb.`,
 ].join('\n');
 
@@ -60,11 +61,11 @@ const qaBlok = [
 ].join('\n\n');
 
 // ---------------------------------------------------------------- javni sadržaj weba
-/** Ključevi koji nisu vidljiv tekst (slike, poveznice, oznake, SEO) ili su cijene. */
-const PRESKOCI = new Set(['seo', 'image', 'images', 'src', 'alt', 'href', 'url', 'icon', 'file', 'ogImage', 'id', 'prices', 'price', 'amount', 'order', 'featured', 'example', 'status', 'type', 'validFrom', 'validTo', 'cta', 'slider', 'mapUrl', 'map', 'embed', 'brochures', 'gallery', 'photos', 'slug', 'draft', 'eyebrow', 'label', 'ariaLabel', 'linkLabel', 'buttonLabel', 'quote']);
+/** Ključevi koji nisu vidljiv tekst (slike, poveznice, oznake, SEO), cijene ili mišljenja gostiju (recenzije nisu podatak o hotelu). */
+const PRESKOCI = new Set(['seo', 'image', 'images', 'src', 'alt', 'href', 'url', 'icon', 'file', 'ogImage', 'id', 'prices', 'price', 'amount', 'order', 'featured', 'example', 'status', 'type', 'validFrom', 'validTo', 'cta', 'slider', 'mapUrl', 'map', 'embed', 'brochures', 'gallery', 'photos', 'slug', 'draft', 'eyebrow', 'label', 'ariaLabel', 'linkLabel', 'buttonLabel', 'quote', 'guestReviews']);
 /** Stranice koje su pravni tekst, galerija ili sama rezervacija: nisu korisne za odgovore. */
 const STRANICE_BEZ = new Set(['booking', 'cookies', 'imprint', 'privacy', 'gallery']);
-const ZBIRKE = ['pages', 'rooms', 'restaurant', 'restaurant-offers', 'wellness', 'conference', 'settings'];
+const ZBIRKE = ['pages', 'rooms', 'restaurant', 'restaurant-offers', 'news', 'wellness', 'conference', 'settings'];
 const danas = new Date().toISOString().slice(0, 10);
 let izbacenoCijena = 0;
 const vidjeno = new Set();
@@ -88,6 +89,8 @@ function objavljeno(zbirka, ime, d) {
   if (zbirka === 'pages' && STRANICE_BEZ.has(ime)) return false;
   if (d.draft === true || d.published === false) return false;
   if (zbirka === 'restaurant-offers') return d.status === 'aktivno' && !d.example && (!d.validTo || d.validTo >= danas) && (!d.validFrom || d.validFrom <= danas);
+  // Aktualno: samo objave koje su na stranici; „završeno” je stara obavijest, ne aktualan podatak
+  if (zbirka === 'news') return d.status === 'aktivno';
   return true;
 }
 

@@ -82,10 +82,26 @@ const offer = () => [
   group('Fotografija', image('image', 'Fotografija ili plakat', 'restaurant')),
 ];
 
+/** Aktualno: polja po uzoru na panel novosti (naslov, datum objave, sažetak, naslovna fotografija s opisom, kategorija, istaknuto, tekst). */
+export const NEWS_CATEGORIES = { novost: 'Novost', ponuda: 'Ponuda', dogadanje: 'Događanje', obavijest: 'Obavijest' };
+export const NEWS_STATUS = { aktivno: 'Aktivno (vidljivo, oznaka „Aktivno”)', zavrseno: 'Završeno (vidljivo, oznaka „Završeno”)', skriveno: 'Skriveno (ne prikazuje se)' };
+
+const newsPost = () => [
+  group(
+    'Prikaz',
+    neutral('status', 'Oznaka aktivnosti', 'select', { options: NEWS_STATUS }),
+    neutral('date', 'Datum objave (najnovije su prve)', 'date'),
+    neutral('category', 'Kategorija', 'select', { options: NEWS_CATEGORIES }),
+    neutral('featured', 'Istaknuta objava (velika, na vrhu stranice)', 'checkbox'),
+  ),
+  group('Tekst', text('title', 'Naslov'), long('summary', 'Sažetak (kratki opis na kartici)'), lines('body', 'Tekst objave (odlomci)', { optional: true, keepEmpty: true })),
+  group('Naslovna fotografija', image('image', 'Naslovna fotografija', 'news')),
+];
+
 const roomsPage = (d) => [
   hero('rooms'),
   block(d, 'intro', 'Uvod', 'rooms'),
-  ...d.sections.map((s, i) => block(d, `sections.${i}`, s.heading, 'rooms')),
+  ...(d.sections ?? []).map((s, i) => block(d, `sections.${i}`, s.heading, 'rooms')),
   group('Poziv na dnu stranice', text('cta.heading', 'Naslov'), long('cta.text', 'Tekst'), text('cta.primary.label', 'Prvi gumb'), text('cta.secondary.label', 'Drugi gumb')),
 ];
 
@@ -153,6 +169,7 @@ export const SECTIONS = [
       { id: 'ponude-naslovi', title: 'Naslovi bloka ponuda', file: 'restaurant/{lang}/page.json', spec: offerHeadings },
     ],
   },
+  { id: 'aktualno', title: 'Aktualno / Novosti', sources: [{ id: 'objava', titlePath: 'title', file: 'news/{lang}/*.json', spec: newsPost }] },
   { id: 'jelovnik', title: 'Jelovnik', sources: [{ id: 'jelovnik', title: 'Jela i specijaliteti', file: 'restaurant/{lang}/page.json', spec: menu }] },
   // Sva pitanja su u jednoj datoteci, a jezici unutar svake stavke
   { id: 'chatbot', title: 'Chatbot', sources: [{ id: 'pitanje', titlePath: 'pitanje', items: 'src/chatbot/knowledge/baza.json', spec: question }] },

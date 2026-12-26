@@ -99,7 +99,7 @@ ok([...alts].flatMap(([src, e]) => (LANGS.some((l) => !e[l]) ? [`${src}: nema na
 // ---------------------------------------------------------------- JSON-LD
 // Potvrđeno u brief/podaci-tvrtke.md i brief/chatbot.xlsx („Potvrđeno”); popis TODO-a je u src/lib/schema.ts
 const ALLOWED = {
-  Hotel: ['name', 'legalName', 'taxID', 'url', 'logo', 'image', 'telephone', 'email', 'address', 'hasMap', 'amenityFeature'],
+  Hotel: ['name', 'legalName', 'taxID', 'url', 'logo', 'image', 'telephone', 'email', 'contactPoint', 'address', 'hasMap', 'amenityFeature'],
   Restaurant: ['name', 'description', 'url', 'image', 'telephone', 'address', 'servesCuisine', 'acceptsReservations', 'containedInPlace'],
   DaySpa: ['name', 'description', 'url', 'image', 'telephone', 'email', 'address', 'openingHoursSpecification', 'containedInPlace'],
   EventVenue: ['name', 'url', 'image', 'address', 'containedInPlace'],
@@ -118,6 +118,13 @@ ok(pages.flatMap((p) => p.jsonLd.flatMap((raw) => {
   (found[d['@type']] ??= []).push(p.lang);
   const out = Object.keys(d).filter((k) => !k.startsWith('@') && !ALLOWED[d['@type']]?.includes(k)).map((k) => `nepotvrđeno polje ${d['@type']}.${k}`);
   for (const [k, values] of Object.entries(COMPANY)) if (d[k] && !values.includes(d[k])) out.push(`${k}: ${d[k]}`);
+  // Kontakti: hotel, restoran i recepcija (Filip, 26. 12. 2026.) te tri službene adrese
+  const CONTACTS = { telephone: ['+38549284666', '+385992283919', '+385992348086'], email: ['info@zagi.hr', 'recepcija@zagi.hr', 'uprava@zagi.hr'] };
+  if (d.contactPoint) {
+    const points = d.contactPoint.map((c) => `${c.contactType}:${c.telephone ?? ''}:${c.email ?? ''}`).join();
+    if (points !== 'hotel:+38549284666:info@zagi.hr,restaurant:+385992283919:,reception:+385992348086:recepcija@zagi.hr,management::uprava@zagi.hr') out.push(`contactPoint: ${points}`);
+    for (const c of d.contactPoint) for (const [k, values] of Object.entries(CONTACTS)) if (c[k] && !values.includes(c[k])) out.push(`contactPoint.${k}: ${c[k]}`);
+  }
   if (d.address && JSON.stringify(d.address) !== JSON.stringify({ '@type': 'PostalAddress', streetAddress: 'Milana Prpića 46', postalCode: '49243', addressLocality: 'Oroslavje', addressCountry: 'HR' })) out.push('adresa');
   for (const url of [d.url, d.logo, d.image].flat().filter(Boolean)) if (!url.startsWith(origin)) out.push(`adresa izvan stranice: ${url}`);
   return out.map((o) => `${p.file}: ${o}`);

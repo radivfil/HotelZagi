@@ -34,7 +34,7 @@ export async function getGlobal() {
   if (!entry) throw new Error('Nedostaje src/content/settings/global.json');
   const d = entry.data;
   // Telefoni se ne smiju prelomiti unutar broja (tel: poveznice ionako uklanjaju razmake)
-  return { ...d, phones: { main: typo(d.phones.main, ''), mobile: typo(d.phones.mobile, ''), reception: typo(d.phones.reception, '') } };
+  return { ...d, phones: { main: typo(d.phones.main, ''), restaurant: typo(d.phones.restaurant, ''), reception: typo(d.phones.reception, '') } };
 }
 
 export async function getSettings(locale: string) {

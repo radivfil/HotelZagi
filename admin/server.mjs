@@ -65,6 +65,8 @@ export function createServer({ root = REPO, onImages = optimizeImages } = {}) {
       const body = await readJson(req);
       const run = async () => {
         if (url.pathname === '/api/offer') return model.createOffer(body);
+        if (url.pathname === '/api/news') return model.createNews(body);
+        if (url.pathname === '/api/news-delete') return model.deleteNews(url.searchParams.get('id'), body);
         if (url.pathname !== '/api/entry') throw new UserError('Nije pronađeno.', 404);
         const { images } = await model.save(url.searchParams.get('id'), body);
         let warning;

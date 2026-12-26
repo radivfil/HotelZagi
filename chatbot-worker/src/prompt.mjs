@@ -7,9 +7,9 @@ export const JEZICI = ['hr', 'en', 'pl'];
 export const jezik = (l) => (JEZICI.includes(l) ? l : 'en');
 
 const OZNAKE = {
-  hr: { main: 'Centrala', reception: 'Recepcija', mobile: 'Mobitel hotela', info: 'Opće informacije' },
-  en: { main: 'Main line', reception: 'Reception', mobile: 'Hotel mobile', info: 'General enquiries' },
-  pl: { main: 'Centrala', reception: 'Recepcja', mobile: 'Telefon komórkowy hotelu', info: 'Informacje ogólne' },
+  hr: { main: 'Centrala', reception: 'Recepcija', restaurant: 'Restoran', info: 'Opće informacije', management: 'Uprava' },
+  en: { main: 'Main line', reception: 'Reception', restaurant: 'Restaurant', info: 'General enquiries', management: 'Management' },
+  pl: { main: 'Centrala', reception: 'Recepcja', restaurant: 'Restauracja', info: 'Informacje ogólne', management: 'Zarząd' },
 };
 
 /**

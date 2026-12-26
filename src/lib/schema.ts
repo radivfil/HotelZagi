@@ -37,6 +37,17 @@ function address(g: Global) {
   };
 }
 
+/** Službeni kontakti iz settings/global.json: hotel, restoran, recepcija i uprava. */
+function contactPoints(g: Global) {
+  const point = (contactType: string, extra: { telephone?: string; email?: string }) => ({ '@type': 'ContactPoint', contactType, ...extra });
+  return [
+    point('hotel', { telephone: telE164(g.phones.main), email: g.emails.info }),
+    point('restaurant', { telephone: telE164(g.phones.restaurant) }),
+    point('reception', { telephone: telE164(g.phones.reception), email: g.emails.reception }),
+    point('management', { email: g.emails.management }),
+  ];
+}
+
 export function hotelSchema(g: Global, locale: string, opts: { images: string[] }) {
   return {
     '@context': 'https://schema.org',
@@ -50,6 +61,7 @@ export function hotelSchema(g: Global, locale: string, opts: { images: string[] 
     image: opts.images.map((src) => abs(largestVariant(src, 1440))),
     telephone: telE164(g.phones.main),
     email: g.emails.info,
+    contactPoint: contactPoints(g),
     address: address(g),
     hasMap: g.mapUrl,
     amenityFeature: (AMENITIES[locale] ?? AMENITIES.en).map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),

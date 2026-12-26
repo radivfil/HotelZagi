@@ -17,16 +17,6 @@
       "All rooms feature a “Smart room” system and smoke detectors. Your car will be safe in the spacious free car park next to the hotel, which also takes coaches for group arrivals."
     ]
   },
-  "sections": [
-    {
-      "id": "other-room-types",
-      "heading": "Other room types",
-      "paragraphs": [
-        "We also offer single rooms and a family room with a balcony for up to seven people. Check availability and prices for your dates when booking, or get in touch."
-      ],
-      "list": ["Single room – 1 person", "Family room with balcony – up to 7 people"]
-    }
-  ],
   "cta": {
     "heading": "Travelling as a group or with family?",
     "text": "For group arrivals, sports clubs and longer stays, we will put together a tailored offer.",

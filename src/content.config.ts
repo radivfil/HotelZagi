@@ -76,6 +76,17 @@ const pages = defineCollection({
     featureCards: z
       .array(z.object({ page: z.string().describe('Ključ stranice'), title: z.string(), text: z.string(), image }))
       .optional(),
+    /** Samo naslovnica: izdvojene stvarne Google recenzije (tekst se ne mijenja; EN i PL su vjerni prijevodi) */
+    guestReviews: z
+      .array(
+        z.object({
+          author: z.string().describe('Ime autora kako je na Googleu'),
+          rating: z.number().int().min(1).max(5).describe('Ocjena (zvjezdice)'),
+          context: z.string().optional().describe('Vrsta putovanja s Googlea, npr. „Odmor · Obitelj”'),
+          text: z.string().describe('Tekst recenzije'),
+        }),
+      )
+      .optional(),
     intro: textSection.optional().describe('Uvodni blok (npr. kratki "O nama" na naslovnici)'),
     sections: z.array(textSection).default([]),
     cta: z
@@ -198,6 +209,24 @@ const restaurantOffers = defineCollection({
   }),
 });
 
+/**
+ * Aktualno: novosti, obavijesti i događanja – jedan JSON po objavi i jeziku (src/content/news/<jezik>/<objava>.json).
+ * Objava se prikazuje samo na jezicima na kojima postoji (bez rezervnog jezika). Uređuje se u admin panelu („Aktualno / Novosti”).
+ */
+const news = defineCollection({
+  loader: glob({ pattern: '*/*.json', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string().min(3).max(120).describe('Naslov'),
+    date: isoDate.describe('Datum objave (GGGG-MM-DD); najnovije objave su prve'),
+    summary: z.string().min(3).max(300).describe('Sažetak – kratki opis na kartici objave'),
+    body: z.array(z.string()).default([]).describe('Tekst objave, jedan odlomak po stavci'),
+    image: image.optional().describe('Naslovna fotografija s opisom (opcionalno)'),
+    category: z.enum(['novost', 'ponuda', 'dogadanje', 'obavijest']).default('novost').describe('Kategorija'),
+    featured: z.boolean().default(false).describe('Istaknuta objava – prikazuje se velika na vrhu'),
+    status: z.enum(['aktivno', 'zavrseno', 'skriveno']).describe('Oznaka aktivnosti; skrivene objave se ne prikazuju'),
+  }),
+});
+
 /** Kongresna dvorana – jedan unos po jeziku. */
 const conference = defineCollection({
   loader: glob({ pattern: '*/*.json', base: './src/content/conference' }),
@@ -230,7 +259,7 @@ const settings = defineCollection({
     footerAbout: z.string(),
     practicalInfo: z.array(z.object({ icon: z.enum(['parking', 'ev', 'breakfast', 'car', 'pet', 'bike', 'wifi']), title: z.string(), text: z.string() })),
     brochures: z.array(z.object({ file: z.string(), title: z.string(), description: z.string() })),
-    phoneLabels: z.object({ main: z.string(), mobile: z.string(), reception: z.string() }),
+    phoneLabels: z.object({ main: z.string(), restaurant: z.string(), reception: z.string() }),
     receptionNote: z.string().optional(),
     directions: z.array(z.string()).describe('Upute za dolazak'),
   }),
@@ -246,8 +275,8 @@ const global = defineCollection({
     foundedYear: z.number().int(),
     address: z.object({ street: z.string(), postalCode: z.string(), city: z.string(), region: z.string(), country: z.string(), countryCode: z.string() }),
     geo: z.object({ lat: z.number(), lng: z.number() }),
-    phones: z.object({ main: z.string(), mobile: z.string(), reception: z.string() }),
-    emails: z.object({ info: z.email(), reception: z.email() }),
+    phones: z.object({ main: z.string().describe('Hotel (centrala)'), restaurant: z.string().describe('Restoran'), reception: z.string().describe('Recepcija') }),
+    emails: z.object({ info: z.email(), reception: z.email(), management: z.email().describe('Uprava') }),
     vatId: z.string().optional(),
     mapUrl: z.url(),
     reviews: z.object({ rating: z.number(), count: z.number().int(), url: z.url(), source: z.string() }),
@@ -257,4 +286,4 @@ const global = defineCollection({
   }),
 });
 
-export const collections = { pages, rooms, wellness, restaurant, restaurantOffers, conference, gallery, settings, global };
+export const collections = { pages, rooms, wellness, restaurant, restaurantOffers, news, conference, gallery, settings, global };

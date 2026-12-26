@@ -14,10 +14,10 @@
   "geo": { "lat": 45.992205, "lng": 15.917981 },
   "phones": {
     "main": "+385 49 284 666",
-    "mobile": "+385 99 228 3919",
+    "restaurant": "+385 99 228 3919",
     "reception": "+385 99 234 8086"
   },
-  "emails": { "info": "info@zagi.hr", "reception": "recepcija@zagi.hr" },
+  "emails": { "info": "info@zagi.hr", "reception": "recepcija@zagi.hr", "management": "uprava@zagi.hr" },
   "vatId": "HR90507583878",
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Zagi%2C%20Milana%20Prpi%C4%87a%2046%2C%2049243%20Oroslavje",
   "reviews": {

@@ -1,5 +1,5 @@
 // Provjera admin panela. Radi na privremenoj kopiji sadržaja, pa ne mijenja src/content ni admin/prijevodi.json.
-//  1) pravila: oznake „treba ažurirati”, potvrda prijevoda, nova ponuda, slike, radno vrijeme, odbijanje neispravnog unosa
+//  1) pravila: oznake „treba ažurirati”, potvrda prijevoda, nova ponuda, objave (Aktualno), slike, radno vrijeme, odbijanje neispravnog unosa
 //  2) zaštita: drugi Host/Origin i putanje izvan mape slika
 //  3) sučelje u pregledniku: izmjena → oznaka → pregled po jeziku → potvrda; mobitel bez vodoravnog pomicanja
 //  4) panel nije u dist/
@@ -38,7 +38,7 @@ let browser;
 let server;
 try {
   // ---------------------------------------------------------------- 1) pravila
-  ok(model.overview().map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,jelovnik,chatbot', 'panel ima pet cjelina iz brief/admin.md i bazu znanja chatbota');
+  ok(model.overview().map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,aktualno,jelovnik,chatbot', 'panel ima pet cjelina iz brief/admin.md, Aktualno / Novosti i bazu znanja chatbota');
   ok(model.overview().flatMap((s) => s.entries).every((e) => !e.status.en.missing && !e.status.pl.missing && !e.status.en.stale.length && !e.status.pl.stale.length), 'početno stanje: svi prijevodi postoje i usklađeni su');
 
   const oldEn = read('restaurant/en/page.json').story.heading;
@@ -76,6 +76,24 @@ try {
   await rejects(save(offer, { texts: { hr: { title: '  ' } } }), 'obavezno', 'prazan naslov se odbija');
   await rejects(save(offer, { texts: { hr: { 'prices.0.price': 'x' } } }), 'Nepoznato', 'polje izvan popisa se odbija');
   await rejects(model.save(offer, { version: 'staro', texts: {} }), 'međuvremenu', 'spremanje preko tuđe izmjene se odbija');
+
+  // Aktualno / Novosti: nova objava je skrivena, s današnjim datumom; brisanje uklanja sve jezike
+  const { id: post } = model.createNews({ title: 'Božićni ručak', summary: 'Kratki sažetak objave.' });
+  const postHr = read('news/hr/bozicni-rucak.json');
+  ok(post === 'objava/bozicni-rucak' && postHr.status === 'skriveno' && /^\d{4}-\d{2}-\d{2}$/.test(postHr.date) && postHr.category === 'novost' && postHr.featured === false, 'nova objava nastaje skrivena, s datumom, kategorijom i bez isticanja');
+  ok(model.overview().find((s) => s.id === 'aktualno').entries.some((e) => e.id === post && e.newsStatus === 'skriveno'), 'nova objava je u cjelini Aktualno s oznakom aktivnosti');
+  await rejects(save(post, { texts: { hr: { summary: 'x'.repeat(301) } } }), '300', 'predugačak sažetak objave se odbija');
+  await rejects(save(post, { neutral: { date: '' } }), 'obavezno', 'objava bez datuma se odbija');
+  await save(post, { texts: { hr: { body: 'Prvi odlomak.\nDrugi odlomak.' }, en: { title: 'Christmas lunch', summary: 'Short summary.', body: 'First.\nSecond.' } }, confirm: { en: ['title', 'summary', 'body'] }, neutral: { status: 'aktivno', date: '2026-12-20', category: 'dogadanje', featured: true } });
+  const postEn = read('news/en/bozicni-rucak.json');
+  ok(read('news/hr/bozicni-rucak.json').body.length === 2 && postEn.title === 'Christmas lunch' && postEn.status === 'aktivno' && postEn.date === '2026-12-20' && postEn.category === 'dogadanje' && postEn.featured === true, 'objava: tekst, prijevod, datum, kategorija, istaknuto i oznaka aktivnosti se spremaju');
+  ok(!existsSync(path.join(root, 'src/content/news/pl/bozicni-rucak.json')), 'objava bez poljskog prijevoda ne postoji na PL');
+  await save(post, { neutral: { status: 'skriveno' } });
+  ok(['hr', 'en'].every((l) => read(`news/${l}/bozicni-rucak.json`).status === 'skriveno'), 'skrivanje objave vrijedi za sve jezike');
+  await rejects(Promise.resolve().then(() => model.deleteNews(post, { version: 'staro' })), 'međuvremenu', 'brisanje zastarjele objave se odbija');
+  await rejects(Promise.resolve().then(() => model.deleteNews('ponuda/durdevdanski-rucak', { version: model.entry('ponuda/durdevdanski-rucak').version })), 'samo objave', 'brisanje ponude kroz brisanje objave se odbija');
+  model.deleteNews(post, { version: model.entry(post).version });
+  ok(['hr', 'en', 'pl'].every((l) => !existsSync(path.join(root, `src/content/news/${l}/bozicni-rucak.json`))) && !JSON.parse(readFileSync(path.join(root, 'admin', 'prijevodi.json'), 'utf8'))[post], 'obrisana objava nestaje na svim jezicima i iz oznaka prijevoda');
 
   const photo = (width, height = 800) => sharp({ create: { width, height, channels: 3, background: '#885533' } }).withExif({ IFD0: { Copyright: 'tajna' } }).jpeg().toBuffer();
   const jpeg = (await photo(1200)).toString('base64');
@@ -159,6 +177,24 @@ try {
   await page.waitForFunction(() => !document.querySelector('[data-confirm-all="pl"]'));
   ok(read('restaurant-offers/pl/proljetni-meni.json').image.alt === 'Opis plakatu' && !existsSync(path.join(root, 'src/content/restaurant-offers/en/proljetni-meni.json')), 'sučelje: nova ponuda sa slikom i poljskim prijevodom, EN ostaje neobjavljen');
 
+  // Aktualno / Novosti u sučelju: dodavanje, uređivanje, skrivanje i brisanje
+  await page.goto(`${origin}/#/cjelina/aktualno`);
+  await page.locator('#new-news [name=title]').fill('Novogodišnja obavijest');
+  await page.locator('#new-news [name=summary]').fill('Sažetak obavijesti.');
+  await page.getByRole('button', { name: 'Dodaj objavu' }).click();
+  await page.locator('[data-lang="hr"][data-path="body"]').fill('Tekst objave.');
+  await page.locator('select[data-path="status"]').selectOption('aktivno');
+  await page.locator('select[data-path="category"]').selectOption('obavijest');
+  await page.getByRole('button', { name: 'Spremi' }).click();
+  await page.locator('#toast').waitFor();
+  const uiPost = read('news/hr/novogodisnja-obavijest.json');
+  ok(uiPost.status === 'aktivno' && uiPost.category === 'obavijest' && uiPost.body.join() === 'Tekst objave.', 'sučelje: nova objava je dodana i uređena');
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Obriši objavu' }).click();
+  await page.waitForURL(/#\/cjelina\/aktualno$/);
+  await page.locator('#no-entries').waitFor();
+  ok(!existsSync(path.join(root, 'src/content/news/hr/novogodisnja-obavijest.json')), 'sučelje: objava je obrisana nakon potvrde');
+
   // Sama promjena #adrese ne učitava stranicu ponovno, pa bi provjera gledala prethodni prikaz
   const open = async (hash) => {
     await page.goto('about:blank');
@@ -167,7 +203,7 @@ try {
     await page.waitForLoadState('networkidle');
   };
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const hash of ['#/pregled', '#/cjelina/ponude', '#/unos/wellness', '#/unos/soba/apartman']) {
+  for (const hash of ['#/pregled', '#/cjelina/ponude', '#/cjelina/aktualno', '#/unos/wellness', '#/unos/soba/apartman']) {
     await open(hash);
     const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, h1: document.querySelectorAll('h1').length }));
     ok(r.over <= 0 && r.h1 === 1, `sučelje: ${hash} na 375 px bez vodoravnog pomicanja`);

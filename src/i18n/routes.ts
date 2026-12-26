@@ -11,6 +11,7 @@ export const routes = {
   wellness: { hr: 'wellness', en: 'wellness', pl: 'wellness' },
   restaurant: { hr: 'restoran', en: 'restaurant', pl: 'restauracja', nl: 'restaurant' },
   conference: { hr: 'kongresna-dvorana', en: 'conference-hall', pl: 'sala-konferencyjna', cs: 'konferencni-sal', nl: 'congreszaal' },
+  news: { hr: 'aktualno', en: 'news', pl: 'aktualnosci' },
   about: { hr: 'o-nama', en: 'about-us', pl: 'o-nas', cs: 'o-nas', nl: 'over-ons' },
   gallery: { hr: 'galerija', en: 'gallery', pl: 'galeria', cs: 'galerie', nl: 'galerij' },
   contact: { hr: 'kontakt', en: 'contact', pl: 'kontakt', cs: 'kontakt', nl: 'contact' },

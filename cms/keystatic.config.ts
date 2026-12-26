@@ -73,8 +73,8 @@ export default config({
       schema: {
         hotelName: fields.text({ label: 'Naziv hotela' }),
         legalName: fields.text({ label: 'Pravni naziv' }),
-        phones: fields.object({ main: fields.text({ label: 'Telefon' }), mobile: fields.text({ label: 'Mobitel' }), reception: fields.text({ label: 'Mobitel recepcije' }) }, { label: 'Telefoni' }),
-        emails: fields.object({ info: fields.text({ label: 'Info e-mail' }), reception: fields.text({ label: 'E-mail recepcije' }) }, { label: 'E-mail' }),
+        phones: fields.object({ main: fields.text({ label: 'Telefon' }), restaurant: fields.text({ label: 'Restoran' }), reception: fields.text({ label: 'Recepcija' }) }, { label: 'Telefoni' }),
+        emails: fields.object({ info: fields.text({ label: 'Info e-mail' }), reception: fields.text({ label: 'E-mail recepcije' }), management: fields.text({ label: 'E-mail uprave' }) }, { label: 'E-mail' }),
         reviews: fields.object(
           { rating: fields.number({ label: 'Ocjena', step: 0.1 }), count: fields.integer({ label: 'Broj recenzija' }), url: fields.url({ label: 'Poveznica na recenzije' }), source: fields.text({ label: 'Izvor', defaultValue: 'Google' }) },
           { label: 'Ocjena gostiju' },

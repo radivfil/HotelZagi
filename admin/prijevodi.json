@@ -61,9 +61,6 @@
       "hero.image.alt": "f5eba5b6174a0435",
       "intro.heading": "66e7f921fd7835cc",
       "intro.paragraphs": "a28371ab9cc62ea7",
-      "sections.0.heading": "8f5e6764cc36af90",
-      "sections.0.paragraphs": "1e2f14cde1956d2d",
-      "sections.0.list": "01584552ed11cf6c",
       "cta.heading": "fd8c50fdb72f1f54",
       "cta.text": "7d2a70a6c7f0071b",
       "cta.primary.label": "7386cfd2f1e3667d",
@@ -76,9 +73,6 @@
       "hero.image.alt": "f5eba5b6174a0435",
       "intro.heading": "66e7f921fd7835cc",
       "intro.paragraphs": "a28371ab9cc62ea7",
-      "sections.0.heading": "8f5e6764cc36af90",
-      "sections.0.paragraphs": "1e2f14cde1956d2d",
-      "sections.0.list": "01584552ed11cf6c",
       "cta.heading": "fd8c50fdb72f1f54",
       "cta.text": "7d2a70a6c7f0071b",
       "cta.primary.label": "7386cfd2f1e3667d",
@@ -197,28 +191,6 @@
       "beds": "1e4cd40a7d9a2def",
       "features": "7f9a33f32298c29b",
       "image.alt": "5681974ec6592fcf"
-    }
-  },
-  "soba/wellness-paket": {
-    "en": {
-      "name": "2635816809f9b37f",
-      "summary": "b114bd37b56a8a39",
-      "description": "c585899a410c91e9",
-      "beds": "a847b943ea547846",
-      "features": "7f9a33f32298c29b",
-      "includes": "b03f5015cab13c11",
-      "image.alt": "4ee53879ef622d33",
-      "gallery.0.alt": "0f7a578baac57a1e"
-    },
-    "pl": {
-      "name": "2635816809f9b37f",
-      "summary": "b114bd37b56a8a39",
-      "description": "c585899a410c91e9",
-      "beds": "a847b943ea547846",
-      "features": "7f9a33f32298c29b",
-      "includes": "b03f5015cab13c11",
-      "image.alt": "4ee53879ef622d33",
-      "gallery.0.alt": "0f7a578baac57a1e"
     }
   },
   "wellness": {

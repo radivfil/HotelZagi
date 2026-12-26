@@ -26,14 +26,14 @@ const snapshot = () =>
     }));
 
 // ---------------------------------------------------------------- izmjene u pregledniku
-// { offers: [id], entries: { [id]: { version, texts: {hr, en, pl}, neutral, images, confirmed: {en, pl}, created: [jezik] } } }
+// { offers: [id], news: [id], deleted: [id], entries: { [id]: { version, texts: {hr, en, pl}, neutral, images, confirmed: {en, pl}, created: [jezik] } } }
 
 function readState() {
   try {
     const state = JSON.parse(localStorage.getItem(KEY));
-    if (state?.entries && Array.isArray(state.offers)) return state;
+    if (state?.entries && Array.isArray(state.offers)) return { news: [], deleted: [], ...state };
   } catch {}
-  return { offers: [], entries: {} };
+  return { offers: [], news: [], deleted: [], entries: {} };
 }
 
 function writeState(state) {
@@ -61,7 +61,15 @@ const labelOf = ({ f, group }) => `${group.title} – ${f.label}`;
 
 /** Unos iz snimka s primijenjenim izmjenama. */
 function view(snap, state, id, change = state.entries[id] ?? emptyChange()) {
-  const base = Object.hasOwn(snap.entries, id) ? snap.entries[id] : state.offers.includes(id) ? snap.newOffer : undefined;
+  const base = state.deleted.includes(id)
+    ? undefined
+    : Object.hasOwn(snap.entries, id)
+      ? snap.entries[id]
+      : state.offers.includes(id)
+        ? snap.newOffer
+        : state.news.includes(id)
+          ? snap.newNews
+          : undefined;
   if (!base) throw new UserError('Unos ne postoji.', 404);
   const entry = { ...structuredClone(base), id, version: change.version };
   entry.missing = entry.missing.filter((l) => !change.created.includes(l));
@@ -87,17 +95,20 @@ function overview(snap, state) {
   return snap.overview.map((section) => {
     const ids = section.entries.map((e) => e.id);
     if (section.id === 'ponude') ids.push(...state.offers.filter((id) => !ids.includes(id)));
-    const entries = ids.map((id) => view(snap, state, id));
+    if (section.id === 'aktualno') ids.push(...state.news.filter((id) => !ids.includes(id)));
+    const entries = ids.filter((id) => !state.deleted.includes(id)).map((id) => view(snap, state, id));
     return {
       id: section.id,
       title: section.title,
       images: entries.flatMap((e) => fieldsOf(e, 'image')).length,
       entries: entries
-        .sort((a, b) => Number(!!a.titlePath) - Number(!!b.titlePath) || (neutralOf(a, 'order') ?? 0) - (neutralOf(b, 'order') ?? 0))
+        .sort((a, b) => Number(!!a.titlePath) - Number(!!b.titlePath) || String(neutralOf(b, 'date') ?? '').localeCompare(String(neutralOf(a, 'date') ?? '')) || (neutralOf(a, 'order') ?? 0) - (neutralOf(b, 'order') ?? 0))
         .map((e) => ({
           id: e.id,
           title: e.title,
           offerStatus: e.id.startsWith('ponuda/') ? neutralOf(e, 'status') : undefined,
+          newsStatus: e.id.startsWith('objava/') ? neutralOf(e, 'status') : undefined,
+          date: e.id.startsWith('objava/') ? neutralOf(e, 'date') : undefined,
           status: Object.fromEntries(TRANSLATIONS.map((l) => [l, { missing: e.missing.includes(l), stale: textsOf(e).filter(({ f }) => f.stale.includes(l)).map((t) => ({ path: t.f.path, label: labelOf(t) })) }])),
         })),
     };
@@ -165,6 +176,16 @@ function checkQuestion(snap, entry) {
   }
 }
 
+/** Ista ograničenja kao checkNews u admin/model.mjs (shema kolekcije news). */
+function checkNews(entry, l) {
+  const value = (path) => textsOf(entry).find(({ f }) => f.path === path).f.values[l];
+  for (const [path, label, max] of [['title', 'Naslov', 120], ['summary', 'Sažetak', 300]]) {
+    const v = value(path);
+    if (v.length > max) throw new UserError(`${label} (${NAMES[l]}): najviše ${max} znakova.`);
+    if (v.length < 3) throw new UserError(`${label} (${NAMES[l]}): barem 3 znaka.`);
+  }
+}
+
 // ---------------------------------------------------------------- spremanje
 
 async function save(snap, id, body) {
@@ -218,6 +239,7 @@ async function save(snap, id, body) {
     }
   }
   if (id.startsWith('pitanje/')) checkQuestion(snap, after);
+  if (id.startsWith('objava/')) for (const l of active) checkNews(after, l);
 
   state.entries[id] = change;
   writeState(state);
@@ -242,6 +264,40 @@ function createOffer(snap, body) {
   return { id };
 }
 
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zagreb' }).format(new Date());
+
+function createNews(snap, body) {
+  const title = parseText({}, 'Naslov', body.title);
+  const summary = parseText({}, 'Sažetak', body.summary);
+  const slug = title.toLowerCase().replace(/đ/g, 'd').replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
+  if (!slug || !summary) throw new UserError('Upišite naslov i sažetak objave.');
+  if (title.length > 120) throw new UserError('Naslov: najviše 120 znakova.');
+  if (summary.length > 300) throw new UserError('Sažetak: najviše 300 znakova.');
+  const state = readState();
+  const taken = [...Object.keys(snap.entries), ...state.news].filter((id) => id.startsWith('objava/'));
+  let id = `objava/${slug}`;
+  for (let i = 2; taken.includes(id); i++) id = `objava/${slug}-${i}`;
+  const change = emptyChange();
+  Object.assign(change.texts.hr, { title, summary });
+  change.neutral.date = today();
+  state.news.push(id);
+  state.deleted = state.deleted.filter((d) => d !== id);
+  state.entries[id] = change;
+  writeState(state);
+  return { id };
+}
+
+function deleteNews(snap, id, body) {
+  if (!id?.startsWith('objava/')) throw new UserError('Brisati se mogu samo objave iz cjeline Aktualno.');
+  const state = readState();
+  if (body?.version !== view(snap, state, id).version) throw new UserError('Sadržaj je u međuvremenu promijenjen. Osvježite stranicu i ponovite brisanje.', 409);
+  if (state.news.includes(id)) state.news = state.news.filter((n) => n !== id);
+  else state.deleted.push(id);
+  delete state.entries[id];
+  writeState(state);
+  return { ok: true };
+}
+
 // ---------------------------------------------------------------- zamjena za poslužitelj
 
 window.fetch = async (input, init) => {
@@ -254,6 +310,8 @@ window.fetch = async (input, init) => {
     const body = init?.body && JSON.parse(init.body);
     if (url.pathname === '/api/overview') return json(overview(snap, readState()));
     if (url.pathname === '/api/offer') return json(createOffer(snap, body));
+    if (url.pathname === '/api/news') return json(createNews(snap, body));
+    if (url.pathname === '/api/news-delete') return json(deleteNews(snap, id, body));
     return json(body ? await save(snap, id, body) : view(snap, readState(), id));
   } catch (e) {
     if (!(e instanceof UserError)) console.error(e);
@@ -266,12 +324,14 @@ let resetting = false;
 addEventListener('beforeunload', (ev) => resetting && ev.stopImmediatePropagation());
 document.getElementById('demo-reset').addEventListener('click', () => {
   if (!confirm('Obrisati sve izmjene iz ovog preglednika i vratiti izvorno stanje?')) return;
-  const { offers } = readState();
+  const { offers, news } = readState();
   try {
     localStorage.removeItem(KEY);
   } catch {}
   resetting = true;
   // Ponuda dodana u demu više ne postoji
   if (offers.some((id) => decodeURIComponent(location.hash) === `#/unos/${id}`)) history.replaceState(null, '', '#/cjelina/ponude');
+  // Isto za objavu dodanu u demu
+  if (news.some((id) => decodeURIComponent(location.hash) === `#/unos/${id}`)) history.replaceState(null, '', '#/cjelina/aktualno');
   location.reload();
 });

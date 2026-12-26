@@ -190,12 +190,16 @@ input[type='checkbox'] {
   min-height: 44px;
   font-weight: 400;
 }
-#new-offer {
+#new-offer,
+#new-news,
+.danger {
   display: grid;
   gap: 1rem;
   max-width: 45rem;
 }
-#new-offer > * {
+#new-offer > *,
+#new-news > *,
+.danger > * {
   margin: 0;
 }
 .btn {
@@ -212,6 +216,12 @@ input[type='checkbox'] {
 }
 .btn:hover {
   background: var(--accent-hover);
+}
+.btn--danger {
+  background: var(--error);
+}
+.btn--danger:hover {
+  background: #7d1b1f;
 }
 .btn:disabled {
   background: #d9d0c6;

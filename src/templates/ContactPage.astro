@@ -24,8 +24,13 @@ const crumbs = [
 ];
 const phones = [
   { label: s.phoneLabels.main, value: g.phones.main },
-  { label: s.phoneLabels.mobile, value: g.phones.mobile },
+  { label: s.phoneLabels.restaurant, value: g.phones.restaurant },
   { label: s.phoneLabels.reception, value: g.phones.reception },
+];
+const emails = [
+  { label: 'Info', value: g.emails.info },
+  { label: t('contact.reception'), value: g.emails.reception },
+  { label: t('contact.management'), value: g.emails.management },
 ];
 ---
 
@@ -65,14 +70,14 @@ const phones = [
         <div class="contact__block">
           <h2 class="contact__title"><Icon name="mail" size={22} />{t('contact.email')}</h2>
           <dl class="contact__list">
-            <div>
-              <dt>Info</dt>
-              <dd><a href={`mailto:${g.emails.info}`}>{g.emails.info}</a></dd>
-            </div>
-            <div>
-              <dt>{t('contact.reception')}</dt>
-              <dd><a href={`mailto:${g.emails.reception}`}>{g.emails.reception}</a></dd>
-            </div>
+            {
+              emails.map((e) => (
+                <div>
+                  <dt>{e.label}</dt>
+                  <dd><a href={`mailto:${e.value}`}>{e.value}</a></dd>
+                </div>
+              ))
+            }
           </dl>
           {s.receptionNote && <p class="muted small">{s.receptionNote}</p>}
         </div>

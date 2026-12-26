@@ -13,7 +13,7 @@
     { "file": "/uploads/brochures/hotel-zagi-wellness-brosura.pdf", "title": "Wellness w Hotelu Zagi", "description": "Sauny, jacuzzi, strefa relaksu i godziny otwarcia centrum wellness (broszura w językach HR/EN)." },
     { "file": "/uploads/brochures/hotel-zagi-opca-brosura-2019.pdf", "title": "Hotel Zagi – broszura", "description": "Hotel, restauracja, niedzielny szwedzki stół i sala konferencyjna (broszura w językach HR/EN/DE)." }
   ],
-  "phoneLabels": { "main": "Hotel", "mobile": "Telefon komórkowy", "reception": "Telefon komórkowy recepcji" },
+  "phoneLabels": { "main": "Hotel", "restaurant": "Restauracja", "reception": "Recepcja" },
   "receptionNote": "W sprawie rezerwacji pokoi, stolików i terminów wellness najszybciej skontaktujesz się z nami telefonicznie lub mailowo: recepcija@zagi.hr.",
   "directions": [
     "Autostradą A2 (Zagrzeb – Macelj) do zjazdu Zabok, a następnie w kierunku Oroslavja – kilka minut jazdy.",

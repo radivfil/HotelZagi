@@ -127,10 +127,10 @@
     "kategorija": "Kontakt",
     "status": "Potvrđeno",
     "izvor": "zagi.hr/kontakt",
-    "datum_provjere": "2026-12-07",
+    "datum_provjere": "2026-12-26",
     "hr": {
       "pitanje": "Kako vas mogu kontaktirati?",
-      "odgovor": "Recepciju možete dobiti na +385 99 234 8086 ili e-mailom na recepcija@zagi.hr. Glavni broj hotela je +385 49 284 666, a opći e-mail info@zagi.hr. Restoran je dostupan na +385 99 228 3919.",
+      "odgovor": "Recepciju možete dobiti na +385 99 234 8086 ili e-mailom na recepcija@zagi.hr. Glavni broj hotela je +385 49 284 666, a opći e-mail info@zagi.hr. Restoran je dostupan na +385 99 228 3919. Za upravu hotela pišite na uprava@zagi.hr.",
       "kljucne_rijeci": [
         "kontakt",
         "telefon",
@@ -138,12 +138,13 @@
         "e-mail",
         "mail",
         "broj recepcije",
-        "nazvati"
+        "nazvati",
+        "uprava"
       ]
     },
     "en": {
       "pitanje": "How can I contact you?",
-      "odgovor": "You can reach reception on +385 99 234 8086 or by email at recepcija@zagi.hr. The main hotel number is +385 49 284 666 and the general email address is info@zagi.hr. The restaurant can be reached on +385 99 228 3919.",
+      "odgovor": "You can reach reception on +385 99 234 8086 or by email at recepcija@zagi.hr. The main hotel number is +385 49 284 666 and the general email address is info@zagi.hr. The restaurant can be reached on +385 99 228 3919. To contact the hotel management, write to uprava@zagi.hr.",
       "kljucne_rijeci": [
         "contact",
         "phone",
@@ -151,12 +152,13 @@
         "telephone",
         "email",
         "reception number",
-        "call"
+        "call",
+        "management"
       ]
     },
     "pl": {
       "pitanje": "Jak mogę się z Państwem skontaktować?",
-      "odgovor": "Z recepcją można się skontaktować pod numerem +385 99 234 8086 lub e-mailowo: recepcija@zagi.hr. Główny numer hotelu to +385 49 284 666, a ogólny adres e-mail to info@zagi.hr. Restauracja jest dostępna pod numerem +385 99 228 3919.",
+      "odgovor": "Z recepcją można się skontaktować pod numerem +385 99 234 8086 lub e-mailowo: recepcija@zagi.hr. Główny numer hotelu to +385 49 284 666, a ogólny adres e-mail to info@zagi.hr. Restauracja jest dostępna pod numerem +385 99 228 3919. Z zarządem hotelu można się skontaktować pod adresem uprava@zagi.hr.",
       "kljucne_rijeci": [
         "kontakt",
         "telefon",
@@ -164,7 +166,8 @@
         "e-mail",
         "mail",
         "numer recepcji",
-        "zadzwonić"
+        "zadzwonić",
+        "zarząd"
       ]
     },
     "pregled": {

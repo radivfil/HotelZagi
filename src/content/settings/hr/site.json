@@ -13,7 +13,7 @@
     { "file": "/uploads/brochures/hotel-zagi-wellness-brosura.pdf", "title": "Wellness u Hotelu Zagi", "description": "Saune, whirlpool, relax zona i radno vrijeme wellness centra." },
     { "file": "/uploads/brochures/hotel-zagi-opca-brosura-2019.pdf", "title": "Hotel Zagi – brošura", "description": "Hotel, restoran, nedjeljni švedski stol i konferencijska dvorana (HR/EN/DE)." }
   ],
-  "phoneLabels": { "main": "Hotel", "mobile": "Mobitel", "reception": "Mobitel recepcije" },
+  "phoneLabels": { "main": "Hotel", "restaurant": "Restoran", "reception": "Recepcija" },
   "receptionNote": "Za rezervacije soba, stolova i wellness termina najbrže ćete nas dobiti telefonom ili e-mailom na recepcija@zagi.hr.",
   "directions": [
     "Autocestom A2 (Zagreb – Macelj) do izlaza Zabok, zatim prema Oroslavju – nekoliko minuta vožnje.",

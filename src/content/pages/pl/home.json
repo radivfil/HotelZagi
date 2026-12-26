@@ -117,6 +117,49 @@
       }
     }
   ],
+  "guestReviews": [
+    {
+      "author": "Žaklina Kvesić",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Personel serdeczny, pokój czysty i zadbany, łóżko i pościel wygodne – naprawdę dbają o szczegóły. Jedzenie jest bardzo smaczne i obfite, a kelnerzy cierpliwi i uczynni. Śniadanie było fantastyczne, bogate i z wyjątkowo dużym wyborem świeżych i smacznych dań na każdy gust. Szczególne pochwały należą się całemu personelowi recepcji i restauracji – są niesamowicie profesjonalni, uśmiechnięci i zawsze gotowi pomóc. Lokalizacja hotelu jest znakomita, z zapewnionym i wygodnym parkingiem, co bardzo ułatwiło nam pobyt. Myślę, że zasługują na jedną gwiazdkę więcej. Za te pieniądze dostaje się naprawdę znakomity nocleg i bezpłatny parking. Gorąco polecam, bo hotel i personel zasługują na wszelkie pochwały."
+    },
+    {
+      "author": "Damir Zuanović",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Od lat przyjeżdżamy do hotelu Zagi i wspaniale jest widzieć, ile wysiłku właściciele wkładają w rozwój hotelu. W ciągu kilku lat z przydrożnego miejsca na nocleg stał się on prawdopodobnie najlepszym hotelem w regionie. Tyle odnowionych i wyremontowanych pokoi, strefa wellness, którą trzeba przeżyć. Po prostu cudo. Jedyne, co nie zmieniło się przez te wszystkie lata, to jedzenie. Za każdym razem znakomite. Czy to niedzielny szwedzki stół, czy à la carte, za każdym razem znakomite. Mają świetne piwo domowe warzone przez lokalny browar, a wina z winnicy Čmarec mówią same za siebie. Ode mnie dostają dziś 5, bo niestety więcej dać nie mogę."
+    },
+    {
+      "author": "Ivan Boroša",
+      "rating": 5,
+      "context": "Wypoczynek · Para",
+      "text": "Hotel Zagi i jego pracownicy to dusza chorwackiego Zagorja. Jakość hotelu, uprzejmość personelu, jedzenie bardzo smaczne i obfite, wellness, lokalizacja, czystość, przystępna cena. Dziękujemy Wam za wszystko, dobrzy ludzie, moi Zagorcy. Pozdrawiamy, Ana Mari i Ivan Boroša, Vukovar."
+    },
+    {
+      "author": "Luna Bella Prebanda",
+      "rating": 5,
+      "text": "Przede wszystkim pochwały dla personelu za uprzejmość i życzliwość, dzięki którym gość naprawdę czuje się jak gość. Pokoje są bardzo czyste, jedzenie jest smaczne i ma domowy, zagorski charakter, jest też możliwość korzystania z wellness. Tak trzymać!"
+    },
+    {
+      "author": "DeNi",
+      "rating": 5,
+      "context": "Wypoczynek · Para",
+      "text": "Personel miły i uczynny, pokoje i hotel czyste i zadbane! Wellness znakomity, cichy, czysty i duży, z mnóstwem atrakcji. Kolacja i śniadanie znakomite, smaczne, a porcje całkiem duże. Lokalizacja super, spokojna. Zdecydowanie zasługuje na wszelkie pochwały i na pewno jeszcze wrócimy!"
+    },
+    {
+      "author": "Lea Stjepanović",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Miły personel, zadbane pokoje, dobre jedzenie, blisko term, idealne na rodzinny wypoczynek."
+    },
+    {
+      "author": "Davor Đurček",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Miły i pomocny personel, czyste i zadbane pokoje, jedzenie w przystępnych cenach, bikerzy mile widziani, polecam."
+    }
+  ],
   "intro": {
     "eyebrow": "Od 1986 roku",
     "heading": "Miejsce, do którego się wraca",

@@ -24,9 +24,10 @@ function build() {
   const fieldsOf = (entry) => entry.groups.flatMap((g) => g.fields);
   const sources = SECTIONS.flatMap((s) => s.sources);
 
-  /** Arhivirane i istekle ponude nisu na stranici, pa ne smiju ni u javni snimak. */
+  /** Arhivirane i istekle ponude te skrivene objave nisu na stranici, pa ne smiju ni u javni snimak. */
   const isPublic = (entry) => {
     const value = (p) => fieldsOf(entry).find((f) => f.path === p)?.value;
+    if (entry.id.startsWith('objava/')) return value('status') !== 'skriveno';
     return !entry.id.startsWith('ponuda/') || (value('status') !== 'arhivirano' && !(value('validTo') && value('validTo') < today));
   };
   /** Manja WebP inačica ako postoji, inače original. */
@@ -48,15 +49,14 @@ function build() {
     }),
   }));
 
-  // Prazna ponuda za „Nova ponuda”: ista polja i početne vrijednosti kao createOffer u modelu
+  // Prazni unosi za „Nova ponuda” i „Nova objava”: ista polja i početne vrijednosti kao createOffer i createNews u modelu
   const blank = (f) => ({ ...f, values: { hr: '', en: '', pl: '' }, stale: [] });
-  const defaults = { status: 'arhivirano', type: 'ostalo', featured: false };
-  const newOffer = {
+  const template = (sourceId, section, defaults) => ({
     title: '',
     titlePath: 'title',
-    section: 'ponude',
+    section,
     missing: ['en', 'pl'],
-    groups: sources.find((s) => s.id === 'ponuda').spec({}).map((g) => ({
+    groups: sources.find((s) => s.id === sourceId).spec({}).map((g) => ({
       ...g,
       fields: g.fields.map((f) => {
         if (f.type === 'text') return blank(f);
@@ -64,11 +64,13 @@ function build() {
         return { ...f, value: defaults[f.path] ?? '' };
       }),
     })),
-  };
+  });
+  const newOffer = template('ponuda', 'ponude', { status: 'arhivirano', type: 'ostalo', featured: false });
+  const newNews = template('objava', 'aktualno', { status: 'skriveno', category: 'novost', featured: false });
 
   const global = JSON.parse(readFileSync(path.join(ROOT, 'src', 'content', 'settings', 'global.json'), 'utf8'));
   const contacts = { phones: Object.values(global.phones), emails: Object.values(global.emails) };
-  const snapshot = JSON.stringify({ overview, entries, newOffer, contacts });
+  const snapshot = JSON.stringify({ overview, entries, newOffer, newNews, contacts });
   assertPublic(snapshot, contacts);
 
   let html = readFileSync(path.join(ROOT, 'admin', 'ui', 'index.html'), 'utf8');

@@ -17,16 +17,6 @@
       "Wszystkie pokoje są wyposażone w system „Smart room” i czujniki dymu. Wasze „blaszane pupile” będą bezpieczne na przestronnym bezpłatnym parkingu przy hotelu, na którym mogą zatrzymać się także autokary z grupami."
     ]
   },
-  "sections": [
-    {
-      "id": "inne-pokoje",
-      "heading": "Inne typy pokoi",
-      "paragraphs": [
-        "Hotel oferuje również pokoje jednoosobowe oraz pokój rodzinny z balkonem dla maksymalnie siedmiu osób. Dostępność i ceny dla wybranych dat sprawdź podczas rezerwacji lub skontaktuj się z nami."
-      ],
-      "list": ["Pokój jednoosobowy – 1 osoba", "Pokój rodzinny z balkonem – do 7 osób"]
-    }
-  ],
   "cta": {
     "heading": "Podróżujesz w grupie lub z rodziną?",
     "text": "Dla grup, klubów sportowych i na dłuższe pobyty przygotujemy ofertę na miarę.",

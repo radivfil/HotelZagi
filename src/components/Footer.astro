@@ -19,9 +19,20 @@ const explore: { key: PageKey; label: string }[] = [
   { key: 'wellness', label: t('nav.wellness') },
   { key: 'restaurant', label: t('nav.restaurant') },
   { key: 'conference', label: t('nav.conference') },
+  { key: 'news', label: t('nav.news') },
   { key: 'about', label: t('nav.about') },
   { key: 'gallery', label: t('nav.gallery') },
   { key: 'contact', label: t('nav.contact') },
+];
+const phones = [
+  { label: s.phoneLabels.main, value: g.phones.main },
+  { label: s.phoneLabels.restaurant, value: g.phones.restaurant },
+  { label: s.phoneLabels.reception, value: g.phones.reception },
+];
+const emails = [
+  { label: 'Info', value: g.emails.info },
+  { label: t('contact.reception'), value: g.emails.reception },
+  { label: t('contact.management'), value: g.emails.management },
 ];
 const year = new Date().getFullYear();
 ---
@@ -63,11 +74,27 @@ const year = new Date().getFullYear();
           {g.address.street}<br />
           {g.address.postalCode} {g.address.city}, {g.address.country}
         </p>
+        <dl class="site-footer__lines">
+          {
+            phones.map((p) => (
+              <div>
+                <dt>{p.label}</dt>
+                <dd><a href={telHref(p.value)}><Icon name="phone" size={18} />{p.value}</a></dd>
+              </div>
+            ))
+          }
+        </dl>
+        <dl class="site-footer__lines">
+          {
+            emails.map((e) => (
+              <div>
+                <dt>{e.label}</dt>
+                <dd><a href={`mailto:${e.value}`}><Icon name="mail" size={18} />{e.value}</a></dd>
+              </div>
+            ))
+          }
+        </dl>
         <p>
-          <a href={telHref(g.phones.main)}><Icon name="phone" size={18} />{g.phones.main}</a>
-          <a href={telHref(g.phones.mobile)}><Icon name="phone" size={18} />{g.phones.mobile}</a>
-          <a href={`mailto:${g.emails.info}`}><Icon name="mail" size={18} />{g.emails.info}</a>
-          <a href={`mailto:${g.emails.reception}`}><Icon name="mail" size={18} />{g.emails.reception}</a>
           <a href={g.mapUrl} rel="noopener" target="_blank"><Icon name="pin" size={18} />{t('contact.map')}<span class="visually-hidden"> {t('common.newWindow')}</span></a>
         </p>
       </address>
@@ -157,6 +184,19 @@ const year = new Date().getFullYear();
     gap: 0.5rem;
     min-height: var(--tap);
     word-break: break-word;
+  }
+  .site-footer__lines {
+    display: grid;
+  }
+  .site-footer__lines dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-on-dark-muted);
+  }
+  .site-footer__lines dd {
+    margin: 0;
   }
   .site-footer__nav ul,
   .site-footer__nav-list {

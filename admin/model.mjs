@@ -7,7 +7,7 @@
  * Stranica čita samo src/content, pa do potvrde prikazuje stari prijevod.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { validate } from '../src/chatbot/knowledge/validate.ts';
@@ -83,6 +83,14 @@ function parseNeutral(field, raw) {
   return value;
 }
 
+/** Ograničenja iz sheme kolekcije news (src/content.config.ts), da build ne padne zbog unosa iz panela. */
+function checkNews(doc, lang) {
+  if (String(doc.title ?? '').length > 120) throw new UserError(`Naslov (${lang}): najviše 120 znakova.`);
+  if (String(doc.title ?? '').length < 3) throw new UserError(`Naslov (${lang}): barem 3 znaka.`);
+  if (String(doc.summary ?? '').length > 300) throw new UserError(`Sažetak (${lang}): najviše 300 znakova.`);
+  if (String(doc.summary ?? '').length < 3) throw new UserError(`Sažetak (${lang}): barem 3 znaka.`);
+}
+
 const slugify = (s) =>
   s.toLowerCase().replace(/đ/g, 'd').replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '');
 
@@ -127,6 +135,7 @@ export function createModel(root) {
         if (source.items) return readItems(source).map((i) => ({ id: `${source.id}/${i.id}`, name: i.id, section, source }));
         if (!source.file.includes('*')) return [{ id: source.id, section, source }];
         const dir = path.dirname(fileFor(source, 'x', 'hr'));
+        if (!existsSync(dir)) return [];
         return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => ({ id: `${source.id}/${f.slice(0, -5)}`, name: f.slice(0, -5), section, source }));
       }),
     );
@@ -183,8 +192,16 @@ export function createModel(root) {
         images: all.filter((e) => e.section === section).flatMap((e) => groupsOf(e).flatMap((g) => g.fields)).filter((f) => f.type === 'image').length,
         entries: all
           .filter((e) => e.section === section)
-          .sort((a, b) => Number(!a.source.title) - Number(!b.source.title) || (a.docs.hr.order ?? 0) - (b.docs.hr.order ?? 0))
-          .map((e) => ({ id: e.id, title: titleOf(e), offerStatus: e.source.id === 'ponuda' ? e.docs.hr.status : undefined, status: status(e) })),
+          // Objave: najnovije prve; ostalo po redoslijedu
+          .sort((a, b) => Number(!a.source.title) - Number(!b.source.title) || String(b.docs.hr.date ?? '').localeCompare(String(a.docs.hr.date ?? '')) || (a.docs.hr.order ?? 0) - (b.docs.hr.order ?? 0))
+          .map((e) => ({
+            id: e.id,
+            title: titleOf(e),
+            offerStatus: e.source.id === 'ponuda' ? e.docs.hr.status : undefined,
+            newsStatus: e.source.id === 'objava' ? e.docs.hr.status : undefined,
+            date: e.source.id === 'objava' ? e.docs.hr.date : undefined,
+            status: status(e),
+          })),
       }));
     },
 
@@ -256,6 +273,7 @@ export function createModel(root) {
         for (const l of active) set(docs[l], p, value);
       }
       if (docs.hr.validFrom && docs.hr.validTo && docs.hr.validTo < docs.hr.validFrom) throw new UserError('„Vrijedi do” ne može biti prije „Vrijedi od”.');
+      if (entry.source.id === 'objava') for (const l of active) checkNews(docs[l], NAMES[l]);
       docs.hr.hours?.forEach((h, i) => {
         const old = before.hr.hours[i];
         if (h.opens === old.opens && h.closes === old.closes) return;
@@ -324,6 +342,35 @@ export function createModel(root) {
       const order = Math.max(0, ...[...taken].map((n) => load(`ponuda/${n}`).docs.hr.order ?? 0)) + 1;
       writeJson(fileFor(source, name, 'hr'), { id: name, type: 'ostalo', ...data, details: [], status: 'arhivirano', featured: false, order, example: false });
       return { id: `ponuda/${name}` };
+    },
+
+    /** Nova objava za Aktualno: nastaje skrivena i samo na hrvatskom, s današnjim datumom; objavljuje se promjenom oznake aktivnosti. */
+    createNews({ title, summary }) {
+      const source = SECTIONS.flatMap((s) => s.sources).find((s) => s.id === 'objava');
+      const data = { title: parseText({ label: 'Naslov' }, title ?? ''), summary: parseText({ label: 'Sažetak' }, summary ?? '') };
+      const base = slugify(data.title);
+      if (!base || !data.summary) throw new UserError('Upišite naslov i sažetak objave.');
+      checkNews(data, NAMES.hr);
+      const taken = new Set(entries().filter((e) => e.source === source).map((e) => e.name));
+      let name = base;
+      for (let i = 2; taken.has(name); i++) name = `${base}-${i}`;
+      const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zagreb' }).format(new Date());
+      writeJson(fileFor(source, name, 'hr'), { title: data.title, date, summary: data.summary, body: [], category: 'novost', featured: false, status: 'skriveno' });
+      return { id: `objava/${name}` };
+    },
+
+    /** Brisanje objave na svim jezicima (s oznakama prijevoda). Fotografija ostaje u public/uploads/news/. */
+    deleteNews(id, { version } = {}) {
+      const entry = load(id);
+      if (entry.source.id !== 'objava') throw new UserError('Brisati se mogu samo objave iz cjeline Aktualno.');
+      if (version !== entry.version) throw new UserError('Sadržaj je u međuvremenu promijenjen. Osvježite stranicu i ponovite brisanje.', 409);
+      for (const l of LANGS) rmSync(fileFor(entry.source, entry.name, l), { force: true });
+      const state = readState();
+      if (state[id]) {
+        delete state[id];
+        writeJson(stateFile, state);
+      }
+      return { ok: true };
     },
 
     /** Početno stanje: sadašnji prijevodi vrijede kao usklađeni sa sadašnjim hrvatskim tekstom. */

@@ -1,5 +1,5 @@
 // Provjera demo panela u dist/admin-demo/ (nastaje samo uz DEMO_MODE=true):
-//  1) datoteke: noindex, snimak s pet cjelina i bazom znanja, bez cijena, osobnog kontakta direktora i neobjavljenih ponuda
+//  1) datoteke: noindex, snimak s pet cjelina, Aktualno / Novosti i bazom znanja, bez cijena, osobnog kontakta direktora, neobjavljenih ponuda i skrivenih objava
 //  2) bez DEMO_MODE=true panel se ne gradi
 //  3) preglednik: natpis, spremanje samo u localStorage, ista pravila kao lokalni panel, vraćanje izvornog stanja
 //  4) 360, 390 i 1024 px: bez vodoravnog pomicanja, polja barem 16 px, tipke barem 44 px
@@ -51,7 +51,8 @@ ok(!/(?:src|href)="(?:\/|https?:)/.test(html), 'index.html: sve su putanje relat
 const raw = readFileSync(path.join(OUT, 'snapshot.json'), 'utf8');
 const snapshot = JSON.parse(raw);
 const ids = Object.keys(snapshot.entries);
-ok(snapshot.overview.map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,jelovnik,chatbot' && snapshot.overview.every((s) => s.entries.length), 'snimak ima pet cjelina i bazu znanja chatbota');
+ok(snapshot.overview.map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,aktualno,jelovnik,chatbot' && snapshot.overview.every((s) => s.id === 'aktualno' || s.entries.length), 'snimak ima pet cjelina, Aktualno / Novosti i bazu znanja chatbota');
+ok(snapshot.newNews?.groups.flatMap((g) => g.fields).map((f) => f.path).join() === 'status,date,category,featured,title,summary,body,image', 'snimak ima predložak nove objave s poljima naslov, datum, sažetak, fotografija s opisom, kategorija, istaknuto i tekst');
 ok(!/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d|"prices"/i.test(raw), 'snimak nema nijednu cijenu');
 const personal = readFileSync(path.join(ROOT, 'brief', 'podaci-tvrtke.md'), 'utf8').split('## Kontakt direktora')[1].split('\n## ')[0];
 const phone = (personal.match(/M: ([+\d. ]+)/)?.[1] ?? '').replace(/\D/g, '').replace(/^385/, '');
@@ -63,6 +64,7 @@ const model = createModel(ROOT);
 const today = new Date().toISOString().slice(0, 10);
 const modelOverview = model.overview();
 const hidden = modelOverview.flatMap((s) => s.entries).filter((e) => {
+  if (e.newsStatus) return e.newsStatus === 'skriveno';
   if (!e.offerStatus) return false;
   const to = model.entry(e.id).groups.flatMap((g) => g.fields).find((f) => f.path === 'validTo').value;
   return e.offerStatus === 'arhivirano' || (to && to < today);
@@ -116,7 +118,7 @@ const bannerVisible = () => page.evaluate((text) => {
 
 try {
   await open('');
-  ok((await page.locator('h1').innerText()) === 'Treba ažurirati' && (await page.locator('nav a').count()) === 7, '390 px: panel se učita s cijelim izbornikom');
+  ok((await page.locator('h1').innerText()) === 'Treba ažurirati' && (await page.locator('nav a').count()) === 8, '390 px: panel se učita s cijelim izbornikom');
   ok((await stored()) === 0, 'bez izmjena se ništa ne sprema u preglednik');
 
   // Snimak bez izmjena mora dati isti pregled kao lokalni panel
@@ -178,6 +180,28 @@ try {
   await open('#/cjelina/ponude');
   ok(await page.getByRole('link', { name: 'Đurđevdanski ručak' }).isVisible(), 'nova ponuda je na popisu');
 
+  // Aktualno / Novosti: dodavanje, uređivanje, skrivanje i brisanje objave samo u pregledniku
+  await open('#/cjelina/aktualno');
+  await page.locator('#new-news [name=title]').fill('Demo objava');
+  await page.locator('#new-news [name=summary]').fill('Sažetak demo objave.');
+  await page.getByRole('button', { name: 'Dodaj objavu' }).click();
+  await field('title', 'hr').waitFor();
+  ok((await page.locator('[data-path="status"]').inputValue()) === 'skriveno' && /^\d{4}-\d{2}-\d{2}$/.test(await page.locator('[data-path="date"]').inputValue()), 'nova objava je skrivena i ima današnji datum');
+  await field('body', 'hr').fill('Prvi odlomak.');
+  await page.locator('[data-path="status"]').selectOption('aktivno');
+  await page.locator('[data-path="featured"]').check();
+  await save();
+  await reload();
+  ok((await field('body', 'hr').inputValue()) === 'Prvi odlomak.' && (await page.locator('[data-path="status"]').inputValue()) === 'aktivno' && (await page.locator('[data-path="featured"]').isChecked()), 'objava s tekstom, oznakom aktivnosti i isticanjem ostaje nakon osvježavanja');
+  await field('summary', 'hr').fill('x'.repeat(301));
+  await saveBtn.click();
+  await page.getByText('najviše 300 znakova').waitFor();
+  ok(true, 'predugačak sažetak se odbija i u demu');
+  await reload();
+  await page.getByRole('button', { name: 'Obriši objavu' }).click();
+  await page.locator('#no-entries').waitFor();
+  ok((await page.getByRole('link', { name: 'Demo objava' }).count()) === 0, 'obrisana objava nestaje s popisa');
+
   await open('#/unos/pitanje/q013');
   await field('odgovor', 'hr').fill('Nazovite +385 91 000 0000.');
   await saveBtn.click();
@@ -190,7 +214,7 @@ try {
   for (const width of [360, 390, 1024]) {
     await page.setViewportSize({ width, height: 800 });
     const bad = [];
-    for (const hash of ['#/pregled', '#/cjelina/smjestaj', '#/cjelina/ponude', '#/cjelina/chatbot', '#/unos/restoran', '#/unos/wellness', '#/unos/jelovnik', '#/unos/ponuda/durdevdanski-rucak', '#/unos/pitanje/q004']) {
+    for (const hash of ['#/pregled', '#/cjelina/smjestaj', '#/cjelina/ponude', '#/cjelina/aktualno', '#/cjelina/chatbot', '#/unos/restoran', '#/unos/wellness', '#/unos/jelovnik', '#/unos/ponuda/durdevdanski-rucak', '#/unos/pitanje/q004']) {
       await open(hash);
       const r = await page.evaluate(() => {
         const visible = (e) => e.getClientRects().length > 0;

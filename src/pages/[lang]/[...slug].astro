@@ -17,6 +17,7 @@ import GalleryPage from '@/templates/GalleryPage.astro';
 import ContactPage from '@/templates/ContactPage.astro';
 import LegalPage from '@/templates/LegalPage.astro';
 import BookingPage from '@/templates/BookingPage.astro';
+import NewsPage from '@/templates/NewsPage.astro';
 
 export const getStaticPaths = (() =>
   enabledLocales.flatMap((l) =>
@@ -35,6 +36,7 @@ const { key } = Astro.props as { key: PageKey };
 {key === 'wellness' && <WellnessPage locale={lang} />}
 {key === 'restaurant' && <RestaurantPage locale={lang} />}
 {key === 'conference' && <ConferencePage locale={lang} />}
+{key === 'news' && <NewsPage locale={lang} />}
 {key === 'about' && <AboutPage locale={lang} />}
 {key === 'gallery' && <GalleryPage locale={lang} />}
 {key === 'contact' && <ContactPage locale={lang} />}
