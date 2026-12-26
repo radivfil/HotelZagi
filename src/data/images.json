@@ -47,6 +47,18 @@
     ],
     "gen": "/uploads/_gen/conference/kongresna-dvorana-ucionica"
   },
+  "/uploads/hotel/hotel-zagi-bijelo-procelje.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/hotel/hotel-zagi-bijelo-procelje"
+  },
   "/uploads/hotel/hotel-zagi-procelje.jpg": {
     "width": 603,
     "height": 569,
