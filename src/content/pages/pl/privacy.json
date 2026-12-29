@@ -30,8 +30,8 @@
       "id": "formularz",
       "heading": "Formularz zapytania",
       "paragraphs": [
-        "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. W wersji demonstracyjnej formularz niczego nie wysyła ze strony: po sprawdzeniu pól otwiera wiadomość w Twoim programie pocztowym, a zapytanie wysyłasz samodzielnie na adres info@zagi.hr lub, w sprawie wellness, na recepcija@zagi.hr.",
-        "TODO: potwierdzić z hotelem, kto będzie otrzymywać i przetwarzać wiadomości po połączeniu formularza z usługą wysyłania."
+        "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. W wersji demonstracyjnej formularz niczego nie wysyła ze strony: po sprawdzeniu pól otwiera wiadomość w Twoim programie pocztowym, a zapytanie wysyłasz samodzielnie na adres recepcija@zagi.hr.",
+        "Wiadomości wysłane przez formularz zapytań trafiają na adres recepcija@zagi.hr. Recepcja hotelu odbiera i przetwarza zapytania."
       ]
     },
     {

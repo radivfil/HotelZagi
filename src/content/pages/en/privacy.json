@@ -30,8 +30,8 @@
       "id": "form",
       "heading": "Enquiry form",
       "paragraphs": [
-        "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. In the demo version the form sends nothing from the website: after checking the fields it opens an email in your mail application, and you send the enquiry yourself to info@zagi.hr or, for wellness, to recepcija@zagi.hr.",
-        "TODO: confirm with the hotel who will receive and process messages once the form is connected to a sending service."
+        "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. In the demo version the form sends nothing from the website: after checking the fields it opens an email in your mail application, and you send the enquiry yourself to recepcija@zagi.hr.",
+        "Messages sent through the enquiry form are sent to recepcija@zagi.hr. The hotel reception receives and processes enquiries."
       ]
     },
     {

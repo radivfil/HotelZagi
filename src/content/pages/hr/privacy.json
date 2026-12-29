@@ -30,8 +30,8 @@
       "id": "obrazac",
       "heading": "Obrazac za upit",
       "paragraphs": [
-        "Obrasci na ovom webu služe samo za upite o smještaju, restoranu, wellnessu i dvorani. U demo inačici obrazac ništa ne šalje s weba: nakon provjere polja otvara e-mail u vašem programu za poštu, a upit šaljete sami na info@zagi.hr ili, za wellness, na recepcija@zagi.hr.",
-        "TODO: potvrditi s hotelom tko će primati i obrađivati poruke kad se obrazac poveže s uslugom za slanje."
+        "Obrasci na ovom webu služe samo za upite o smještaju, restoranu, wellnessu i dvorani. U demo inačici obrazac ništa ne šalje s weba: nakon provjere polja otvara e-mail u vašem programu za poštu, a upit šaljete sami na recepcija@zagi.hr.",
+        "Poruke poslane putem obrasca za upit šalju se na recepcija@zagi.hr. Recepcija hotela prima i obrađuje upite."
       ]
     },
     {
