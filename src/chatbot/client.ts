@@ -115,7 +115,7 @@ function init(root: HTMLElement) {
     say('bot', text, ...extra);
   };
 
-  /** Odgovor Workera ili null; tada odgovara lokalna baza. Ograničenje i 503 s tekstom također se prikazuju. */
+  /** Odgovor Workera ili null; tada odgovara lokalna baza. Poruke o ograničenju broja pitanja također se prikazuju. */
   async function remote(): Promise<{ answer: string; book: boolean } | null> {
     const typing = document.createElement('div');
     typing.className = 'chat__msg chat__msg--bot chat__typing';
@@ -133,7 +133,7 @@ function init(root: HTMLElement) {
         signal: AbortSignal.timeout(20000),
       });
       const d = await r.json().catch(() => null);
-      if (d && typeof d.answer === 'string' && d.answer.trim() && (r.ok || d.limited || r.status === 503)) return { answer: d.answer, book: r.ok && d.book === true };
+      if (d && typeof d.answer === 'string' && d.answer.trim() && ((r.ok && d.error !== 'model') || d.limited)) return { answer: d.answer, book: r.ok && d.book === true };
     } catch {
       // mreža, CORS ili istek roka: lokalna baza
     } finally {
