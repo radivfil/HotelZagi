@@ -172,6 +172,7 @@ const hr = {
   'form.sending': 'Šaljem…',
   'form.success': 'Hvala! Vaš upit je poslan. Javit ćemo vam se u najkraćem roku.',
   'form.error': 'Upit nije poslan. Pokušajte ponovno ili nas nazovite.',
+  'form.errorFallback': 'Ako se problem ponovi, javite nam se izravno:',
   'form.errorSummary': 'Ispravite sljedeća polja:',
   'form.err.required': 'Ovo polje je obavezno.',
   'form.err.email': 'Upišite ispravnu e-mail adresu (npr. ime@primjer.hr).',

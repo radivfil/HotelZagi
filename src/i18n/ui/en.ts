@@ -158,6 +158,7 @@ const en: UiDict = {
   'form.sending': 'Sending…',
   'form.success': 'Thank you! Your enquiry has been sent. We will get back to you shortly.',
   'form.error': 'Your enquiry could not be sent. Please try again or give us a call.',
+  'form.errorFallback': 'If the problem continues, please contact us directly:',
   'form.errorSummary': 'Please correct the following fields:',
   'form.err.required': 'This field is required.',
   'form.err.email': 'Please enter a valid email address (e.g. name@example.com).',

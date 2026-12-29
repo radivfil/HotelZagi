@@ -32,6 +32,10 @@
       "paragraphs": [
         "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. In the demo version the form sends nothing from the website: after checking the fields it opens an email in your mail application, and you send the enquiry yourself to recepcija@zagi.hr.",
         "Messages sent through the enquiry form are sent to recepcija@zagi.hr. The hotel reception receives and processes enquiries."
+      ],
+      "paragraphsConnected": [
+        "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. When you send an enquiry through a form, the details you entered are sent by email to recepcija@zagi.hr.",
+        "To deliver these emails we use the Resend service (Resend, Inc.) as a processor. The data is processed in the EU region (Ireland)."
       ]
     },
     {

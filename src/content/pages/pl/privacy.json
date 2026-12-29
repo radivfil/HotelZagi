@@ -32,6 +32,10 @@
       "paragraphs": [
         "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. W wersji demonstracyjnej formularz niczego nie wysyła ze strony: po sprawdzeniu pól otwiera wiadomość w Twoim programie pocztowym, a zapytanie wysyłasz samodzielnie na adres recepcija@zagi.hr.",
         "Wiadomości wysłane przez formularz zapytań trafiają na adres recepcija@zagi.hr. Recepcja hotelu odbiera i przetwarza zapytania."
+      ],
+      "paragraphsConnected": [
+        "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. Gdy wyślesz zapytanie przez formularz, wpisane dane są przesyłane e-mailem na adres recepcija@zagi.hr.",
+        "Do dostarczania tych wiadomości korzystamy z usługi Resend (Resend, Inc.) jako podmiotu przetwarzającego. Dane są przetwarzane w regionie UE (Irlandia)."
       ]
     },
     {

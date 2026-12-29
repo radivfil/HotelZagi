@@ -158,6 +158,7 @@ const pl: UiDict = {
   'form.sending': 'Wysyłanie…',
   'form.success': 'Dziękujemy! Zapytanie zostało wysłane. Odpowiemy najszybciej, jak to możliwe.',
   'form.error': 'Nie udało się wysłać zapytania. Spróbuj ponownie lub zadzwoń do nas.',
+  'form.errorFallback': 'Jeśli problem się powtórzy, prosimy o bezpośredni kontakt:',
   'form.errorSummary': 'Popraw następujące pola:',
   'form.err.required': 'To pole jest wymagane.',
   'form.err.email': 'Wpisz poprawny adres e-mail (np. imie@example.com).',

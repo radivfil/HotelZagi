@@ -32,6 +32,10 @@
       "paragraphs": [
         "Obrasci na ovom webu služe samo za upite o smještaju, restoranu, wellnessu i dvorani. U demo inačici obrazac ništa ne šalje s weba: nakon provjere polja otvara e-mail u vašem programu za poštu, a upit šaljete sami na recepcija@zagi.hr.",
         "Poruke poslane putem obrasca za upit šalju se na recepcija@zagi.hr. Recepcija hotela prima i obrađuje upite."
+      ],
+      "paragraphsConnected": [
+        "Obrasci na ovom webu služe samo za upite o smještaju, restoranu, wellnessu i dvorani. Kad pošaljete upit putem obrasca, podaci koje ste upisali šalju se e-mailom na recepcija@zagi.hr.",
+        "Za dostavu tih e-mailova koristimo uslugu Resend (Resend, Inc.) kao izvršitelja obrade. Podaci se obrađuju u regiji EU (Irska)."
       ]
     },
     {

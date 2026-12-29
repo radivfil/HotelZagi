@@ -36,6 +36,7 @@ const textSection = z.object({
   eyebrow: z.string().optional(),
   heading: z.string(),
   paragraphs: z.array(z.string()).default([]).describe('Odlomci teksta'),
+  paragraphsConnected: z.array(z.string()).optional().describe('Odlomci koji se prikazuju umjesto paragraphs kad je obrazac spojen na poslužitelj (PUBLIC_FORM_ACTION)'),
   list: z.array(z.string()).optional().describe('Popis (natuknice)'),
   image: image.optional(),
   gallery: z.array(image).optional().describe('Dodatne fotografije ispod bloka (stranice O nama i Restoran)'),

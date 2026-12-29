@@ -47,7 +47,8 @@ const izvori = [...datoteke(WORKER), path.join(ROOT, 'scripts', 'build-chatbot-k
 const sadrzaj = izvori.map((f) => readFileSync(f, 'utf8')).join('\n');
 ok(!direktor.sadrzi(sadrzaj), `osobni kontakt direktora nije u izvorima Workera, promptu ni testovima (${izvori.length} datoteka)`);
 const workerTekst = datoteke(WORKER).map((f) => readFileSync(f, 'utf8')).join('\n');
-ok(problemi(workerTekst, sluzbeni).length === 0, 'izvori Workera i prompt nemaju cijenu ni neslužbeni kontakt');
+// obrazac@zagi.hr je pošiljatelj upita s obrazaca (Worker → Resend), nije kontakt za goste
+ok(problemi(workerTekst.replaceAll('obrazac@zagi.hr', 'recepcija@zagi.hr'), sluzbeni).length === 0, 'izvori Workera i prompt nemaju cijenu ni neslužbeni kontakt');
 ok(!/sk-ant-|ANTHROPIC_API_KEY\s*=/.test(workerTekst), 'u datotekama Workera nema ključa');
 
 // ---------------------------------------------------------------- pomoćno

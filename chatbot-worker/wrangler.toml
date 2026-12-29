@@ -3,6 +3,7 @@
 #
 # ANTHROPIC_API_KEY je ISKLJUČIVO tajna Workera: `wrangler secret put ANTHROPIC_API_KEY`.
 # Nikad ga ne upisivati u ovu ni u bilo koju drugu datoteku. Bez ključa Worker radi offline.
+# RESEND_API_KEY_ZAGI je tajna Workera za slanje upita s obrazaca (/api/upit): `wrangler secret put RESEND_API_KEY_ZAGI`.
 # Opcionalno: ANTHROPIC_MODEL (zadano claude-haiku-5-5; model bez upisane cijene se ne pokreće).
 
 name = "hotel-zagi-chatbot"
@@ -18,6 +19,6 @@ fallthrough = true
 [vars]
 # Izvori (origin) kojima je dopušteno zvati /api/chat, odvojeni zarezom.
 # NAPOMENA: produkcijski izvor (npr. https://www.zagi.hr) dodaje se pri objavi.
-DOPUSTENI_IZVORI = "https://hotel-zagi-pregled-g01w.pages.dev,http://localhost:4321,http://localhost:4322,http://localhost:4323"
+DOPUSTENI_IZVORI = "https://hotel-zagi-pregled-g01w.pages.dev,https://hotel-zagi-web.pages.dev,http://localhost:4321,http://localhost:4322,http://localhost:4323"
 # Sol za sažetak IP adrese u dnevnom ograničenju (IP se nikad ne sprema). Za produkciju zamijeniti.
 SOL_IP = "razvoj-sol-samo-za-preview"

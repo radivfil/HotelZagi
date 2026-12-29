@@ -10,6 +10,7 @@ import { useTranslations } from '@/i18n';
 import { getLocale } from '@/i18n/config';
 import { pathFor } from '@/i18n/routes';
 import { getGlobal, getLocalized, telHref } from '@/lib/content';
+import { FORMS } from '@/config/site';
 
 interface Props {
   locale: string;
@@ -63,7 +64,7 @@ const company: { label: string; value?: string; href?: string }[] = [
         page.sections.map((s) => (
           <section id={s.id} aria-labelledby={`${s.id}-h`}>
             <h2 id={`${s.id}-h`}>{s.heading}</h2>
-            {s.paragraphs.map((p) => (
+            {(FORMS.action && s.paragraphsConnected ? s.paragraphsConnected : s.paragraphs).map((p: string) => (
               <p>{p}</p>
             ))}
           </section>
