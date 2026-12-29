@@ -1,0 +1,45 @@
+{
+  "seo": {
+    "title": "Pliki cookie | Hotel Zagi",
+    "description": "Informacje o plikach cookie na stronie Hotelu Zagi: jakich plików używamy, w jakim celu i jak możesz nimi zarządzać w swojej przeglądarce."
+  },
+  "hero": {
+    "eyebrow": "Informacje prawne",
+    "title": "Pliki cookie"
+  },
+  "updated": "2026-12-07",
+  "draft": true,
+  "sections": [
+    {
+      "id": "czym-sa",
+      "heading": "Czym są pliki cookie",
+      "paragraphs": [
+        "Pliki cookie to małe pliki tekstowe, które strona internetowa zapisuje w Twojej przeglądarce. Mogą być niezbędne do działania strony lub służyć do analityki, reklamy i usług zewnętrznych."
+      ]
+    },
+    {
+      "id": "jakich-uzywamy",
+      "heading": "Jakich plików cookie używamy",
+      "paragraphs": [
+        "Nasza strona sama nie zapisuje plików cookie ani innych danych w Twojej przeglądarce. Dlatego nie wyświetla prośby o zgodę. Wirtualny asystent również nie używa plików cookie.",
+        "Strona rezerwacji wczytuje wbudowany formularz rezerwacji WebBookingPro (Alpha Software Ltd.) z serwerów tego dostawcy: booking.webbookingpro.com, secure.webbookingpro.com i cdn.webbookingpro.com. System rezerwacji może używać plików cookie lub pamięci przeglądarki potrzebnych do działania rezerwacji; zasady ich używania określa dostawca systemu rezerwacji.",
+        "Serwer secure.webbookingpro.com wysyła w odpowiedzi sesyjny plik cookie PHPSESSID (HttpOnly, Secure, bez daty wygaśnięcia). Podczas wczytywania strony rezerwacji w przeglądarce nie zaobserwowano zapisanych plików cookie ani danych w pamięci lokalnej (localStorage) lub pamięci sesji (sessionStorage).",
+        "Mapy Google i serwisy społecznościowe otwierają się jako oddzielne strony i mogą zapisywać własne pliki cookie."
+      ]
+    },
+    {
+      "id": "zmiany",
+      "heading": "Przyszłe usługi",
+      "paragraphs": [
+        "Jeśli wprowadzimy usługi wymagające plików cookie (np. analitykę), przed ich załadowaniem poprosimy o Twoją zgodę, a w tym miejscu podamy każdy plik cookie, jego cel i okres przechowywania."
+      ]
+    },
+    {
+      "id": "zarzadzanie",
+      "heading": "Jak zarządzać plikami cookie",
+      "paragraphs": [
+        "Pliki cookie możesz przejrzeć i usunąć w ustawieniach swojej przeglądarki. Zablokowanie niezbędnych plików cookie może wpłynąć na działanie systemu rezerwacji."
+      ]
+    }
+  ]
+}

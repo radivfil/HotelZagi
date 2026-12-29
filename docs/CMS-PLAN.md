@@ -1,5 +1,7 @@
 # Plan admin panela (CMS)
 
+> **Stanje od 7. 12. 2026. (Z5):** izrađen je vlastiti lokalni panel (`npm run admin`, upute u [admin/README.md](../admin/README.md)). Razlozi su u `PROGRESS.md`, odjeljak Z5. Tekst ispod je raniji plan s Keystaticom i Sveltia CMS-om; koristan je ako vlasnik odluči da hotel uređuje preko interneta.
+
 Cilj: zaposlenik hotela mijenja tekstove, slike, sobe, slajdove i kontakt bez programera – **bez prepisivanja weba**.
 
 ## Što je već pripremljeno

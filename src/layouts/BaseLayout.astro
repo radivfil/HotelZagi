@@ -81,7 +81,7 @@ const fontCss = [
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serif600} as="font" type="font/woff2" crossorigin />
-    {locale === 'hr' && <link rel="preload" href={sansExt} as="font" type="font/woff2" crossorigin />}
+    {['hr', 'pl'].includes(locale) && <link rel="preload" href={sansExt} as="font" type="font/woff2" crossorigin />}
     <style is:inline set:html={fontCss} />
     <script is:inline>
       document.documentElement.classList.add('js');

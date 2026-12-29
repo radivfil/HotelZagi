@@ -2,13 +2,13 @@
   "seo": {
     "title": "O nama | Hotel Zagi u Oroslavju od 1986.",
     "description": "Hotel Zagi je obiteljski hotel s tri zvjezdice u Oroslavju, među zagorskim brežuljcima 30 km od Zagreba. Gostoljubivost i domaća kuhinja od 1986.",
-    "ogImage": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg"
+    "ogImage": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg"
   },
   "hero": {
     "eyebrow": "O nama",
     "title": "Hotel Zagi – gostoljubivost Zagorja od 1986.",
     "lead": "Udahnite, okusite, dodirnite Hrvatsko zagorje – i ono će dotaknuti vaše srce.",
-    "image": { "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg", "alt": "Pogled s balkona hotela na Oroslavje i zagorske brežuljke" }
+    "image": { "src": "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg", "alt": "Bijela zgrada Hotela Zagi s balkonima, natpisom iznad ulaza i natkrivenim parkiralištem" }
   },
   "intro": {
     "heading": "U mirnoći pitomih zagorskih brežuljaka",
@@ -16,7 +16,7 @@
       "U Oroslavju, povijesno poznatom i mirnom gradiću udaljenom od Zagreba svega 30-ak kilometara, odnosno 30 minuta vožnje, nalazi se Hotel Zagi. Svojom ponudom zadovoljava visoke ugostiteljske i hotelske standarde.",
       "Nekoliko minuta od autoceste na glavnoj trasi prema moru, idealan je i za kratki predah na putu. Od slučajnih turista do putnika namjernika, od obiteljskih izleta do važnih poslovnih sastanaka – Zagi je mjesto na koje se rado vraća."
     ],
-    "image": { "src": "/uploads/hotel/hotel-zagi-procelje.jpg", "alt": "Pročelje Hotela Zagi s natpisom, ulazom i parkiralištem" }
+    "image": { "src": "/uploads/hotel/hotel-zagi-bijelo-procelje.jpg", "alt": "Bijelo pročelje Hotela Zagi s balkonima i natkrivenim parkiralištem, uz drvo i gredicu u prvom planu" }
   },
   "sections": [
     {
@@ -24,7 +24,7 @@
       "eyebrow": "Hotel",
       "heading": "Sve za ugodan boravak",
       "paragraphs": [
-        "Hotel raspolaže sa 60 moderno uređenih soba (150 kreveta). Sobe imaju telefon s izravnim biranjem, satelitsku i LCD televiziju, radni stol s priključkom za internet, kupaonicu s tušem, sušilo za kosu i potrebnu kozmetiku. Sve su opremljene sustavom „Smart room“ i detektorima dima.",
+        "Hotel raspolaže sa 58 moderno uređenih soba (150 kreveta). Sobe imaju telefon s izravnim biranjem, satelitsku i LCD televiziju, radni stol s priključkom za internet, kupaonicu s tušem, sušilo za kosu i potrebnu kozmetiku. Sve su opremljene sustavom „Smart room“ i detektorima dima.",
         "Uz smještaj, gostima su na raspolaganju a la carte restoran, novi wellness centar, multifunkcionalna dvorana za do 60 osoba i manja dvorana za 30 osoba te besplatan parking za automobile i autobuse."
       ],
       "image": { "src": "/uploads/rooms/soba-dvokrevetna-bracni-krevet.jpg", "alt": "Uređena dvokrevetna soba s ogrtačima na krevetu" }
@@ -34,7 +34,7 @@
       "eyebrow": "Restoran i proslave",
       "heading": "Domaće, iskreno i od srca",
       "paragraphs": [
-        "Organiziramo proslave i svečanosti, svadbe, krštenja, poslovna druženja i razna druga događanja. S ponosom ističemo bogatu ponudu domaćih i međunarodnih specijaliteta, birana pića i domaće vino iz naše vinarije OPG Čmarec.",
+        "Organiziramo proslave i svečanosti, krizme, pričesti, krštenja, poslovna druženja i razna druga događanja. S ponosom ističemo bogatu ponudu domaćih i međunarodnih specijaliteta, birana pića i domaće vino iz naše vinarije „Vina Čmarec”.",
         "Ljubazno i stručno osoblje razlog je zašto nam se tijekom cijele godine rado vraćaju gosti iz bliže i dalje okolice, tvrtke, udruge i sportski klubovi."
       ],
       "image": { "src": "/uploads/restaurant/restoran-zagorska-plata.jpg", "alt": "Zagorska plata s domaćim proizvodima" }
@@ -53,7 +53,12 @@
         "Biciklističke rute Zagorje Bike",
         "Terme Jezerčica, Terme Stubaki i vodeni park Aqua Vivae"
       ],
-      "image": { "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg", "alt": "Bicikli parkirani ispred restorana Zagi" }
+      "image": { "src": "/uploads/zagorje/brezuljci-klijeti.jpg", "alt": "Brežuljci s vinogradima i kućicama crvenih krovova u predvečerje" },
+      "gallery": [
+        { "src": "/uploads/zagorje/park-vranyczany.jpg", "alt": "Park Vranyczany s kipom, ukrasnim željeznim vratima i livadom žutih maslačaka" },
+        { "src": "/uploads/zagorje/vinograd-pogled.jpg", "alt": "Redovi vinove loze s pogledom na dolinu i brda u daljini" },
+        { "src": "/uploads/zagorje/zalazak-vinograd.jpg", "alt": "Nisko sunce nad poljima i brdima, u prvom planu lišće vinove loze" }
+      ]
     }
   ],
   "cta": {

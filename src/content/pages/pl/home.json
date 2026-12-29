@@ -1,0 +1,188 @@
+{
+  "seo": {
+    "title": "Hotel Zagi Oroslavje | Hotel blisko Zagrzebia przy A2",
+    "description": "Rodzinny hotel 3-gwiazdkowy w Oroslavju, 30 min od Zagrzebia: pokoje, wellness z saunami, restauracja z kuchnią Zagorja i sala konferencyjna.",
+    "ogImage": "/uploads/wellness/wellness-relax-zona.jpg"
+  },
+  "hero": {
+    "title": "Hotel Zagi*** – rodzinny hotel w Oroslavju, 30 minut od Zagrzebia"
+  },
+  "heroSlides": [
+    {
+      "image": {
+        "src": "/uploads/wellness/wellness-relax-zona.jpg",
+        "alt": "Strefa relaksu centrum wellness z jacuzzi, leżankami i sauną w ciepłym świetle"
+      },
+      "eyebrow": "Nowość · Centrum wellness",
+      "title": "Wellness jak ze snu",
+      "subtitle": "Sauna fińska, biosauna i sauna na podczerwień, jacuzzi i strefa relaksu – miejsce, w którym czas się zatrzymuje.",
+      "cta": {
+        "label": "Odkryj wellness",
+        "href": "wellness"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/rooms/soba-dvokrevetna-bracni-krevet.jpg",
+        "alt": "Jasny pokój dwuosobowy z łóżkiem małżeńskim, szlafrokami i wyjściem na balkon"
+      },
+      "eyebrow": "Noclegi",
+      "title": "Odpoczynek w ciszy Zagorja",
+      "subtitle": "Nowocześnie wyposażone pokoje, 30 minut od Zagrzebia i kilka minut od autostrady A2.",
+      "cta": {
+        "label": "Zobacz pokoje",
+        "href": "rooms"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Odświętnie nakryty stół z czerwonymi świecami, różą i kryształowymi kieliszkami w restauracji"
+      },
+      "eyebrow": "Restauracja à la carte",
+      "title": "Smaki Zagorja",
+      "subtitle": "Štrukli, indyczka z mlincami i wina z naszej winnicy „Vina Čmarec” – na co dzień i na każdą uroczystość.",
+      "cta": {
+        "label": "Poznaj restaurację",
+        "href": "restaurant"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/conference/kongresna-dvorana-kino-raspored.jpg",
+        "alt": "Sala konferencyjna w układzie kinowym, z ekranem projekcyjnym i światłem dziennym"
+      },
+      "eyebrow": "Sala konferencyjna",
+      "title": "Spotkania z dala od miejskiego zgiełku",
+      "subtitle": "Sala multimedialna na maksymalnie 60 osób, a do tego noclegi, catering i bezpłatny parking.",
+      "cta": {
+        "label": "Wyślij zapytanie",
+        "href": "conference"
+      }
+    },
+    {
+      "image": {
+        "src": "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg",
+        "alt": "Widok z hotelowego balkonu na zielone wzgórza i dachy Oroslavja"
+      },
+      "eyebrow": "Chorwackie Zagorje",
+      "title": "Odetchnij Zagorjem",
+      "subtitle": "Odetchnij Chorwackim Zagorjem, posmakuj go i dotknij – a ono poruszy Twoje serce.",
+      "cta": {
+        "label": "Zarezerwuj pobyt",
+        "href": "booking"
+      }
+    }
+  ],
+  "featureCardsIntro": {
+    "eyebrow": "Hotel Zagi",
+    "heading": "Wszystko na czas pobytu w jednym miejscu",
+    "lead": "Noclegi, wellness, restauracja i sala konferencyjna – pod jednym dachem, około trzydziestu minut od Zagrzebia."
+  },
+  "featureCards": [
+    {
+      "page": "rooms",
+      "title": "Noclegi",
+      "text": "Pokoje dwuosobowe, trzyosobowe i rodzinne z klimatyzacją, Wi-Fi i własną łazienką.",
+      "image": {
+        "src": "/uploads/rooms/soba-trokrevetna.jpg",
+        "alt": "Pokój trzyosobowy z łóżkiem małżeńskim i dodatkowym łóżkiem przy oknie"
+      }
+    },
+    {
+      "page": "wellness",
+      "title": "Wellness",
+      "text": "Trzy sauny, jacuzzi, fontanna lodowa i strefa relaksu. Pakiety z noclegiem oraz dla gości spoza hotelu.",
+      "image": {
+        "src": "/uploads/wellness/wellness-whirlpool.jpg",
+        "alt": "Podświetlone jacuzzi z drewnianymi schodkami i świecami w centrum wellness"
+      }
+    },
+    {
+      "page": "restaurant",
+      "title": "Restauracja",
+      "text": "Domowa kuchnia Zagorja, niedzielny szwedzki stół, przyjęcia i catering.",
+      "image": {
+        "src": "/uploads/restaurant/restoran-zagorska-plata.jpg",
+        "alt": "Zagorski półmisek z szynką dojrzewającą, serem, kiełbasami i piklami na drewnianej desce"
+      }
+    },
+    {
+      "page": "conference",
+      "title": "Sala konferencyjna",
+      "text": "Sala multimedialna na maksymalnie 60 osób i mniejsza sala na 30 osób.",
+      "image": {
+        "src": "/uploads/conference/kongresna-dvorana-u-raspored.jpg",
+        "alt": "Sala konferencyjna ze stołami ustawionymi w kształcie litery U"
+      }
+    }
+  ],
+  "guestReviews": [
+    {
+      "author": "Žaklina Kvesić",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Personel serdeczny, pokój czysty i zadbany, łóżko i pościel wygodne – naprawdę dbają o szczegóły. Jedzenie jest bardzo smaczne i obfite, a kelnerzy cierpliwi i uczynni. Śniadanie było fantastyczne, bogate i z wyjątkowo dużym wyborem świeżych i smacznych dań na każdy gust. Szczególne pochwały należą się całemu personelowi recepcji i restauracji – są niesamowicie profesjonalni, uśmiechnięci i zawsze gotowi pomóc. Lokalizacja hotelu jest znakomita, z zapewnionym i wygodnym parkingiem, co bardzo ułatwiło nam pobyt. Myślę, że zasługują na jedną gwiazdkę więcej. Za te pieniądze dostaje się naprawdę znakomity nocleg i bezpłatny parking. Gorąco polecam, bo hotel i personel zasługują na wszelkie pochwały."
+    },
+    {
+      "author": "Damir Zuanović",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Od lat przyjeżdżamy do hotelu Zagi i wspaniale jest widzieć, ile wysiłku właściciele wkładają w rozwój hotelu. W ciągu kilku lat z przydrożnego miejsca na nocleg stał się on prawdopodobnie najlepszym hotelem w regionie. Tyle odnowionych i wyremontowanych pokoi, strefa wellness, którą trzeba przeżyć. Po prostu cudo. Jedyne, co nie zmieniło się przez te wszystkie lata, to jedzenie. Za każdym razem znakomite. Czy to niedzielny szwedzki stół, czy à la carte, za każdym razem znakomite. Mają świetne piwo domowe warzone przez lokalny browar, a wina z winnicy Čmarec mówią same za siebie. Ode mnie dostają dziś 5, bo niestety więcej dać nie mogę."
+    },
+    {
+      "author": "Ivan Boroša",
+      "rating": 5,
+      "context": "Wypoczynek · Para",
+      "text": "Hotel Zagi i jego pracownicy to dusza chorwackiego Zagorja. Jakość hotelu, uprzejmość personelu, jedzenie bardzo smaczne i obfite, wellness, lokalizacja, czystość, przystępna cena. Dziękujemy Wam za wszystko, dobrzy ludzie, moi Zagorcy. Pozdrawiamy, Ana Mari i Ivan Boroša, Vukovar."
+    },
+    {
+      "author": "Luna Bella Prebanda",
+      "rating": 5,
+      "text": "Przede wszystkim pochwały dla personelu za uprzejmość i życzliwość, dzięki którym gość naprawdę czuje się jak gość. Pokoje są bardzo czyste, jedzenie jest smaczne i ma domowy, zagorski charakter, jest też możliwość korzystania z wellness. Tak trzymać!"
+    },
+    {
+      "author": "DeNi",
+      "rating": 5,
+      "context": "Wypoczynek · Para",
+      "text": "Personel miły i uczynny, pokoje i hotel czyste i zadbane! Wellness znakomity, cichy, czysty i duży, z mnóstwem atrakcji. Kolacja i śniadanie znakomite, smaczne, a porcje całkiem duże. Lokalizacja super, spokojna. Zdecydowanie zasługuje na wszelkie pochwały i na pewno jeszcze wrócimy!"
+    },
+    {
+      "author": "Lea Stjepanović",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Miły personel, zadbane pokoje, dobre jedzenie, blisko term, idealne na rodzinny wypoczynek."
+    },
+    {
+      "author": "Davor Đurček",
+      "rating": 5,
+      "context": "Wypoczynek · Rodzina",
+      "text": "Miły i pomocny personel, czyste i zadbane pokoje, jedzenie w przystępnych cenach, bikerzy mile widziani, polecam."
+    }
+  ],
+  "intro": {
+    "eyebrow": "Od 1986 roku",
+    "heading": "Miejsce, do którego się wraca",
+    "paragraphs": [
+      "Od przypadkowych turystów po podróżnych, którzy trafiają tu celowo, od rodzinnych wycieczek po ważne spotkania biznesowe – Zagi to miejsce, w którym często zatrzymujemy się przypadkiem, a jeszcze częściej wracamy do niego celowo.",
+      "W ciszy łagodnych wzgórz Zagorja, w Oroslavju, zaledwie około trzydziestu kilometrów od Zagrzebia, od 1986 roku gościmy rodziny, podróżnych i gości biznesowych."
+    ],
+    "image": {
+      "src": "/uploads/hotel/restoran-zagi-1986.jpg",
+      "alt": "Czarno-biała fotografia restauracji Zagi z 1986 roku: parterowy budynek z dachem z dachówki, okrągły szyld „Restaurant Zagi”, pergola z winoroślą i rośliny w donicach przy fasadzie"
+    }
+  },
+  "sections": [],
+  "cta": {
+    "heading": "Zarezerwuj bezpośrednio u nas",
+    "text": "Rezerwując bezpośrednio, ustalasz pobyt z nami, bez pośredników. W sprawie grup, przyjęć i spotkań biznesowych wyślij nam zapytanie – odpowiadamy szybko.",
+    "primary": {
+      "label": "Zarezerwuj",
+      "href": "booking"
+    },
+    "secondary": {
+      "label": "Skontaktuj się z nami",
+      "href": "contact"
+    }
+  }
+}

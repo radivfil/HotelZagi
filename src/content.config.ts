@@ -36,8 +36,11 @@ const textSection = z.object({
   eyebrow: z.string().optional(),
   heading: z.string(),
   paragraphs: z.array(z.string()).default([]).describe('Odlomci teksta'),
+  paragraphsConnected: z.array(z.string()).optional().describe('Odlomci koji se prikazuju umjesto paragraphs kad je obrazac spojen na poslužitelj (PUBLIC_FORM_ACTION)'),
   list: z.array(z.string()).optional().describe('Popis (natuknice)'),
   image: image.optional(),
+  gallery: z.array(image).optional().describe('Dodatne fotografije ispod bloka (stranice O nama i Restoran)'),
+  galleryHeading: z.string().optional().describe('Naslov iznad dodatnih fotografija (samo stranica Restoran)'),
 });
 
 const pageHero = z.object({
@@ -74,6 +77,17 @@ const pages = defineCollection({
     featureCards: z
       .array(z.object({ page: z.string().describe('Ključ stranice'), title: z.string(), text: z.string(), image }))
       .optional(),
+    /** Samo naslovnica: izdvojene stvarne Google recenzije (tekst se ne mijenja; EN i PL su vjerni prijevodi) */
+    guestReviews: z
+      .array(
+        z.object({
+          author: z.string().describe('Ime autora kako je na Googleu'),
+          rating: z.number().int().min(1).max(5).describe('Ocjena (zvjezdice)'),
+          context: z.string().optional().describe('Vrsta putovanja s Googlea, npr. „Odmor · Obitelj”'),
+          text: z.string().describe('Tekst recenzije'),
+        }),
+      )
+      .optional(),
     intro: textSection.optional().describe('Uvodni blok (npr. kratki "O nama" na naslovnici)'),
     sections: z.array(textSection).default([]),
     cta: z
@@ -81,6 +95,7 @@ const pages = defineCollection({
       .optional()
       .describe('Poziv na rezervaciju ili kontakt na dnu stranice'),
     updated: z.string().optional().describe('Datum zadnje izmjene (pravne stranice)'),
+    draft: z.boolean().default(false).describe('Pravne stranice: prikaži oznaku predloška dok tekst ne pregleda vlasnik ili pravnik'),
   }),
 });
 
@@ -91,13 +106,12 @@ const rooms = defineCollection({
     order: z.number().int().describe('Redoslijed prikaza'),
     name: z.string().describe('Naziv tipa sobe'),
     summary: z.string().describe('Kratki opis (1 rečenica)'),
-    description: z.array(z.string()).describe('Odlomci opisa'),
-    beds: z.string().describe('Kreveti, npr. "bračni krevet + 1 ležaj 90 cm"'),
-    maxGuests: z.number().int().min(1),
+    description: z.array(z.string()).default([]).describe('Odlomci opisa'),
+    beds: z.string().optional().describe('Kreveti, npr. "bračni krevet + 1 ležaj 90 cm" – samo potvrđeno; bez podatka se prikazuje TODO'),
+    maxGuests: z.number().int().min(1).optional().describe('Najviše gostiju – samo potvrđeno; bez podatka se prikazuje TODO'),
     features: z.array(z.string()).describe('Sadržaji u sobi'),
     includes: z.array(z.string()).optional().describe('Što ponuda uključuje (paketi)'),
-    priceFrom: z.number().positive().optional().describe('Cijena od (EUR po noćenju) – samo potvrđene cijene'),
-    image,
+    image: image.optional().describe('Glavna fotografija – samo ako prikazuje upravo taj tip sobe'),
     gallery: z.array(image).default([]),
     /** ID tipa sobe u WebBookingPro (za izravnu poveznicu kad integracija bude aktivna) */
     bookingRoomId: z.string().optional(),
@@ -172,6 +186,7 @@ const restaurantOffers = defineCollection({
     summary: z.string().describe('Kratki opis (1–2 rečenice)'),
     details: z.array(z.string()).default([]).describe('Detaljni opis ili popis jela – samo potvrđeni podaci'),
     image: image.optional(),
+    gallery: z.array(image).default([]).describe('Dodatne fotografije – prikazuju se samo u istaknutoj ponudi (veliki blok)'),
     prices: z
       .array(
         z.object({
@@ -192,6 +207,24 @@ const restaurantOffers = defineCollection({
     featured: z.boolean().default(false).describe('Istaknuto – prikazuje se velikim blokom'),
     order: z.number().int().default(0).describe('Redoslijed (manji broj = prije)'),
     example: z.boolean().default(false).describe('PROBNI sadržaj – zamijeniti stvarnom ponudom'),
+  }),
+});
+
+/**
+ * Aktualno: novosti, obavijesti i događanja – jedan JSON po objavi i jeziku (src/content/news/<jezik>/<objava>.json).
+ * Objava se prikazuje samo na jezicima na kojima postoji (bez rezervnog jezika). Uređuje se u admin panelu („Aktualno / Novosti”).
+ */
+const news = defineCollection({
+  loader: glob({ pattern: '*/*.json', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string().min(3).max(120).describe('Naslov'),
+    date: isoDate.describe('Datum objave (GGGG-MM-DD); najnovije objave su prve'),
+    summary: z.string().min(3).max(300).describe('Sažetak – kratki opis na kartici objave'),
+    body: z.array(z.string()).default([]).describe('Tekst objave, jedan odlomak po stavci'),
+    image: image.optional().describe('Naslovna fotografija s opisom (opcionalno)'),
+    category: z.enum(['novost', 'ponuda', 'dogadanje', 'obavijest']).default('novost').describe('Kategorija'),
+    featured: z.boolean().default(false).describe('Istaknuta objava – prikazuje se velika na vrhu'),
+    status: z.enum(['aktivno', 'zavrseno', 'skriveno']).describe('Oznaka aktivnosti; skrivene objave se ne prikazuju'),
   }),
 });
 
@@ -227,7 +260,7 @@ const settings = defineCollection({
     footerAbout: z.string(),
     practicalInfo: z.array(z.object({ icon: z.enum(['parking', 'ev', 'breakfast', 'car', 'pet', 'bike', 'wifi']), title: z.string(), text: z.string() })),
     brochures: z.array(z.object({ file: z.string(), title: z.string(), description: z.string() })),
-    phoneLabels: z.object({ main: z.string(), mobile: z.string(), reception: z.string() }),
+    phoneLabels: z.object({ main: z.string(), restaurant: z.string(), reception: z.string() }),
     receptionNote: z.string().optional(),
     directions: z.array(z.string()).describe('Upute za dolazak'),
   }),
@@ -243,9 +276,16 @@ const global = defineCollection({
     foundedYear: z.number().int(),
     address: z.object({ street: z.string(), postalCode: z.string(), city: z.string(), region: z.string(), country: z.string(), countryCode: z.string() }),
     geo: z.object({ lat: z.number(), lng: z.number() }),
-    phones: z.object({ main: z.string(), mobile: z.string(), reception: z.string() }),
-    emails: z.object({ info: z.email(), reception: z.email() }),
+    phones: z.object({ main: z.string().describe('Hotel (centrala)'), restaurant: z.string().describe('Restoran'), reception: z.string().describe('Recepcija') }),
+    emails: z.object({ info: z.email(), reception: z.email(), management: z.email().describe('Uprava') }),
     vatId: z.string().optional(),
+    registry: z.object({
+      court: z.string(),
+      registerNumber: z.string(),
+      seat: z.string(),
+      shareCapital: z.object({ hrk: z.string(), eur: z.string(), fixedRate: z.string() }),
+      representatives: z.array(z.string()),
+    }).optional(),
     mapUrl: z.url(),
     reviews: z.object({ rating: z.number(), count: z.number().int(), url: z.url(), source: z.string() }),
     social: z.object({ facebook: z.url().optional(), instagram: z.url().optional() }),
@@ -254,4 +294,4 @@ const global = defineCollection({
   }),
 });
 
-export const collections = { pages, rooms, wellness, restaurant, restaurantOffers, conference, gallery, settings, global };
+export const collections = { pages, rooms, wellness, restaurant, restaurantOffers, news, conference, gallery, settings, global };

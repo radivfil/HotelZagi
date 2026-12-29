@@ -1,0 +1,74 @@
+---
+/** Niz manjih fotografija koje se klikom otvaraju u lightboxu. Stranica mora sadržavati jedan <Lightbox />. */
+import Picture from './Picture.astro';
+import { useTranslations } from '@/i18n';
+import { largestVariant, srcset } from '@/lib/images';
+import { plain } from '@/lib/typography';
+
+interface Props {
+  locale: string;
+  images: { src: string; alt: string }[];
+  /** Broj stupaca na širim zaslonima; na mobitelu su uvijek najviše dva. */
+  columns: 2 | 3 | 4;
+}
+const { locale, images, columns } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<ul role="list" class:list={['strip', `strip--${columns}`]} data-lightbox-group>
+  {
+    images.map((img) => (
+      <li>
+        <button
+          type="button"
+          class="strip__btn"
+          data-lightbox-item
+          data-full={largestVariant(img.src)}
+          data-srcset={srcset(img.src, 'webp')}
+          data-alt={plain(img.alt)}
+        >
+          <Picture src={img.src} alt={img.alt} ratio="4/3" sizes={`(min-width: 48em) ${Math.round(100 / columns)}vw, 50vw`} imgClass="strip__img" />
+          <span class="visually-hidden">{t('gallery.open')}</span>
+        </button>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  }
+  /* Neparan broj slika na mobitelu: prva ide preko cijele širine */
+  .strip--3 li:first-child {
+    grid-column: 1 / -1;
+  }
+  .strip__btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: none;
+    cursor: zoom-in;
+  }
+  .strip__btn :global(.strip__img) {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 48em) {
+    .strip--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .strip--3 li:first-child {
+      grid-column: auto;
+    }
+    .strip--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

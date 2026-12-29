@@ -21,19 +21,25 @@ export const SITE = {
 /**
  * WebBooking (WebBookingPro, Sigma Grupa). Postojeća stranica rezervacije hotela
  * ostaje izvor istine; ovaj web je samo usmjerava i šalje datume.
+ * Ovo je JEDINO mjesto za podatke WebBookinga: odavde čitaju svi gumbi „Rezerviraj” i booking traka.
+ * TODO: potvrditi s hotelom – brief/webbooking.md nije stigao; adresa, hotelId i parametri
+ * preuzeti su s postojeće stranice zagi.hr.
  */
 export const BOOKING = {
-  /** Postojeća stranica rezervacije. Jezik se dodaje kao ?jez=hr|en */
+  /** Postojeća stranica rezervacije, otvara se u novoj kartici. Jezik se dodaje kao ?jez=hr|en */
   url: env.PUBLIC_WEBBOOKING_URL || 'https://www.zagi.hr/booknow.php',
   /** Parametar jezika koji očekuje postojeća stranica */
   langParam: 'jez',
+  /** Jezici koji se šalju WebBookingu; ostali idu na en. Poljski (pl) potvrđen s WebBookingPro 29. 12. 2026. */
+  languages: ['hr', 'en', 'pl'],
   /** WBP_HOTEL_ID – hotelId u WebBookingPro (pročitan s booknow.php) */
   hotelId: env.PUBLIC_WBP_HOTEL_ID || '33419',
   /**
    * WBP_EMBED_ENABLED – jedna zastavica za uključivanje ugrađenog widgeta.
-   * false: gumbi vode na `url`. true: gumbi vode na /hr/rezervacija/ i /en/booking/.
+   * true (zadano): gumbi vode na /hr/rezervacija/, /en/booking/ i /pl/rezerwacja/ u istoj kartici.
+   * false: gumbi vode na `url` (stari booknow.php) u novoj kartici.
    */
-  embedEnabled: flag(env.PUBLIC_WBP_EMBED_ENABLED, false),
+  embedEnabled: flag(env.PUBLIC_WBP_EMBED_ENABLED, true),
   /** Manifest WBP skripte (isti način učitavanja kao na postojećoj booknow.php) */
   embedManifestUrl: 'https://booking.webbookingpro.com/asset-manifest.json',
   embedBaseUrl: 'https://booking.webbookingpro.com/',
@@ -55,18 +61,11 @@ export const FORMS = {
 /** CMS_ENABLED – priprema za Keystatic (vidi docs/CMS-PLAN.md). */
 export const CMS_ENABLED = flag(env.PUBLIC_CMS_ENABLED, false);
 
-/** AI chatbot – samo rezervirano mjesto (vidi docs/CHATBOT-PLAN.md). */
+/** Chatbot, faza 1: odgovara iz vlastite baze, u pregledniku (vidi src/chatbot/README.md). */
 export const CHATBOT = {
-  /** CHATBOT_ENABLED – kad je false, ne učitava se nikakav kod, stil ni skripta */
-  enabled: flag(env.PUBLIC_CHATBOT_ENABLED, false),
-  provider: env.PUBLIC_CHATBOT_PROVIDER || '',
-  scriptUrl: env.PUBLIC_CHATBOT_SCRIPT_URL || '',
-  id: env.PUBLIC_CHATBOT_ID || '',
-  /** Učitaj tek nakon interakcije ili nakon ove odgode (ms) */
-  loadDelayMs: 8000,
-  /** Traži pristanak na kolačiće prije učitavanja vanjske skripte */
-  requiresConsent: true,
+  /** CHATBOT_ENABLED – false uklanja gumb, prozor, skriptu i bazu znanja sa stranice */
+  enabled: flag(env.PUBLIC_CHATBOT_ENABLED, true),
 };
 
-/** Banner pristanka prikazuje se samo kad postoji nešto što ga traži. */
-export const CONSENT_REQUIRED = CHATBOT.enabled && CHATBOT.requiresConsent;
+/** Banner pristanka prikazuje se samo kad postoji nešto što ga traži. Chatbot faze 1 nema kolačiće ni vanjske skripte. */
+export const CONSENT_REQUIRED: boolean = false;

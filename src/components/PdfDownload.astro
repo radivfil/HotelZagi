@@ -5,6 +5,7 @@ import path from 'node:path';
 import Icon from './Icon.astro';
 import { withBase } from '@/lib/url';
 import { useTranslations } from '@/i18n';
+import { getLocale } from '@/i18n/config';
 
 interface Props {
   file: string;
@@ -18,7 +19,7 @@ const t = useTranslations(locale);
 let size = '';
 try {
   const bytes = fs.statSync(path.join(process.cwd(), 'public', file)).size;
-  size = `${(bytes / 1024 / 1024).toLocaleString(locale === 'hr' ? 'hr-HR' : 'en-GB', { maximumFractionDigits: 1 })} MB`;
+  size = `${(bytes / 1024 / 1024).toLocaleString(getLocale(locale).intl,{ maximumFractionDigits: 1 })} MB`;
 } catch {
   size = '';
 }

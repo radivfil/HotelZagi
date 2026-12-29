@@ -1,0 +1,24 @@
+{
+  "id": "zimski-meni",
+  "type": "sezonski",
+  "title": "Winter menu",
+  "summary": "Winter dishes from our kitchen – from Zagorje soup to plum dumplings.",
+  "details": [
+    "Zagorje soup",
+    "Blood sausages (krvavice)",
+    "Roast sausages (pečenice)",
+    "Boiled pork knuckle (buncek)",
+    "Braised sauerkraut",
+    "Sautéed potatoes",
+    "Roasted peppers with garlic",
+    "Plum dumplings"
+  ],
+  "image": {
+    "src": "/uploads/restaurant/restoran-zimski-meni.jpg",
+    "alt": "Hotel Zagi winter menu poster in Croatian: blood sausages with sauerkraut and potatoes, a list of dishes and winter decorations"
+  },
+  "status": "aktivno",
+  "featured": false,
+  "order": 2,
+  "example": false
+}

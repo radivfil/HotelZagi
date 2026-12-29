@@ -6,13 +6,14 @@ import Picture from '@/components/Picture.astro';
 import FeatureList from '@/components/FeatureList.astro';
 import Button from '@/components/Button.astro';
 import Icon from '@/components/Icon.astro';
+import GuestInfo from '@/components/GuestInfo.astro';
 import PracticalInfo from '@/components/PracticalInfo.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Lightbox from '@/components/Lightbox.astro';
 import { useTranslations } from '@/i18n';
 import { pathFor } from '@/i18n/routes';
 import { getLocalized, getLocalizedList, getSettings } from '@/lib/content';
-import { bookingHref } from '@/lib/links';
+import { bookingLink } from '@/lib/links';
 import { largestVariant, srcset } from '@/lib/images';
 import { plain } from '@/lib/typography';
 
@@ -29,7 +30,6 @@ const crumbs = [
   { label: t('nav.home'), href: pathFor('home', locale) },
   { label: t('nav.rooms'), href: pathFor('rooms', locale) },
 ];
-const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 ---
 
 <BaseLayout locale={locale} pageKey="rooms" seo={page.seo} contentLocale={contentLocale} transparentHeader={!!page.hero.image} crumbs={crumbs}>
@@ -53,8 +53,9 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
   <div class="rooms" data-lightbox-group>
     {
       rooms.map((room, i) => (
-        <section class:list={['room', { 'room--alt': i % 2 === 1 }]} id={room.id} aria-labelledby={`${room.id}-title`}>
+        <section class:list={['room', { 'room--alt': i % 2 === 1, 'room--text': !room.image }]} id={room.id} aria-labelledby={`${room.id}-title`}>
           <div class="container room__grid">
+            {room.image && (
             <div class="room__media" data-reveal>
               <button
                 type="button"
@@ -87,6 +88,7 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
                 </ul>
               )}
             </div>
+            )}
             <div class="room__body" data-reveal style="--reveal-delay:120ms">
               <h2 id={`${room.id}-title`} class="room__name">
                 {room.name}
@@ -98,21 +100,23 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
                     <Icon name="bed" size={20} />
                     {t('rooms.beds')}
                   </dt>
-                  <dd>{room.beds}</dd>
+                  <dd>{room.beds ?? t('rooms.toConfirm')}</dd>
                 </div>
                 <div>
                   <dt>
                     <Icon name="users" size={20} />
                     {t('rooms.maxGuests')}
                   </dt>
-                  <dd>{room.maxGuests}</dd>
+                  <dd>{room.maxGuests ?? t('rooms.toConfirm')}</dd>
                 </div>
               </dl>
-              <div class="prose">
-                {room.description.map((p) => (
-                  <p>{p}</p>
-                ))}
-              </div>
+              {room.description.length > 0 && (
+                <div class="prose">
+                  {room.description.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+              )}
               {room.includes ? (
                 <div class="room__list">
                   <h3>{t('rooms.includes')}</h3>
@@ -125,19 +129,12 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
                 </div>
               )}
               <div class="room__book">
-                {room.priceFrom && (
-                  <p class="room__price">
-                    <span>{t('rooms.priceFrom')}</span>
-                    <strong>{price.format(room.priceFrom)}</strong>
-                    <span>{t('common.perNight')}</span>
-                  </p>
-                )}
-                <Button href={bookingHref(locale)} size="l" icon="arrowRight" data-booking-link>
+                <Button {...bookingLink(locale)} size="l" icon="arrowRight">
                   {t('book.room')}
                   <span class="visually-hidden">: {room.name}</span>
                 </Button>
               </div>
-              {room.priceFrom && <p class="room__note">{t('rooms.priceNote')}</p>}
+              <p class="room__note">{t('rooms.priceNote')}</p>
             </div>
           </div>
         </section>
@@ -158,6 +155,8 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
       </Section>
     ))
   }
+
+  <GuestInfo locale={locale} items={['stay', 'reception', 'payment', 'access']} />
 
   <Section tone="surface" tight>
     <PracticalInfo items={settings.practicalInfo} heading={t('info.title')} />
@@ -259,19 +258,6 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
     gap: var(--s-2) var(--s-4);
     margin-top: var(--s-1);
   }
-  .room__price {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    color: var(--c-text-muted);
-    font-size: var(--step--1);
-  }
-  .room__price strong {
-    font-family: var(--font-serif);
-    font-size: var(--step-3);
-    font-weight: 600;
-    color: var(--c-text);
-  }
   .room__note {
     font-size: var(--step--1);
     color: var(--c-text-muted);
@@ -297,6 +283,10 @@ const price = new Intl.NumberFormat(locale === 'hr' ? 'hr-HR' : 'en-GB', { style
     .room--alt .room__body {
       grid-column: 1 / span 5;
       grid-row: 1;
+    }
+    /* Tip sobe bez dodijeljene fotografije */
+    .room--text .room__body {
+      grid-column: 1 / span 8;
     }
   }
   :global(.other-rooms) {

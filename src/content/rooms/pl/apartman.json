@@ -1,0 +1,20 @@
+{
+  "order": 7,
+  "name": "Apartament",
+  "summary": "Nowocześnie wyposażony apartament z własną łazienką.",
+  "description": [
+    "Powierzchnia 50 m², z tarasem."
+  ],
+  "beds": "4 łóżka 90 × 200 cm, 1 łóżko 160 × 200 cm i 1 łóżko 180 × 200 cm",
+  "maxGuests": 7,
+  "features": [
+    "Taras",
+    "Łazienka z prysznicem lub wanną i suszarką do włosów",
+    "Telewizor z programami satelitarnymi",
+    "Lodówka",
+    "Czajnik i ekspres do kawy",
+    "Telefon z bezpośrednią linią",
+    "Biurko z dostępem do internetu",
+    "System „Smart room” i czujnik dymu"
+  ]
+}

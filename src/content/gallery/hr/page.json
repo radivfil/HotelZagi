@@ -102,7 +102,7 @@
     },
     {
       "src": "/uploads/rooms/soba-cetverokrevetna.jpg",
-      "alt": "Obiteljska četverokrevetna soba",
+      "alt": "Obiteljska soba",
       "category": "rooms",
       "wide": false
     },
@@ -174,7 +174,7 @@
     },
     {
       "src": "/uploads/wellness/wellness-bio-sauna.jpg",
-      "alt": "Bio sauna",
+      "alt": "Bio sauna s drvenim klupama",
       "category": "wellness",
       "wide": false
     },
@@ -217,6 +217,66 @@
     {
       "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
       "alt": "Detalj svečano postavljenog stola",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
+      "alt": "Svečano postavljen stol uz zeleni zid",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+      "alt": "Dvorana restorana postavljena za grupu",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+      "alt": "Dugi stol za veća društva",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+      "alt": "Dugi stol postavljen za grupni dolazak",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
+      "alt": "Svečani stol s cvijećem za grupe i proslave",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+      "alt": "Postavljen stol spreman za goste",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Topla jela na švedskom stolu",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Topla jela, prilozi i svježe povrće na švedskom stolu",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Švedski stol s narescima i domaćim jelima",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
+      "alt": "Torte, kolači i štrudle na švedskom stolu",
       "category": "restaurant",
       "wide": false
     }

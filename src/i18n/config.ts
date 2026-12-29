@@ -18,6 +18,8 @@ export interface LocaleConfig {
   name: string;
   /** Vrijednost za hreflang i <html lang> */
   hreflang: string;
+  /** BCP 47 oznaka za Intl (datumi, brojevi, valuta) */
+  intl: string;
   /** Open Graph locale */
   ogLocale: string;
   /** Uključen u izgradnju weba */
@@ -29,11 +31,11 @@ export interface LocaleConfig {
 export const defaultLocale = 'hr';
 
 export const locales: LocaleConfig[] = [
-  { code: 'hr', label: 'HR', name: 'Hrvatski', hreflang: 'hr', ogLocale: 'hr_HR', enabled: true, fallback: 'hr' },
-  { code: 'en', label: 'EN', name: 'English', hreflang: 'en', ogLocale: 'en_GB', enabled: true, fallback: 'hr' },
-  { code: 'pl', label: 'PL', name: 'Polski', hreflang: 'pl', ogLocale: 'pl_PL', enabled: false, fallback: 'en' },
-  { code: 'cs', label: 'CS', name: 'Čeština', hreflang: 'cs', ogLocale: 'cs_CZ', enabled: false, fallback: 'en' },
-  { code: 'nl', label: 'NL', name: 'Nederlands', hreflang: 'nl', ogLocale: 'nl_NL', enabled: false, fallback: 'en' },
+  { code: 'hr', label: 'HR', name: 'Hrvatski', hreflang: 'hr', intl: 'hr-HR', ogLocale: 'hr_HR', enabled: true, fallback: 'hr' },
+  { code: 'en', label: 'EN', name: 'English', hreflang: 'en', intl: 'en-GB', ogLocale: 'en_GB', enabled: true, fallback: 'hr' },
+  { code: 'pl', label: 'PL', name: 'Polski', hreflang: 'pl', intl: 'pl-PL', ogLocale: 'pl_PL', enabled: true, fallback: 'en' },
+  { code: 'cs', label: 'CS', name: 'Čeština', hreflang: 'cs', intl: 'cs-CZ', ogLocale: 'cs_CZ', enabled: false, fallback: 'en' },
+  { code: 'nl', label: 'NL', name: 'Nederlands', hreflang: 'nl', intl: 'nl-NL', ogLocale: 'nl_NL', enabled: false, fallback: 'en' },
 ];
 
 export const enabledLocales = locales.filter((l) => l.enabled);

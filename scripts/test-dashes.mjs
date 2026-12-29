@@ -9,7 +9,7 @@ import { mkdir } from 'node:fs/promises';
 const BASE = (process.env.BASE_URL ?? 'http://localhost:4321') + (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 const OUT = process.env.OUT ?? 'docs/screens/typography';
 const WIDTHS = [375, 768, 1024, 1440];
-const PAGES = (process.env.PAGES ?? '/hr/,/hr/restoran/,/hr/wellness/,/en/,/en/restaurant/,/en/wellness/').split(',').filter(Boolean);
+const PAGES = (process.env.PAGES ?? '/hr/,/hr/restoran/,/hr/wellness/,/en/,/en/restaurant/,/en/wellness/,/pl/,/pl/restauracja/,/pl/wellness/').split(',').filter(Boolean);
 const SHOTS = new Set(['/hr/', '/hr/restoran/', '/hr/wellness/']);
 
 await mkdir(OUT, { recursive: true });

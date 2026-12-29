@@ -41,7 +41,7 @@
       },
       "eyebrow": "A la carte restoran",
       "title": "Okusi Zagorja",
-      "subtitle": "Štrukli, purica s mlincima i vina iz naše vinarije OPG Čmarec – za svaki dan i svaku proslavu.",
+      "subtitle": "Štrukli, purica s mlincima i vina iz naše vinarije „Vina Čmarec” – za svaki dan i svaku proslavu.",
       "cta": {
         "label": "Upoznajte restoran",
         "href": "restaurant"
@@ -117,6 +117,49 @@
       }
     }
   ],
+  "guestReviews": [
+    {
+      "author": "Žaklina Kvesić",
+      "rating": 5,
+      "context": "Odmor · Obitelj",
+      "text": "Osoblje srdačno, soba čista i uredna, krevet i posteljina ugodni, baš paze na detalje. Hrana je jako ukusna i obilna, a konobari strpljivi i uslužni. Doručak je bio fantastičan, bogat i s izuzetno velikim izborom svježih i ukusnih jela za svačiji ukus. Posebne pohvale idu cjelokupnom osoblju na recepciji i u restoranu – nevjerojatno su profesionalni, nasmijani i uvijek spremni pomoći. Lokacija hotela je izvrsna, s osiguranim i praktičnim parkingom, što nam je uvelike olakšalo boravak. Mislim da zaslužuju zvjezdicu više. Za te novce dobijete stvarno izvrstan smještaj i besplatan parking. Toplo preporučujem jer hotel i osoblje su za svaku pohvalu."
+    },
+    {
+      "author": "Damir Zuanović",
+      "rating": 5,
+      "context": "Odmor · Obitelj",
+      "text": "Godinama dolazimo u hotel Zagi i divno je vidjeti trud vlasnika oko razvoja hotela. Od usputnog prenoćišta kroz nekoliko godina došli su do regionalno vjerojatno najboljeg hotela. Toliko uređivanja i renovacija soba, wellness zona koju morate doživjeti. Ma čudo. Jedino što se nije promijenilo sve ove godine je hrana. Izvrsno svaki put. Bilo da se radi o švedskom stolu nedjeljom ili à la carte, svaki put izvrsno. Imaju sjajno kućno pivo koje proizvodi lokalna pivovara, a vina vinarije Čmarec priča su sama za sebe. Od mene danas dobivaju njih 5 jer nažalost više ne mogu dati."
+    },
+    {
+      "author": "Ivan Boroša",
+      "rating": 5,
+      "context": "Odmor · Par",
+      "text": "Hotel Zagi i njegovi zaposlenici su duša hrvatskog Zagorja. Kvaliteta hotela, ljubaznost osoblja, hrana koja je jako ukusna i obilna, wellness, lokacija, čistoća, pristupačan cijenom. Hvala Vam dobri ljudi moji Zagorci na svemu. LP Ana Mari i Ivan Boroša, Vukovar."
+    },
+    {
+      "author": "Luna Bella Prebanda",
+      "rating": 5,
+      "text": "Prije svega pohvale osoblju na ljubaznosti i pristupačnosti na način da se gost stvarno osjeća kao gost. Sobe su jako čiste, hrana je ukusna i ima domaći, zagorski štih, mogućnost korištenja wellnessa. Samo nastavite tako!"
+    },
+    {
+      "author": "DeNi",
+      "rating": 5,
+      "context": "Odmor · Par",
+      "text": "Osoblje ljubazno i uslužno, sobe i hotel čisti i uredan! Wellness odličan, miran, čist i velik, s puno sadržaja. Večera i doručak odlični, ukusni i porcije su prilično velike. Lokacija je super, mirna. Svakako za svaku pohvalu i sigurno ćemo se opet vratiti!"
+    },
+    {
+      "author": "Lea Stjepanović",
+      "rating": 5,
+      "context": "Odmor · Obitelj",
+      "text": "Ljubazno osoblje, uredne sobe, dobra hrana, blizina toplica, idealno za obiteljski odmor."
+    },
+    {
+      "author": "Davor Đurček",
+      "rating": 5,
+      "context": "Odmor · Obitelj",
+      "text": "Ljubazno i susretljivo osoblje, čiste i uredne sobe, hrana po pristupačnim cijenama, bikeri dobrodošli, preporuka."
+    }
+  ],
   "intro": {
     "eyebrow": "Od 1986.",
     "heading": "Mjesto na koje se vraća",
@@ -125,8 +168,8 @@
       "U mirnoći pitomih zagorskih brežuljaka, u Oroslavju, svega tridesetak kilometara od Zagreba, ugošćujemo obitelji, putnike i poslovne goste od 1986. godine."
     ],
     "image": {
-      "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg",
-      "alt": "Ulaz u restoran Zagi s natkrivenom terasom i parkiranim biciklima"
+      "src": "/uploads/hotel/restoran-zagi-1986.jpg",
+      "alt": "Crno-bijela fotografija restorana Zagi iz 1986.: prizemnica s krovom od crijepa, okrugli natpis „Restaurant Zagi”, loza na pergoli i cvijeće u posudama uz pročelje"
     }
   },
   "sections": [],

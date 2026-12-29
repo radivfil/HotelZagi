@@ -8,7 +8,7 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 | Podatak | Brošura | zagi.hr | Brief | Na webu |
 |---|---|---|---|---|
 | Broj soba | 60 soba / 150 kreveta | 60 (Smještaj), **58** (O nama), **55** (Kongresna dvorana) | 58–60 | **60** |
-| Kapacitet restorana | **150 osoba** | **220** mjesta (O nama); „dvije dvorane za 90 osoba i dvije terase za 40 osoba” (Restoran) | ~220 | **150**, „2 dvorane + 2 terase” |
+| Kapacitet restorana | **150 osoba** (gazda 12. 12. 2026.: 150 + 70 = **220**, na webu 220) | **220** mjesta (O nama); „dvije dvorane za 90 osoba i dvije terase za 40 osoba” (Restoran) | ~220 | **150**, „2 dvorane + 2 terase” |
 | Kongresna dvorana | **60** + manja dvorana **30** | 60 (O nama), **55** (Kongresna dvorana) | ~60 | **60 + 30** |
 | Udaljenost od Zagreba | – | **30 km / 30 min** (O nama), **35 km** (Kongresna) | 30 km / 30 min | **30 km / 30 min** |
 | Mob. 099 228 3919 | wellness brošura: „Recepcija” | „restoran” | – | neutralno „Mobitel” |
@@ -20,22 +20,25 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 
 - [ ] **Google ocjena 4,4 / 1.800+ recenzija** – iz briefa, nije provjereno u izvorima. Dostaviti **Place ID** za izravnu poveznicu na recenzije (sada je poveznica na pretragu Google karata).
 - [ ] **EV punionica, najam bicikala, kućni ljubimci uz doplatu** – samo u briefu; na zagi.hr ni u brošurama nema potvrde (bike friendly je potvrđen: „Bike Professional”, partner za aktivni odmor). Iznos doplate za ljubimce, uvjeti, broj punjača i snaga.
-- [ ] **Cijene soba „od”** (33 / 48 / 62 / 74 / 120 €) preuzete s naslovnice zagi.hr – nisu u brošurama. Potvrditi ili isključiti (polje `priceFrom` u `src/content/rooms`).
-- [ ] **Nedjeljni švedski stol** – cijene 28 € / 16 € / besplatno (zagi.hr, 10. 9. 2026.); **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
-- [ ] **Radno vrijeme restorana i recepcije** – nije nigdje navedeno; nije prikazano.
-- [ ] **Check-in / check-out**, doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.
-- [ ] **Jednokrevetna soba i obiteljska soba za 7 osoba s balkonom** – postoje samo na naslovnici zagi.hr (cijena), bez opisa i fotografija; prikazane kao popis „Ostali tipovi soba”.
+- [x] **Cijene soba „od”** uklonjene su s weba (Z3c), zajedno s poljem `priceFrom`. Cijene se vide samo u rezervaciji na WebBookingu.
+- [ ] **Nedjeljni švedski stol** – cijena 28 € po osobi potvrđena 29. 12. 2026. i prikazana; **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
+- [x] **Radno vrijeme restorana i recepcije** – potvrdio vlasnik preko Filipa 29. 12. 2026.: restoran svaki dan 7:00–22:00, petkom i subotom 7:00–23:00; recepcija 0–24 svaki dan.
+- [x] **Check-in / check-out** – potvrđeno 29. 12. 2026.: prijava od 14:00, odjava do 10:00.
+- [ ] Doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.
+- [ ] **Jednokrevetna soba i obiteljska soba za 7 osoba s balkonom** – postoje samo na naslovnici zagi.hr (cijena), bez opisa i fotografija; prikazane kao popis „Ostali tipovi soba”. Nema ih na popisu 7 tipova iz maila direktora (9. 11. 2026.): ostaju ili se brišu?
+- [x] **Specifikacije soba** (kreveti, broj gostiju, površina, oprema) prenesene s WebBookinga 13. 12. 2026. za svih 7 tipova; otvorena pitanja u PROGRESS.md.
 - [ ] **Wellness** – cijene termina i paketa, „Private SPA”, „Girls wanna relax”, uvjeti za vanjske goste, kapacitet, minimalna dob.
 - [ ] **Kongresna dvorana** – kapacitet po rasporedu (kino / U / učionica / sastanak), detaljna oprema (ozvučenje, mikrofoni, flipchart, klima), fotografije manje dvorane.
 - [ ] **Upute za dolazak** – „izlaz Zabok na A2” je zaključak na temelju karte iz brošure; potvrditi preporučeni izlaz.
 - [ ] **Zdravstvene tvrdnje** u wellness brošuri (infra sauna: respiratorni problemi, reuma …) – zadržane uz „Prema brošuri…”; preporuka pravnog pregleda ili ublažavanja.
-- [ ] **Pravni tekstovi** (Privatnost, Kolačići) – predložak; rok čuvanja 12 mjeseci je pretpostavka. Pregled pravnika / DPO-a.
+- [ ] **Pravni tekstovi** (Privatnost, Kolačići; Impressum je odobren 29. 12. 2026. i oznaka je uklonjena) – predložak s vidljivim TODO oznakama (PROGRESS.md, Z8). Pregled vlasnika ili pravnika, zatim ukloniti `"draft": true`.
 - [ ] **Društvene mreže** – potvrditi da su /hotelzagi i @hotel_zagi aktivni profili (brošura) i ugasiti/preusmjeriti stari „Pansion ZAGI”.
 
 ## 2a. Ponude restorana (nova kolekcija)
 
-- [ ] **Probne ponude – ZAMIJENITI stvarnima** (podaci iz brošure / od hotela): `src/content/restaurant-offers/{hr,en}/primjer-sezonska-ponuda.json` („Primjer: Sezonska ponuda”, status aktivno) i `primjer-riblji-svedski-stol.json` („Primjer: Riblji švedski stol”, status uskoro). Nemaju jela, cijene ni datume – namjerno. Na webu imaju oznaku „Primjer”.
-- [ ] **Nedjeljni švedski stol** premješten je iz stranice Restoran u kolekciju kao stvarna ponuda (cijene 28 € / 16 € / besplatno i početak 20. 9. 2026. sa zagi.hr). Nedostaje **vrijeme posluživanja** i **datum završetka sezone** (`validTo`).
+- [x] **Probne ponude** `primjer-sezonska-ponuda.json` i `primjer-riblji-svedski-stol.json` (hr, en, pl) arhivirane su i ne prikazuju se na webu. Stvarna sezonska ponuda je `zimski-meni.json`.
+- [ ] **Zimski meni** – potvrditi s hotelom razdoblje (`validFrom`, `validTo`). Do tada je ponuda aktivna bez datuma.
+- [ ] **Nedjeljni švedski stol** premješten je iz stranice Restoran u kolekciju kao stvarna ponuda (početak 20. 9. 2026. sa zagi.hr; cijene se ne prikazuju). Nedostaje **vrijeme posluživanja** i **datum završetka sezone** (`validTo`).
 - [x] Dnevni build: na GitHub Pages ga radi `schedule` u `deploy.yml`. Pri prelasku na Cloudflare/Netlify postaviti deploy hook (docs/OBJAVA.md).
 - [ ] JSON-LD: `Restaurant.makesOffer` sadrži samo stvarne aktivne ponude s potvrđenom cijenom; `Menu` nije dodan dok jelovnik nije potvrđen.
 
@@ -118,6 +121,6 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 2. Sa Sigmom potvrditi parametre i domenu, pa uključiti `PUBLIC_WBP_EMBED_ENABLED`.
 3. Instalirati Keystatic (Keystatic Cloud za prijavu osoblja) i dovršiti singletone za preostale stranice.
 4. Nove fotografije (pročelje, okolica, restoranske dvorane) i originali postojećih.
-5. Stranice za sezonske ponude (švedski stol, wellness paketi, vjenčanja, Advent) s vlastitim SEO poljima.
+5. Stranice za sezonske ponude (švedski stol, wellness paketi, krizme i pričesti, Advent) s vlastitim SEO poljima.
 6. 301 preusmjerenja sa starih URL-ova zagi.hr, Search Console, Google Business Profile.
 7. Pregled engleskih tekstova i pravnih stranica; zatim prijevodi pl / cs / nl.

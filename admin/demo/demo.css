@@ -1,0 +1,52 @@
+
+/* Samo demo (admin/demo/demo.css) */
+html {
+  scroll-padding-block: 9rem 6rem;
+}
+.demo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem);
+  background: #4d3800;
+  color: #fff;
+}
+.demo p {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.demo button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.demo button:hover {
+  background: #fff;
+  color: #4d3800;
+}
+.demo :focus-visible {
+  outline-color: #fff;
+}
+.stale-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Natpis je gore, a gumb Spremi dolje: poruka ne smije prekriti ni jedno ni drugo */
+.toast {
+  top: auto;
+  bottom: 5.5rem;
+  z-index: 3;
+}

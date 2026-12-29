@@ -5,8 +5,8 @@ Astro (statični izlaz) + TypeScript + čisti CSS s custom properties. Bez tešk
 
 | | |
 |---|---|
-| Jezici | hrvatski (zadani, `/hr/`) i engleski (`/en/`); pl, cs, nl pripremljeni, isključeni |
-| Rezervacije | postojeći WebBookingPro (`booknow.php`), ugrađivanje pripremljeno iza jedne zastavice |
+| Jezici | hrvatski (zadani, `/hr/`), engleski (`/en/`) i poljski (`/pl/`); cs, nl pripremljeni, isključeni |
+| Rezervacije | postojeći WebBookingPro (`booknow.php`), ugrađeni widget na /hr/rezervacija/ (zastavica `PUBLIC_WBP_EMBED_ENABLED`) |
 | Sadržaj | Astro Content Collections (JSON + Zod sheme) – spremno za Keystatic |
 | Lighthouse (lokalno) | mobitel 98–99 / 100 / 100 / 100 · računalo 100 / 100 / 100 / 100 |
 
@@ -23,7 +23,12 @@ npm run test:hero      # slider: preklapanje kontrola i booking trake (10 velič
 npm run test:dashes    # nijedna crtica na početku/kraju retka (375/768/1024/1440)
 npm run test:paths     # obilazak svih stranica: nijedan 404, svi interni URL-ovi s base-om
 npm run test:invisible # nema NBSP/WJ u title, meta, JSON-LD, alt i URL-ovima (čita dist/)
-npm test               # sve četiri provjere (potreban build + preview)
+npm run test:booking   # gumbi „Rezerviraj” i booking traka: adresa, jezik, nova kartica, mobitel
+npm run test:seo       # title, opisi, naslovi, hreflang, kartice, alt, JSON-LD, robots i sitemap (čita dist/)
+npm run test:legal     # pravne stranice, podnožje, obrasci, bez kolačića i vanjskih zahtjeva
+npm run test:chatbot   # baza znanja, testna pitanja i prozorčić (računalo, iPhone, Android)
+npm run test:admin     # admin panel na privremenoj kopiji sadržaja (ne treba poslužitelj)
+npm test               # sve provjere (potreban build + preview)
 ```
 
 Node 24 (Astro 7 traži najmanje 22.23.4; testirano na Node 24). Konfiguracija ide kroz `.env` (predložak: `.env.example`).
@@ -35,8 +40,8 @@ assets/                 izvorni materijali klijenta (logo, brošure, originalne 
 public/uploads/         slike po kategorijama + brošure (PDF); _gen/ = generirani AVIF/WebP
 scripts/                optimize-images.mjs (AVIF/WebP + manifest), screens.mjs (QA)
 src/config/site.ts      prekidači: WebBooking, obrasci, CMS, chatbot, noindex
-src/i18n/               config.ts (jezici), routes.ts (lokalizirani URL-ovi), ui/{hr,en}.ts (tekstovi sučelja)
-src/content/            {pages,rooms,restaurant,wellness,conference,gallery,settings}/{hr,en}/*.json
+src/i18n/               config.ts (jezici), routes.ts (lokalizirani URL-ovi), ui/{hr,en,pl}.ts (tekstovi sučelja)
+src/content/            {pages,rooms,restaurant,wellness,conference,gallery,settings}/{hr,en,pl}/*.json
 src/content.config.ts   Zod sheme (= buduća polja u admin panelu)
 src/components/         Header, HeroSlider, BookingBar, Lightbox, InquiryForm, ChatWidget …
 src/templates/          predlošci stranica
@@ -45,9 +50,9 @@ cms/keystatic.config.ts pripremljena konfiguracija admin panela (neaktivna)
 docs/                   CMS-PLAN, NOVI-JEZIK, CHATBOT-PLAN, SEO, screens/
 ```
 
-## Uređivanje sadržaja (dok nema admin panela)
+## Uređivanje sadržaja izravno u datotekama
 
-Sav tekst je u `src/content/**` – u komponentama nema sadržaja.
+Za pet glavnih cjelina koristite admin panel (`npm run admin`). Sav tekst je u `src/content/**` – u komponentama nema sadržaja.
 
 - **Hero slajdovi:** `src/content/pages/<jezik>/home.json` → `heroSlides` (slika, naslov, podnaslov, gumb). Redoslijed u popisu = redoslijed slajdova. Trajanje slajda: `src/content/settings/global.json` → `slider.intervalMs`. Uz uključeno „smanjeno kretanje” u sustavu slider se namjerno ne mijenja sam; za testiranje u `npm run dev` otvorite `/hr/?autoplay=1`.
 - **Sobe:** jedan JSON po tipu sobe u `src/content/rooms/<jezik>/`.
@@ -59,7 +64,7 @@ Pogrešan unos (npr. predug SEO naslov, slika bez alt teksta) zaustavlja build s
 
 ## Ponude restorana
 
-Svaka ponuda je zasebna datoteka (`src/content/restaurant-offers/hr/<oznaka>.json` i ista oznaka u `en/`) s poljima:
+Svaka ponuda je zasebna datoteka (`src/content/restaurant-offers/hr/<oznaka>.json` i ista oznaka u `en/` i `pl/`) s poljima:
 vrsta, naslov, kratki opis, opis ili popis jela, slika + alt, cijene (opcionalno), dani i vrijeme posluživanja (opcionalno),
 `validFrom` / `validTo` (GGGG-MM-DD, opcionalno), `status` (`aktivno` / `uskoro` / `arhivirano`), `featured`, `order`.
 
@@ -90,23 +95,23 @@ Napomena: `robots.txt` na project site adresi (`korisnik.github.io/repozitorij/`
 
 ## WebBooking (WebBookingPro, Sigma Grupa)
 
-Trenutačno (demo): svi gumbi „Rezerviraj” i booking traka vode na postojeću stranicu
-`https://www.zagi.hr/booknow.php?jez=hr|en` i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`.
-Isti parametri datuma već se koriste na postojećem zagi.hr obrascu.
-
-Konfiguracija (`.env`): `PUBLIC_WEBBOOKING_URL`, `PUBLIC_WBP_HOTEL_ID` (pročitan s booknow.php: `33419`).
-
-**Uključivanje ugrađene rezervacije** (bez iframea): `PUBLIC_WBP_EMBED_ENABLED=true`. Tada:
-- svi gumbi vode na `/hr/rezervacija/` i `/en/booking/` (isti layout weba),
-- stranica postavlja `window.wbpSettings = { hotelId, language, currency: 'EUR', showLogo: '0', showFooter: '0', source }` i učitava WBP skriptu istim mehanizmom kao postojeća booknow.php (asset-manifest),
+Ugrađena rezervacija je uključena (zadano `PUBLIC_WBP_EMBED_ENABLED=true`, bez iframea):
+- svi gumbi „Rezerviraj” i booking traka vode na `/hr/rezervacija/`, `/en/booking/` i `/pl/rezerwacja/` u istoj kartici (isti layout weba),
+- stranica postavlja `window.wbpSettings = { hotelId, language, currency: 'EUR', showLogo: '0', showFooter: '0', darktheme: '0', source }` i učitava WBP skriptu istim mehanizmom kao postojeća booknow.php (asset-manifest); blok oko `#wbproot` je pune širine,
 - parametri iz URL-a (`checkin_date`, `checkout_date`, `adults`, `children`, `roomId`, `promoCode`, `language`, `currency`, `source`) nadjačavaju `wbpSettings`,
-- stranice rezervacije uvijek su `noindex` i nisu u sitemapu.
+- stranice rezervacije uvijek su `noindex` i nisu u sitemapu,
+- ispod widgeta ostaje rezervna poveznica na postojeću booknow.php (nova kartica), za slučaj da se widget ne učita.
+
+Sve je na jednom mjestu, u `src/config/site.ts` → `BOOKING` (adresa, parametri, podržani jezici). Nadjačavanje kroz `.env`: `PUBLIC_WEBBOOKING_URL`, `PUBLIC_WBP_HOTEL_ID` (pročitan s booknow.php: `33419`).
+
+**Povratak na staru stranicu:** `PUBLIC_WBP_EMBED_ENABLED=false`. Tada gumbi vode na
+`https://www.zagi.hr/booknow.php?jez=hr|en` (poljski koristi `en`) u novoj kartici (`rel="noopener"`) i šalju `checkin_date`, `checkout_date` (YYYY-MM-DD), `adults` i `source=novi-web`. Web ne sprema podatke o gostima.
 
 Prije uključivanja od Sigme treba: potvrda hotelId-a, dopuštenje nove domene, nazivi parametara i stilske smjernice (vidi `TODO.md`).
 
 ## Obrasci
 
-Obrasci (kontakt, restoran, dvorana, wellness) imaju validaciju na oba jezika, sažetak grešaka, honeypot polje i privolu.
+Obrasci (kontakt, restoran, dvorana, wellness) imaju validaciju na svim jezicima, sažetak grešaka, honeypot polje i privolu.
 `PUBLIC_FORM_ACTION` = URL koji prima `POST` (Formspree, Netlify Forms, Web3Forms ili vlastiti endpoint). Prazno = **demo način**: nakon validacije nudi se slanje istog upita e-mailom (`mailto:`).
 
 ## Dodavanje jezika
@@ -115,11 +120,11 @@ Ukratko: `enabled: true` u `src/i18n/config.ts`, rječnik `src/i18n/ui/<kod>.ts`
 
 ## Admin panel (CMS)
 
-Pripremljeno, nije instalirano. `PUBLIC_CMS_ENABLED=true` + instalacija Keystatica → admin na `/keystatic` (i `/admin`). Detaljno: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
+`npm run admin` → `http://localhost:4500`. Uređuje restoran, smještaj, wellness, ponude i jelovnik na tri jezika i označava prijevode koje treba ažurirati. Radi samo lokalno i nije dio objavljene stranice. Upute: [admin/README.md](admin/README.md). Raniji plan s Keystaticom: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
 
-## AI chatbot
+## Chatbot
 
-Samo rezervirano mjesto. `PUBLIC_CHATBOT_ENABLED=false` → ne učitava se nikakav kod. Detaljno: [docs/CHATBOT-PLAN.md](docs/CHATBOT-PLAN.md).
+Odgovara iz vlastite baze znanja na tri jezika, u pregledniku, bez AI-ja i vanjskih usluga. Isključuje se s `PUBLIC_CHATBOT_ENABLED=false`. Kako dodati pitanje: [src/chatbot/README.md](src/chatbot/README.md). Plan za AI: [docs/CHATBOT-PLAN.md](docs/CHATBOT-PLAN.md).
 
 ## Kvaliteta
 

@@ -1,0 +1,206 @@
+{
+  "seo": {
+    "title": "Wellness Zagorje | Sauny i jacuzzi – Hotel Zagi Oroslavje",
+    "description": "Nowe centrum wellness w Oroslavju: sauna fińska, biosauna, sauna na podczerwień ze ścianą z soli himalajskiej, jacuzzi, fontanna lodowa i strefa relaksu.",
+    "ogImage": "/uploads/wellness/wellness-relax-zona.jpg"
+  },
+  "hero": {
+    "eyebrow": "Wellness w Hotelu Zagi",
+    "title": "Wellness jak ze snu w sercu Zagorja",
+    "lead": "Zrelaksuj umysł i ciało, uwolnij się od stresu i odzyskaj energię.",
+    "image": {
+      "src": "/uploads/wellness/wellness-relax-zona.jpg",
+      "alt": "Strefa relaksu centrum wellness z jacuzzi, leżankami i przeszkloną sauną"
+    }
+  },
+  "quote": "Wyobraź sobie miejsce, w którym czas się zatrzymuje.",
+  "intro": {
+    "heading": "Miejsce, w którym czas się zatrzymuje",
+    "paragraphs": [
+      "…gdzie każdy krok prowadzi głębiej w spokój, a każdy oddech przynosi ulgę.",
+      "…gdzie ciepło sauny otula jak objęcia, a zapach soli himalajskiej budzi uśpioną w ciele energię.",
+      "…gdzie woda tańczy na skórze, zmywając ślady stresu, a cisza mówi więcej niż słowa."
+    ]
+  },
+  "saunasIntro": {
+    "heading": "Trzy sauny, trzy sposoby na relaks",
+    "lead": "Łagodna biosauna, sauna na podczerwień ze ścianą z soli himalajskiej i klasyczna sauna fińska."
+  },
+  "relaxIntro": {
+    "heading": "Woda, ciepło i cisza",
+    "lead": "Jacuzzi, podgrzewane ławy, fontanna lodowa i strefa relaksu – pełny odpoczynek między seansami w saunie."
+  },
+  "facilities": [
+    {
+      "id": "biosauna",
+      "name": "Biosauna",
+      "tagline": "Łagodne ciepło i zapach olejków eterycznych",
+      "paragraphs": [
+        "Przyjemna temperatura i umiarkowana wilgotność powietrza w biosaunie tworzą wyjątkowo łagodny klimat, sprzyjający odprężeniu i dobremu samopoczuciu. Ciepło rozluźnia mięśnie i korzystnie działa na ciało.",
+        "Specjalny nawilżacz wprowadza do sauny parę wzbogaconą zapachem olejków eterycznych, co pomaga oczyścić skórę i drogi oddechowe. Aby w pełni skorzystać z działania biosauny, zalecamy głęboki i miarowy oddech."
+      ],
+      "image": {
+        "src": "/uploads/wellness/wellness-bio-sauna.jpg",
+        "alt": "Drewniana biosauna z ławami, wiadrem na wodę i ciepłym oświetleniem"
+      }
+    },
+    {
+      "id": "sauna-na-podczerwien",
+      "name": "Sauna na podczerwień ze ścianą z soli himalajskiej",
+      "tagline": "Ciepło, które przenika w głąb",
+      "paragraphs": [
+        "Promienniki podczerwieni ogrzewają mniejszą przestrzeń, a ciepło promieniowania podczerwonego łagodnie przenika głęboko do tkanek całego ciała i pomaga mu uwolnić się od toksyn obciążających organizm.",
+        "Ściana z soli himalajskiej wzbogaca powietrze w dobroczynne ujemne jony soli. Według broszury pomagają one oczyścić organizm, mają właściwości antybakteryjne i przynoszą ulgę przy dolegliwościach oddechowych, zapaleniu gardła i jamy nosowej, bólach głowy, problemach skórnych i reumatyzmie."
+      ],
+      "image": {
+        "src": "/uploads/wellness/wellness-infracrvena-sauna-himalajska-sol.jpg",
+        "alt": "Sauna na podczerwień z podświetloną ścianą z soli himalajskiej i drewnianymi ławami"
+      }
+    },
+    {
+      "id": "sauna-finska",
+      "name": "Sauna fińska",
+      "tagline": "Klasyka dla ciała i ducha",
+      "paragraphs": [
+        "Sauna fińska doskonale rozluźnia mięśnie, oczyszcza ciało ze szkodliwych substancji, wzmacnia odporność i odświeża umysł.",
+        "Po pobycie w saunie fińskiej schłodź ciało zimną wodą z wiadra lub pod prysznicem, a następnie przyłóż lód do miejsc, które wymagają dodatkowej stymulacji."
+      ],
+      "image": {
+        "src": "/uploads/wellness/wellness-finska-sauna.jpg",
+        "alt": "Przestronna sauna fińska z drewnianymi ławami na kilku poziomach"
+      }
+    },
+    {
+      "id": "jacuzzi",
+      "name": "Jacuzzi z masażem powietrznym i wodnym",
+      "tagline": "…taniec bąbelków i dotyku",
+      "paragraphs": [
+        "Ciepła woda, masaż powietrzny i wodny dla pełnego relaksu – w otoczeniu świec, zieleni i miękkiego światła."
+      ],
+      "image": {
+        "src": "/uploads/wellness/wellness-whirlpool.jpg",
+        "alt": "Okrągłe jacuzzi z niebieskim podświetleniem, drewnianymi schodkami i świecami"
+      }
+    },
+    {
+      "id": "podgrzewane-lawy",
+      "name": "Podgrzewane ławy",
+      "tagline": "…ciepłe objęcia dla zmęczonych myśli",
+      "paragraphs": [],
+      "image": {
+        "src": "/uploads/wellness/wellness-grijane-klupe.jpg",
+        "alt": "Podgrzewana ława wyłożona mozaiką, z poduszkami i pośrednim oświetleniem"
+      }
+    },
+    {
+      "id": "strefa-relaksu",
+      "name": "Strefa relaksu",
+      "tagline": "…cisza, która leczy",
+      "paragraphs": [],
+      "image": {
+        "src": "/uploads/wellness/wellness-relax-lezaljke.jpg",
+        "alt": "Drewniane leżanki z poduszkami i ręcznikami w cichej strefie relaksu"
+      }
+    },
+    {
+      "id": "fontanna-lodowa",
+      "name": "Fontanna lodowa",
+      "tagline": "…orzeźwienie, które budzi",
+      "paragraphs": [],
+      "image": {
+        "src": "/uploads/wellness/wellness-ledena-fontana.jpg",
+        "alt": "Fontanna lodowa z kruszonym lodem w niebieskim świetle"
+      }
+    },
+    {
+      "id": "vital-corner",
+      "name": "Vital corner",
+      "tagline": "…kącik odnowy energii",
+      "paragraphs": [],
+      "image": {
+        "src": "/uploads/wellness/wellness-vital-corner.jpg",
+        "alt": "Vital corner ze świeżymi owocami, wodą z cytryną i herbatą"
+      }
+    },
+    {
+      "id": "prysznic-orzezwiajacy",
+      "name": "Prysznic orzeźwiający",
+      "tagline": "…krople, które zmywają cały dzień",
+      "paragraphs": [],
+      "image": {
+        "src": "/uploads/wellness/wellness-tus-osvjezenja.jpg",
+        "alt": "Prysznic orzeźwiający z drewnianym wiadrem do polewania zimną wodą"
+      }
+    }
+  ],
+  "hours": [
+    {
+      "days": "Poniedziałek – czwartek",
+      "time": "11:00 – 22:00",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "opens": "11:00",
+      "closes": "22:00"
+    },
+    {
+      "days": "Piątek",
+      "time": "11:00 – 23:00",
+      "dayOfWeek": [
+        "Friday"
+      ],
+      "opens": "11:00",
+      "closes": "23:00"
+    },
+    {
+      "days": "Sobota",
+      "time": "10:00 – 23:00",
+      "dayOfWeek": [
+        "Saturday"
+      ],
+      "opens": "10:00",
+      "closes": "23:00"
+    },
+    {
+      "days": "Niedziela",
+      "time": "10:00 – 21:00",
+      "dayOfWeek": [
+        "Sunday"
+      ],
+      "opens": "10:00",
+      "closes": "21:00"
+    }
+  ],
+  "packages": {
+    "heading": "Pakiety dla najlepszego relaksu",
+    "text": "Sprawdź dostępność i nasze pakiety specjalne – dla gości hotelowych i dla tych, którzy przyjeżdżają tylko na wellness.",
+    "items": [
+      "Pakiety wellness z noclegiem",
+      "Pakiety weekendowe",
+      "„Private SPA”",
+      "Pakiety „Girls wanna relax”",
+      "Pakiety dla gości spoza hotelu"
+    ]
+  },
+  "thermalPackages": {
+    "heading": "Pakiety z najlepszymi termami Zagorja",
+    "text": "We współpracy z pobliskimi termami i parkiem wodnym przygotowujemy pakiety z noclegiem w Hotelu Zagi. Skontaktuj się z nami, aby otrzymać ofertę.",
+    "partners": [
+      "Park wodny Aqua Vivae",
+      "Terme Jezerčica",
+      "Terme Stubaki"
+    ]
+  },
+  "booking": {
+    "heading": "Zarezerwuj swój termin",
+    "text": "Informacje i rezerwacje terminów uzyskasz w recepcji – telefonicznie, mailowo lub za pomocą poniższego formularza."
+  },
+  "brochure": {
+    "file": "/uploads/brochures/hotel-zagi-wellness-brosura.pdf",
+    "title": "Wellness w Hotelu Zagi",
+    "description": "Broszura ze wszystkimi atrakcjami i godzinami otwarcia (w językach HR/EN)."
+  }
+}

@@ -6,14 +6,14 @@
     { "icon": "ev", "title": "Punionica za električna vozila", "text": "Napunite automobil dok se odmarate." },
     { "icon": "breakfast", "title": "Doručak", "text": "Buffet doručak, uz mogućnost doručka bez glutena." },
     { "icon": "car", "title": "30 minuta od Zagreba", "text": "Nekoliko minuta od autoceste A2 prema moru i Europi." },
-    { "icon": "pet", "title": "Kućni ljubimci", "text": "Dobrodošli uz doplatu – javite nam se unaprijed." },
+    { "icon": "pet", "title": "Kućni ljubimci", "text": "Kućni ljubimci su dobrodošli. Prije rezervacije javite se recepciji za uvjete i eventualnu doplatu." },
     { "icon": "bike", "title": "Bike friendly", "text": "Najam bicikala i sigurno spremište za vaše bicikle." }
   ],
   "brochures": [
     { "file": "/uploads/brochures/hotel-zagi-wellness-brosura.pdf", "title": "Wellness u Hotelu Zagi", "description": "Saune, whirlpool, relax zona i radno vrijeme wellness centra." },
     { "file": "/uploads/brochures/hotel-zagi-opca-brosura-2019.pdf", "title": "Hotel Zagi – brošura", "description": "Hotel, restoran, nedjeljni švedski stol i konferencijska dvorana (HR/EN/DE)." }
   ],
-  "phoneLabels": { "main": "Hotel", "mobile": "Mobitel", "reception": "Mobitel recepcije" },
+  "phoneLabels": { "main": "Hotel", "restaurant": "Restoran", "reception": "Recepcija" },
   "receptionNote": "Za rezervacije soba, stolova i wellness termina najbrže ćete nas dobiti telefonom ili e-mailom na recepcija@zagi.hr.",
   "directions": [
     "Autocestom A2 (Zagreb – Macelj) do izlaza Zabok, zatim prema Oroslavju – nekoliko minuta vožnje.",

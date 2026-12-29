@@ -1,5 +1,7 @@
 # Plan AI chatbota
 
+> **Stanje od 7. 12. 2026. (Z6):** faza 1 je izrađena bez AI-ja i vanjskih usluga; upute su u [src/chatbot/README.md](../src/chatbot/README.md). Odjeljci „Stanje” i „Uključivanje” ispod opisuju raniju pripremu za vanjski widget, koja je uklonjena. Ostatak je koristan za fazu 2.
+
 U ovom koraku chatbot se **ne gradi** – pripremljeno je samo mjesto.
 
 ## Stanje
@@ -29,11 +31,11 @@ Prilagodba konkretnom pružatelju radi se samo u funkciji `load()` u `ChatWidget
 
 ## Što bot treba znati (izvor: `src/content/**`)
 
-- **Sobe:** tipovi, kreveti, broj gostiju, sadržaji, cijene „od” (uz napomenu da je točna cijena u rezervaciji).
-- **Restoran:** ponuda, zagorski specijaliteti, nedjeljni švedski stol (cijene, rezervacija stola), proslave, catering.
+- **Sobe:** tipovi, kreveti, broj gostiju, sadržaji; bez cijena (cijene su samo u rezervaciji na WebBookingu).
+- **Restoran:** ponuda, zagorski specijaliteti, nedjeljni švedski stol (rezervacija stola; bez cijena), proslave, catering.
 - **Wellness:** sadržaji (saune, whirlpool, relax zona), radno vrijeme, paketi, rezervacija termina.
 - **Kongresna dvorana:** kapacitet (60 + 30), oprema, rasporedi, upit.
-- **Praktično:** besplatan parking (i autobusi), EV punionica, doručak, kućni ljubimci uz doplatu, bike friendly, udaljenost od Zagreba i A2, upute za dolazak.
+- **Praktično:** besplatan parking (i autobusi), EV punionica, doručak, kućni ljubimci (uvjeti i eventualna doplata uz prethodni upit recepciji), bike friendly, udaljenost od Zagreba i A2, upute za dolazak.
 - **Kontakt:** telefoni, e-mail, adresa, poveznica na kartu.
 
 Preporuka: bot se hrani izvozom JSON sadržaja pri svakom buildu (npr. `dist/chatbot-knowledge.json`), pa je uvijek usklađen s webom.

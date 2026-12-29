@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { getLocale } from '@/i18n/config';
 
 export type Offer = CollectionEntry<'restaurantOffers'>['data'];
 export type OfferPhase = 'active' | 'soon' | 'hidden';
@@ -24,9 +25,9 @@ export function sortOffers(a: Offer, b: Offer): number {
   return Number(b.featured) - Number(a.featured) || a.order - b.order || a.title.localeCompare(b.title);
 }
 
-/** 2026-09-20 → „20. 9. 2026.” (hr) / „20 September 2026” (en) */
+/** 2026-09-20 → „20. 9. 2026.” (hr) / „20 September 2026” (en) / „20 września 2026” (pl) */
 export function formatDate(iso: string, locale: string): string {
   const [y, m, d] = iso.split('-').map(Number);
   if (locale === 'hr') return `${d}. ${m}. ${y}.`;
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d));
+  return new Intl.DateTimeFormat(getLocale(locale).intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, d));
 }

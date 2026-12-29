@@ -28,6 +28,8 @@ const crumbs = [
 // Tri saune s opširnim opisom dobivaju editorijalne blokove; ostali sadržaji idu u mrežu.
 const featured = w.facilities.filter((f) => f.paragraphs.length > 1);
 const tiles = w.facilities.filter((f) => f.paragraphs.length <= 1);
+// Poljski pravopis: „…” (završni navodnik U+201D)
+const closingQuote = contentLocale === 'pl' ? '”' : '“';
 const jsonLd = [
   spaSchema(g, locale, {
     name: `${w.hero.eyebrow ?? 'Wellness'} – ${g.hotelName}`,
@@ -47,7 +49,7 @@ const jsonLd = [
 
   <Section id="uvod">
     <div class="poem" data-reveal>
-      <p class="poem__quote">„{w.quote}“</p>
+      <p class="poem__quote">„{w.quote}{closingQuote}</p>
       <div class="poem__lines">
         <h2 class="visually-hidden">{w.intro.heading}</h2>
         {w.intro.paragraphs.map((p) => <p>{p}</p>)}

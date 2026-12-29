@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Restoran Oroslavje | Zagorska kuhinja i catering – Zagi",
-    "description": "A la carte restoran Hotela Zagi: zagorski štrukli, purica s mlincima, nedjeljni švedski stol, proslave, vjenčanja i catering u Zagorju. Rezervirajte stol.",
+    "description": "A la carte restoran Hotela Zagi: zagorski štrukli, purica s mlincima, nedjeljni švedski stol, proslave, krštenja i catering u Zagorju. Rezervirajte stol.",
     "ogImage": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg"
   },
   "hero": {
@@ -17,17 +17,27 @@
     "eyebrow": "Naša priča",
     "heading": "Gostoljubivost koja se pamti",
     "paragraphs": [
-      "U ugodnom ambijentu restorana, koji se sastoji od dvije dvorane i dvije terase, organiziramo proslave, vjenčanja, krštenja, poslovna okupljanja i razne druge događaje.",
+      "U ugodnom ambijentu restorana, koji se sastoji od dvije dvorane i dvije terase, organiziramo proslave, krizme, pričesti, krštenja, poslovna okupljanja i razne druge događaje.",
       "Ljubazno i stručno osoblje razlog je zašto je restoran Zagi rado posjećen tijekom cijele godine – i od gostiju iz bliže i dalje okolice i od brojnih tvrtki, udruga i sportskih klubova. Ponudu hrane i pića uvijek rado prilagodimo vašim potrebama i željama."
     ],
     "image": {
-      "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
-      "alt": "Detalj stola s presavijenim salvetama, čašama i crvenim svijećama"
-    }
+      "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
+      "alt": "Postavljen stol s crvenim svijećama, ružom i vinom u hladnjaku ispred zelenog zida od bilja"
+    },
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-svecano-postavljen-stol.jpg",
+        "alt": "Svečano postavljen stol u restoranu"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
+        "alt": "Detalj svečano postavljenog stola"
+      }
+    ]
   },
   "facts": [
     {
-      "value": "150",
+      "value": "220",
       "label": "mjesta u restoranu"
     },
     {
@@ -81,7 +91,7 @@
     "Zagorska juha i juha od buče",
     "Purica ili patka s mlincima",
     "Kuhani buncek",
-    "Pečenica i krvavica",
+    "Pečenice i krvavice",
     "Bučnica i zlevanka",
     "Orahnjača i makovnjača",
     "Zagorski štrukli – kuhani ili zapečeni"
@@ -97,25 +107,44 @@
     "eyebrow": "Proslave i catering",
     "heading": "Vaša proslava, naša briga",
     "paragraphs": [
-      "Organiziramo vjenčanja, krštenja, rođendane, obljetnice, poslovna druženja i domjenke – u restoranu, na terasi ili kao catering na vašoj lokaciji u Zagorju.",
+      "Organiziramo krizme, pričesti, krštenja, rođendane, obljetnice, poslovna druženja i domjenke – u restoranu, na terasi ili kao catering na vašoj lokaciji u Zagorju.",
       "Jelovnik, piće i raspored prilagodit ćemo broju gostiju i prigodi. Pošaljite nam upit s datumom i brojem osoba."
     ],
     "list": [
-      "Vjenčanja i krštenja",
+      "Krizme, pričesti i krštenja",
       "Rođendani i obljetnice",
       "Poslovni ručkovi i domjenci",
       "Catering za vanjske događaje"
     ],
     "image": {
-      "src": "/uploads/restaurant/restoran-svedski-stol-predjela.jpg",
-      "alt": "Predjela i hladni naresci posluženi na švedskom stolu za proslavu"
-    }
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
+      "alt": "Dugi stol postavljen za veću grupu, s cvijećem i salvetama složenima u lepezu"
+    },
+    "galleryHeading": "Restoran za grupne dolaske",
+    "gallery": [
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+        "alt": "Dvorana restorana postavljena za grupu"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+        "alt": "Dugi stol za veća društva"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+        "alt": "Dugi stol postavljen za grupni dolazak"
+      },
+      {
+        "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+        "alt": "Postavljen stol spreman za goste"
+      }
+    ]
   },
   "wine": {
     "eyebrow": "Vino",
-    "heading": "Vina iz naše vinarije OPG Čmarec",
+    "heading": "Vina iz naše vinarije „Vina Čmarec”",
     "paragraphs": [
-      "Uz domaće specijalitete nudimo široku paletu biranih pića i vina iz naše vinarije OPG Čmarec – domaći proizvodi u kuhinji i u čaši."
+      "Uz domaće specijalitete nudimo široku paletu biranih pića i vina iz naše vinarije „Vina Čmarec” – domaći proizvodi u kuhinji i u čaši."
     ]
   },
   "haccp": {

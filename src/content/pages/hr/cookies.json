@@ -7,7 +7,8 @@
     "eyebrow": "Pravne informacije",
     "title": "Kolačići"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "sto-su",
@@ -20,15 +21,17 @@
       "id": "koje-koristimo",
       "heading": "Koje kolačiće koristimo",
       "paragraphs": [
-        "Ovaj web trenutačno ne postavlja kolačiće za praćenje, analitiku ni oglašavanje. Preglednik može lokalno spremiti samo tehničke postavke (npr. vaš odabir o kolačićima).",
-        "Kad otvorite stranicu za rezervaciju, sustav WebBookingPro može postaviti vlastite kolačiće nužne za rezervaciju."
+        "Naš web sam ne postavlja kolačiće i ne sprema podatke u vaš preglednik. Zato ne prikazuje ni obavijest za pristanak. Ni virtualni asistent ne koristi kolačiće.",
+        "Stranica za rezervacije učitava ugrađeni obrazac za rezervacije WebBookingPro (Alpha Software Ltd.) s poslužitelja tog pružatelja: booking.webbookingpro.com, secure.webbookingpro.com i cdn.webbookingpro.com. Sustav za rezervacije može koristiti kolačiće ili pohranu u pregledniku koji su potrebni za rad rezervacije, a njihovu upotrebu uređuje pružatelj tog sustava.",
+        "Poslužitelj secure.webbookingpro.com u odgovoru šalje sesijski kolačić PHPSESSID (HttpOnly, Secure, bez roka isteka). Pri učitavanju stranice za rezervacije u pregledniku nisu zabilježeni spremljeni kolačići ni podaci u lokalnoj pohrani (localStorage) ili pohrani sesije (sessionStorage).",
+        "Google karte i društvene mreže otvaraju se kao zasebne stranice i mogu postaviti vlastite kolačiće."
       ]
     },
     {
       "id": "promjene",
       "heading": "Buduće usluge",
       "paragraphs": [
-        "Ako uvedemo usluge koje traže kolačiće (npr. virtualnog asistenta ili analitiku), prije njihova učitavanja tražit ćemo vašu privolu, a ovdje ćemo navesti svaki kolačić, njegovu svrhu i trajanje."
+        "Ako uvedemo usluge koje traže kolačiće (npr. analitiku), prije njihova učitavanja tražit ćemo vašu privolu, a ovdje ćemo navesti svaki kolačić, njegovu svrhu i trajanje."
       ]
     },
     {

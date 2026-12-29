@@ -1,0 +1,27 @@
+{
+  "order": 6,
+  "name": "Pokój rodzinny",
+  "summary": "Pokój rodzinny z łóżkiem małżeńskim i dwoma pojedynczymi łóżkami – dla całej rodziny pod jednym dachem.",
+  "description": [
+    "Powierzchnia do 26 m², z balkonem.",
+    "Pokój rodzinny jest wyposażony w duże łóżko małżeńskie i dwa łóżka o szerokości 90 cm. Hotel Zagi jest przyjazny rodzinom – dzieci są u nas zawsze mile widziane."
+  ],
+  "beds": "2 łóżka 90 × 200 cm i 1 łóżko 160 × 200 cm lub 180 × 200 cm",
+  "maxGuests": 4,
+  "features": [
+    "Bezpłatne Wi-Fi",
+    "Telewizor LED z programami satelitarnymi",
+    "Lodówka",
+    "Czajnik i ekspres do kawy",
+    "Biurko",
+    "Łazienka z prysznicem lub wanną i suszarką do włosów",
+    "Klimatyzacja latem, ogrzewanie zimą",
+    "Telefon z bezpośrednim wybieraniem numerów",
+    "Obsługa pokoju na życzenie"
+  ],
+  "image": {
+    "src": "/uploads/rooms/soba-cetverokrevetna.jpg",
+    "alt": "Pokój rodzinny z łóżkiem małżeńskim i dwoma oddzielnymi łóżkami"
+  },
+  "gallery": []
+}

@@ -73,14 +73,14 @@ export default config({
       schema: {
         hotelName: fields.text({ label: 'Naziv hotela' }),
         legalName: fields.text({ label: 'Pravni naziv' }),
-        phones: fields.object({ main: fields.text({ label: 'Telefon' }), mobile: fields.text({ label: 'Mobitel' }), reception: fields.text({ label: 'Mobitel recepcije' }) }, { label: 'Telefoni' }),
-        emails: fields.object({ info: fields.text({ label: 'Info e-mail' }), reception: fields.text({ label: 'E-mail recepcije' }) }, { label: 'E-mail' }),
+        phones: fields.object({ main: fields.text({ label: 'Telefon' }), restaurant: fields.text({ label: 'Restoran' }), reception: fields.text({ label: 'Recepcija' }) }, { label: 'Telefoni' }),
+        emails: fields.object({ info: fields.text({ label: 'Info e-mail' }), reception: fields.text({ label: 'E-mail recepcije' }), management: fields.text({ label: 'E-mail uprave' }) }, { label: 'E-mail' }),
         reviews: fields.object(
           { rating: fields.number({ label: 'Ocjena', step: 0.1 }), count: fields.integer({ label: 'Broj recenzija' }), url: fields.url({ label: 'Poveznica na recenzije' }), source: fields.text({ label: 'Izvor', defaultValue: 'Google' }) },
           { label: 'Ocjena gostiju' },
         ),
         slider: fields.object(
-          { intervalMs: fields.integer({ label: 'Trajanje slajda (ms)', defaultValue: 5000 }), maxSlidesOnSmallScreens: fields.integer({ label: 'Najviše slajdova na mobitelu', defaultValue: 3 }) },
+          { intervalMs: fields.integer({ label: 'Trajanje slajda (ms)', defaultValue: 3500 }), maxSlidesOnSmallScreens: fields.integer({ label: 'Najviše slajdova na mobitelu', defaultValue: 3 }) },
           { label: 'Hero slider' },
         ),
         // Ostala polja (adresa, koordinate, činjenice) uređuju se rjeđe – dodati po potrebi
@@ -176,6 +176,7 @@ export default config({
           summary: fields.text({ label: 'Kratki opis', multiline: true }),
           details: fields.array(fields.text({ label: 'Stavka' }), { label: 'Opis ili popis jela', itemLabel: (d) => d.value }),
           image: img('restaurant'),
+          gallery: fields.array(img('restaurant'), { label: 'Dodatne fotografije (samo istaknuta ponuda)', itemLabel: (i) => i.fields.alt.value }),
           prices: fields.array(
             fields.object({
               label: fields.text({ label: 'Za koga (npr. Odrasli)' }),
@@ -217,7 +218,6 @@ export default config({
           beds: fields.text({ label: 'Kreveti' }),
           maxGuests: fields.integer({ label: 'Najviše gostiju' }),
           features: fields.array(fields.text({ label: 'Sadržaj' }), { label: 'Sadržaji u sobi', itemLabel: (f) => f.value }),
-          priceFrom: fields.number({ label: 'Cijena od (EUR)', description: 'Samo potvrđene cijene' }),
           image: img('rooms', 'Glavna fotografija'),
           gallery: fields.array(img('rooms'), { label: 'Dodatne fotografije', itemLabel: (i) => i.fields.alt.value }),
         },

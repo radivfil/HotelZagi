@@ -7,7 +7,8 @@
     "eyebrow": "Legal",
     "title": "Cookies"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-07",
+  "draft": true,
   "sections": [
     {
       "id": "what",
@@ -20,15 +21,17 @@
       "id": "which",
       "heading": "Which cookies we use",
       "paragraphs": [
-        "This website currently sets no tracking, analytics or advertising cookies. Your browser may store only technical settings locally (such as your cookie choice).",
-        "When you open the booking page, the WebBookingPro system may set its own cookies that are necessary for booking."
+        "Our website itself does not set cookies or store data in your browser. That is why it shows no consent notice. The virtual assistant does not use cookies either.",
+        "The booking page loads the embedded WebBookingPro (Alpha Software Ltd.) booking form from the provider's servers: booking.webbookingpro.com, secure.webbookingpro.com and cdn.webbookingpro.com. The booking system may use cookies or browser storage needed for the booking to work; their use is governed by the booking system provider.",
+        "The server secure.webbookingpro.com sends the session cookie PHPSESSID in its response (HttpOnly, Secure, no expiry date). When the booking page was loaded in the browser, no stored cookies were observed, and no data was stored in local storage (localStorage) or session storage (sessionStorage).",
+        "Google Maps and social networks open as separate websites and may set their own cookies."
       ]
     },
     {
       "id": "future",
       "heading": "Future services",
       "paragraphs": [
-        "If we introduce services that require cookies (such as a virtual assistant or analytics), we will ask for your consent before loading them and list each cookie, its purpose and duration here."
+        "If we introduce services that require cookies (such as analytics), we will ask for your consent before loading them and list each cookie, its purpose and duration here."
       ]
     },
     {

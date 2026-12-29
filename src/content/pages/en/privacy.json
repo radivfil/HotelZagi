@@ -1,20 +1,21 @@
 {
   "seo": {
     "title": "Privacy Policy | Hotel Zagi",
-    "description": "How Zagi Grupa d.o.o. processes the personal data of website visitors and Hotel Zagi guests: enquiries, bookings, your rights and data protection contact.",
+    "description": "How ZAGI GRUPA d.o.o. processes the personal data of website visitors and Hotel Zagi guests: enquiries, bookings, your rights and data protection contact.",
     "noindex": false
   },
   "hero": {
     "eyebrow": "Legal",
     "title": "Privacy policy"
   },
-  "updated": "2026-10-27",
+  "updated": "2026-12-10",
+  "draft": true,
   "sections": [
     {
       "id": "controller",
       "heading": "Data controller",
       "paragraphs": [
-        "The controller of your personal data is Zagi Grupa d.o.o., Milana Prpića 46, 49243 Oroslavje, Croatia, VAT ID HR90507583878. For any data protection questions, email info@zagi.hr or call +385 49 284 666."
+        "The controller of your personal data is ZAGI GRUPA d.o.o., Milana Prpića 46, 49243 Oroslavje, Croatia, OIB (Croatian identification number) 90507583878. For any data protection questions, email info@zagi.hr or call +385 49 284 666."
       ]
     },
     {
@@ -22,21 +23,43 @@
       "heading": "What data we process",
       "paragraphs": [
         "When you send us an enquiry by form, email or phone, we process the data you give us: your name, email address, phone number, preferred dates, number of guests and your message. We use this data only to reply to your enquiry and prepare an offer.",
-        "The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and your consent (Art. 6(1)(a) GDPR)."
+        "The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and your consent (Art. 6(1)(a) GDPR). TODO: a lawyer must confirm the legal basis."
+      ]
+    },
+    {
+      "id": "form",
+      "heading": "Enquiry form",
+      "paragraphs": [
+        "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. In the demo version the form sends nothing from the website: after checking the fields it opens an email in your mail application, and you send the enquiry yourself to recepcija@zagi.hr.",
+        "Messages sent through the enquiry form are sent to recepcija@zagi.hr. The hotel reception receives and processes enquiries."
+      ],
+      "paragraphsConnected": [
+        "The forms on this website are used only for enquiries about accommodation, the restaurant, wellness and the conference hall. When you send an enquiry through a form, the details you entered are sent by email to recepcija@zagi.hr.",
+        "To deliver these emails we use the Resend service (Resend, Inc.) as a processor. The data is processed in the EU region (Ireland)."
       ]
     },
     {
       "id": "bookings",
       "heading": "Online bookings",
       "paragraphs": [
-        "Room bookings are made through the WebBookingPro system (Sigma Grupa), which processes the data needed for your booking on behalf of the hotel. Stay data is also processed to meet legal obligations (guest registration, invoicing)."
+        "The room booking form is embedded in the booking page of this website. The form receives the language, the selected dates, the number of guests and a label showing that you came from this website; you enter your booking details in that form. Stay data is also processed to meet legal obligations (guest registration, invoicing).",
+        "The booking system provider is WebBookingPro (Alpha Software, Ltd.). TODO: the hotel must confirm the data processing agreement with the booking system provider."
+      ]
+    },
+    {
+      "id": "hosting",
+      "heading": "Website hosting",
+      "paragraphs": [
+        "When you open a page, the server receives the technical data needed to display it, such as your IP address. The demo version is hosted on GitHub Pages.",
+        "TODO: before publication, state the hosting provider at the final address and how long server logs are kept."
       ]
     },
     {
       "id": "retention",
       "heading": "How long we keep data",
       "paragraphs": [
-        "We keep enquiry data for as long as needed to reply and handle any booking, and for no longer than 12 months unless the law requires a longer period."
+        "We keep enquiry data for as long as needed to reply and handle any booking, unless the law requires a longer period.",
+        "TODO: confirm with the hotel the maximum retention period for enquiries."
       ]
     },
     {
@@ -50,14 +73,19 @@
       "id": "cookies",
       "heading": "Cookies",
       "paragraphs": [
-        "This website currently does not use tracking or advertising cookies. See the cookies page for details."
+        "This website does not set cookies or use analytics or advertising. See the cookies page for details."
       ]
     },
     {
       "id": "chatbot",
       "heading": "Virtual assistant (chatbot)",
       "paragraphs": [
-        "The virtual assistant is not currently enabled. If we introduce it, we will publish here who provides it, what data it processes, where the data is stored and how long it is kept."
+        "The virtual assistant gives automatic answers from the hotel's prepared set of questions and answers. It works in one of two ways: only in your browser, or with an artificial intelligence model (AI mode, described below).",
+        "When the assistant works only in your browser, the answer is looked up in your browser. We then do not send or store the questions you type. In neither mode does the assistant set cookies, and the conversation disappears when you leave or refresh the page.",
+        "AI mode: messages are processed via the Anthropic API of Anthropic PBC, USA. What is sent is the text of the conversation in the open window (your questions and the assistant's previous answers, at most 40 messages), the page language and the assistant's instructions with the hotel's public information. Messages first reach the hotel's server (Cloudflare Worker) and from there Anthropic; we do not send your IP address, name or other data about you to Anthropic.",
+        "The hotel's server does not store or log the conversation. For the daily limit on the number of questions it keeps, for at most one day, only a one-way hash of the IP address, never the address itself. Under its policies, Anthropic generally deletes API inputs and outputs within 30 days, and may keep messages flagged by its safety systems as violating its usage policy for up to 2 years.",
+        "Please do not enter personal data in the chat (name, phone number, e-mail, health information, document or card numbers). For bookings and personal enquiries, please contact reception directly.",
+        "TODO: legal review – legal basis, transfer of data to the USA, data processing agreement with Anthropic and retention periods."
       ]
     }
   ]

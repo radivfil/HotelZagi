@@ -47,6 +47,18 @@
     ],
     "gen": "/uploads/_gen/conference/kongresna-dvorana-ucionica"
   },
+  "/uploads/hotel/hotel-zagi-bijelo-procelje.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/hotel/hotel-zagi-bijelo-procelje"
+  },
   "/uploads/hotel/hotel-zagi-procelje.jpg": {
     "width": 603,
     "height": 569,
@@ -55,6 +67,18 @@
       603
     ],
     "gen": "/uploads/_gen/hotel/hotel-zagi-procelje"
+  },
+  "/uploads/hotel/hotel-zagi-zgrada-parkiraliste.jpg": {
+    "width": 1724,
+    "height": 1152,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1724
+    ],
+    "gen": "/uploads/_gen/hotel/hotel-zagi-zgrada-parkiraliste"
   },
   "/uploads/hotel/oroslavje-iz-zraka.jpg": {
     "width": 910,
@@ -65,6 +89,16 @@
       910
     ],
     "gen": "/uploads/_gen/hotel/oroslavje-iz-zraka"
+  },
+  "/uploads/hotel/restoran-zagi-1986.jpg": {
+    "width": 800,
+    "height": 557,
+    "widths": [
+      480,
+      768,
+      800
+    ],
+    "gen": "/uploads/_gen/hotel/restoran-zagi-1986"
   },
   "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg": {
     "width": 1900,
@@ -77,6 +111,66 @@
       1900
     ],
     "gen": "/uploads/_gen/hotel/restoran-zagi-ulaz-bike-friendly"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-1"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-2"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-3"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-4"
+  },
+  "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-grupe-dugi-stol-5"
   },
   "/uploads/restaurant/restoran-nedjeljni-svedski-stol.jpg": {
     "width": 1900,
@@ -114,6 +208,18 @@
     ],
     "gen": "/uploads/_gen/restaurant/restoran-stol-detalj"
   },
+  "/uploads/restaurant/restoran-stol-zeleni-zid.jpg": {
+    "width": 1920,
+    "height": 1245,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-stol-zeleni-zid"
+  },
   "/uploads/restaurant/restoran-strudla.jpg": {
     "width": 1900,
     "height": 1266,
@@ -138,6 +244,17 @@
     ],
     "gen": "/uploads/_gen/restaurant/restoran-svecano-postavljen-stol"
   },
+  "/uploads/restaurant/restoran-svedski-stol-naresci.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-naresci"
+  },
   "/uploads/restaurant/restoran-svedski-stol-predjela.jpg": {
     "width": 1900,
     "height": 1425,
@@ -149,6 +266,41 @@
       1900
     ],
     "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-predjela"
+  },
+  "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-prilozi"
+  },
+  "/uploads/restaurant/restoran-svedski-stol-slastice.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-slastice"
+  },
+  "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg": {
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-svedski-stol-topla-jela"
   },
   "/uploads/restaurant/restoran-zagorska-juha.jpg": {
     "width": 1900,
@@ -185,6 +337,17 @@
       1900
     ],
     "gen": "/uploads/_gen/restaurant/restoran-zapeceni-strukli"
+  },
+  "/uploads/restaurant/restoran-zimski-meni.jpg": {
+    "width": 1440,
+    "height": 1800,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440
+    ],
+    "gen": "/uploads/_gen/restaurant/restoran-zimski-meni"
   },
   "/uploads/rooms/soba-balkon-pogled-na-zagorje.jpg": {
     "width": 1900,
@@ -389,5 +552,53 @@
       1900
     ],
     "gen": "/uploads/_gen/wellness/wellness-whirlpool"
+  },
+  "/uploads/zagorje/brezuljci-klijeti.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/brezuljci-klijeti"
+  },
+  "/uploads/zagorje/park-vranyczany.jpg": {
+    "width": 1920,
+    "height": 1519,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/park-vranyczany"
+  },
+  "/uploads/zagorje/vinograd-pogled.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/vinograd-pogled"
+  },
+  "/uploads/zagorje/zalazak-vinograd.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "gen": "/uploads/_gen/zagorje/zalazak-vinograd"
   }
 }

@@ -1,0 +1,305 @@
+---
+/**
+ * Aktualno: objave iz kolekcije news (uređuju se u admin panelu, „Aktualno / Novosti”)
+ * i potvrđene ponude restorana koje su trenutačno na stranici Restoran.
+ * - objava se prikazuje samo na jeziku na kojem postoji (bez rezervnog jezika); skrivene se ne prikazuju
+ * - probne ponude (example) i arhivirane ili istekle ponude se ne prikazuju
+ * - bez ičega za prikaz ostaje prazno stanje s pozivom na kontakt
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Section from '@/components/Section.astro';
+import Picture from '@/components/Picture.astro';
+import Button from '@/components/Button.astro';
+import { useTranslations, type UiKey } from '@/i18n';
+import { pathFor } from '@/i18n/routes';
+import { getLocalized, getLocalizedList } from '@/lib/content';
+import { formatDate, offerPhase, sortOffers, todayIso, type Offer } from '@/lib/offers';
+import { imageInfo } from '@/lib/images';
+import { typoDeep } from '@/lib/typography';
+
+interface Props {
+  locale: string;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const { data: page, locale: contentLocale } = await getLocalized('pages', locale, 'news');
+const crumbs = [
+  { label: t('nav.home'), href: pathFor('home', locale) },
+  { label: t('nav.news'), href: pathFor('news', locale) },
+];
+
+// Bez ijedne objave getCollection ispisuje upozorenje pri svakom buildu, pa se prvo provjeri ima li datoteka
+const hasPosts = Object.keys(import.meta.glob('/src/content/news/*/*.json')).length > 0;
+const posts = (hasPosts ? await getCollection('news') : [])
+  .filter((e) => e.id.startsWith(`${locale}/`) && e.data.status !== 'skriveno')
+  .map((e) => ({ slug: e.id.split('/')[1], ...typoDeep(e.data, locale) }))
+  .sort((a, b) => Number(b.featured) - Number(a.featured) || b.date.localeCompare(a.date));
+const [lead, ...rest] = posts;
+const featured = lead?.featured ? lead : undefined;
+const regular = featured ? rest : posts;
+
+const today = todayIso();
+const offers = (await getLocalizedList('restaurantOffers', locale)).entries
+  .map((e) => e.data)
+  .filter((o) => !o.example && offerPhase(o, today) !== 'hidden')
+  .sort(sortOffers);
+
+const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boolean).join(', ');
+const validity = (o: Offer) =>
+  [o.validFrom && `${t('offers.validFrom')} ${formatDate(o.validFrom, locale)}`, o.validTo && `${t('offers.validTo')} ${formatDate(o.validTo, locale)}`]
+    .filter(Boolean)
+    .join(' ');
+/** Fotografije se režu na 4/3, a uspravne slike (plakati s tekstom) prikazuju se cijele. */
+const cardRatio = (src: string) => {
+  const info = imageInfo(src);
+  return info && info.height > info.width ? `${info.width}/${info.height}` : '4/3';
+};
+const restaurantHref = (id: string) => pathFor('restaurant', locale, `#${id}`);
+---
+
+<BaseLayout locale={locale} pageKey="news" seo={page.seo} contentLocale={contentLocale} transparentHeader={!!page.hero.image} crumbs={crumbs}>
+  <PageHero {...page.hero} crumbs={crumbs} locale={locale} />
+
+  <div data-news>
+    {
+      posts.length > 0 && (
+        <Section id="novosti" heading={t('news.postsHeading')}>
+          {featured && (
+            <article class:list={['post post--featured', { 'post--noimg': !featured.image }]} id={`objava-${featured.slug}`}>
+              {featured.image && <Picture src={featured.image.src} alt={featured.image.alt} ratio="4/3" sizes="(min-width: 64em) 50vw, 100vw" imgClass="post__img" />}
+              <div class="post__body">
+                <p class="post__meta">
+                  <span class="badge badge--featured">{t('news.featured')}</span>
+                  <span class:list={['badge', `badge--${featured.status}`]}>{t(`news.status.${featured.status}` as UiKey)}</span>
+                  <span>{t(`news.category.${featured.category}` as UiKey)}</span>
+                  <span aria-hidden="true">·</span>
+                  <time datetime={featured.date}><span class="visually-hidden">{t('news.published')}: </span>{formatDate(featured.date, locale)}</time>
+                </p>
+                <h3 class="post__title post__title--l">{featured.title}</h3>
+                <p class="post__summary">{featured.summary}</p>
+                {featured.body.length > 0 && (
+                  <div class="prose post__text">
+                    {featured.body.map((p) => (
+                      <p>{p}</p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          )}
+          {regular.length > 0 && (
+            <div class="cards">
+              {regular.map((p) => (
+                <article class="post" id={`objava-${p.slug}`}>
+                  {p.image && <Picture src={p.image.src} alt={p.image.alt} ratio={cardRatio(p.image.src)} sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" imgClass="post__img" />}
+                  <div class="post__body">
+                    <p class="post__meta">
+                      <span class:list={['badge', `badge--${p.status}`]}>{t(`news.status.${p.status}` as UiKey)}</span>
+                      <span>{t(`news.category.${p.category}` as UiKey)}</span>
+                      <span aria-hidden="true">·</span>
+                      <time datetime={p.date}><span class="visually-hidden">{t('news.published')}: </span>{formatDate(p.date, locale)}</time>
+                    </p>
+                    <h3 class="post__title">{p.title}</h3>
+                    <p class="post__summary">{p.summary}</p>
+                    {p.body.length > 0 && (
+                      <details class="post__more">
+                        <summary>{t('news.readMore')}</summary>
+                        <div class="prose post__text">
+                          {p.body.map((para) => (
+                            <p>{para}</p>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </Section>
+      )
+    }
+
+    {
+      offers.length > 0 && (
+        <Section id="ponude" heading={t('news.offersHeading')} lead={t('news.offersLead')} tone={posts.length > 0 ? 'surface' : 'default'}>
+          <div class="cards" data-news-offers>
+            {offers.map((o) => (
+              <article class="post" data-offer data-status={o.status} data-from={o.validFrom} data-to={o.validTo}>
+                {o.image && <Picture src={o.image.src} alt={o.image.alt} ratio={cardRatio(o.image.src)} sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" imgClass="post__img" />}
+                <div class="post__body">
+                  <p class="post__meta">
+                    <span class:list={['badge', offerPhase(o, today) === 'active' ? 'badge--aktivno' : 'badge--uskoro']} data-offer-badge>
+                      {t(offerPhase(o, today) === 'active' ? 'news.status.aktivno' : 'news.status.uskoro')}
+                    </span>
+                    <span>{t(`offers.type.${o.type}` as UiKey)}</span>
+                  </p>
+                  <h3 class="post__title">{o.title}</h3>
+                  <p class="post__summary">{o.summary}</p>
+                  {(schedule(o) || validity(o)) && <p class="post__note">{[schedule(o), validity(o)].filter(Boolean).join(' · ')}</p>}
+                  <Button href={restaurantHref(o.id)} variant="link" icon="arrowRight">
+                    {t('news.offersLink')}
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+      )
+    }
+
+    <div class="container empty-wrap" hidden={posts.length > 0 || offers.length > 0} data-news-empty>
+      <div class="empty">
+        <h2 class="h3">{t('news.emptyTitle')}</h2>
+        <p>{t('news.emptyText')}</p>
+        <Button href={pathFor('contact', locale)} icon="arrowRight">{t('news.emptyCta')}</Button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<!-- Ista pravila kao na stranici Restoran: istekla ponuda se skriva, a započeta dobiva oznaku „Aktivno” i bez novog builda -->
+<script is:inline define:vars={{ activeLabel: t('news.status.aktivno') }}>
+  {
+    var root = document.querySelector('[data-news]');
+    if (root) {
+      var n = new Date();
+      var pad = function (x) {
+        return String(x).padStart(2, '0');
+      };
+      var today = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+      root.querySelectorAll('[data-offer]').forEach(function (el) {
+        if (el.dataset.to && el.dataset.to < today) el.hidden = true;
+        else if (el.dataset.status === 'aktivno' && (!el.dataset.from || el.dataset.from <= today)) {
+          var badge = el.querySelector('[data-offer-badge]');
+          badge.className = 'badge badge--aktivno';
+          badge.textContent = activeLabel;
+        }
+      });
+      var offersSection = root.querySelector('#ponude');
+      if (offersSection && !offersSection.querySelector('[data-offer]:not([hidden])')) offersSection.hidden = true;
+      var empty = root.querySelector('[data-news-empty]');
+      empty.hidden = !!root.querySelector('#novosti') || !!(offersSection && !offersSection.hidden);
+    }
+  }
+</script>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--s-5) clamp(1rem, 2vw, 2rem);
+  }
+  .post {
+    display: grid;
+    gap: var(--s-2);
+    align-content: start;
+  }
+  .post :global(.post__img) {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-l);
+  }
+  .post__body {
+    display: grid;
+    gap: var(--s-1);
+    justify-items: start;
+  }
+  .post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+    font-size: var(--step--1);
+    color: var(--c-text-muted);
+  }
+  .post__title {
+    font-size: var(--step-2);
+  }
+  .post__title--l {
+    font-size: var(--step-3);
+  }
+  .post__summary {
+    color: var(--c-text-muted);
+  }
+  .post__note {
+    font-size: var(--step--1);
+    color: var(--c-text-muted);
+  }
+  .post__more summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 600;
+    color: var(--c-accent);
+    cursor: pointer;
+  }
+  .post__text {
+    margin-top: var(--s-1);
+  }
+  .post--featured {
+    margin-bottom: clamp(var(--s-5), 6vw, var(--s-6));
+    padding-bottom: clamp(var(--s-5), 6vw, var(--s-6));
+    border-bottom: 1px solid var(--c-line);
+  }
+  @media (min-width: 64em) {
+    .post--featured {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(1rem, 2vw, 2rem);
+      align-items: start;
+    }
+    .post--featured > :global(:first-child:not(.post__body)) {
+      grid-column: 1 / span 6;
+    }
+    .post--featured .post__body {
+      grid-column: 8 / span 5;
+    }
+    .post--featured.post--noimg .post__body {
+      grid-column: 1 / span 8;
+    }
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .badge--aktivno {
+    background: #e3f1e6;
+    color: #1e5631;
+  }
+  .badge--uskoro {
+    background: #fff4d6;
+    color: #6b4e00;
+  }
+  .badge--zavrseno {
+    background: var(--c-surface);
+    color: var(--c-text-muted);
+  }
+  .badge--featured {
+    background: var(--c-dark);
+    color: var(--c-on-dark);
+  }
+  .empty {
+    display: grid;
+    gap: var(--s-2);
+    justify-items: start;
+    max-width: 44rem;
+    padding: clamp(var(--s-3), 3vw, var(--s-5));
+    border-radius: var(--radius-l);
+    background: var(--c-surface);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .empty-wrap {
+    padding-block: clamp(var(--s-5), 6vw, var(--s-7));
+  }
+  .empty-wrap[hidden] {
+    display: none;
+  }
+</style>

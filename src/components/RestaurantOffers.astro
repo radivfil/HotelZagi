@@ -9,15 +9,17 @@
 import Picture from './Picture.astro';
 import Button from './Button.astro';
 import FeatureList from './FeatureList.astro';
+import PhotoStrip from './PhotoStrip.astro';
 import { useTranslations, type UiKey } from '@/i18n';
 import { offerPhase, sortOffers, todayIso, formatDate, type Offer } from '@/lib/offers';
 import { telHref } from '@/lib/content';
+import { imageInfo } from '@/lib/images';
 
 interface Props {
   locale: string;
   offers: Offer[];
   meta: { eyebrow?: string; heading: string; lead?: string; soonHeading: string; emptyText: string };
-  phones: { main: string; mobile: string };
+  phones: { main: string; restaurant: string };
   inquiryHref: string;
 }
 const { locale, offers, meta, phones, inquiryHref } = Astro.props;
@@ -35,6 +37,11 @@ const validity = (o: Offer) =>
     .filter(Boolean)
     .join(' ');
 const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boolean).join(', ');
+/** Fotografije se režu na 4/3, a uspravne slike (plakati s tekstom) prikazuju se cijele. */
+const cardRatio = (src: string) => {
+  const info = imageInfo(src);
+  return info && info.height > info.width ? `${info.width}/${info.height}` : '4/3';
+};
 ---
 
 <div class="offers" data-offers>
@@ -75,7 +82,7 @@ const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boole
             )}
             {o.prices.length > 0 && (
               <>
-                <h4 class="feature__prices-title">{t('offers.prices')}</h4>
+                <h4 class="feature__prices-title">{t(o.type === 'svedski-stol' ? 'restaurant.buffetPrices' : 'offers.prices')}</h4>
                 <dl class="prices">
                   {o.prices.map((p) => (
                     <div>
@@ -91,6 +98,11 @@ const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boole
               <Button href={telHref(phones.main)} variant="ghost" iconStart="phone">{phones.main}</Button>
             </div>
           </div>
+          {o.gallery.length > 0 && (
+            <div class="feature__gallery">
+              <PhotoStrip locale={locale} images={o.gallery} columns={3} />
+            </div>
+          )}
         </article>
       ))
     }
@@ -101,7 +113,7 @@ const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boole
       {
         regular.map((o) => (
           <article class="offer" id={o.id} data-offer data-status={o.status} data-from={o.validFrom} data-to={o.validTo}>
-            {o.image && <Picture src={o.image.src} alt={o.image.alt} ratio="4/3" sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" imgClass="offer__img" />}
+            {o.image && <Picture src={o.image.src} alt={o.image.alt} ratio={cardRatio(o.image.src)} sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" imgClass="offer__img" />}
             <div class="offer__body">
               <p class="eyebrow">
                 {typeLabel(o)}
@@ -145,7 +157,7 @@ const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boole
           <div class="cards" data-offers-soon>
             {soon.map((o) => (
               <article class="offer offer--soon" id={o.id} data-offer data-status={o.status} data-from={o.validFrom} data-to={o.validTo}>
-                {o.image && <Picture src={o.image.src} alt={o.image.alt} ratio="4/3" sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" imgClass="offer__img" />}
+                {o.image && <Picture src={o.image.src} alt={o.image.alt} ratio={cardRatio(o.image.src)} sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" imgClass="offer__img" />}
                 <div class="offer__body">
                   <p class="eyebrow">
                     {typeLabel(o)}
@@ -249,6 +261,9 @@ const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boole
   .feature__meta dt {
     color: var(--c-on-dark-muted);
   }
+  .feature__gallery {
+    padding: 0 var(--gutter) clamp(var(--s-4), 4vw, var(--s-6));
+  }
   .feature__title {
     font-size: var(--step-3);
   }
@@ -293,6 +308,10 @@ const schedule = (o: Offer) => [o.schedule?.days, o.schedule?.time].filter(Boole
   @media (min-width: 64em) {
     .feature {
       grid-template-columns: 1fr 1fr;
+    }
+    .feature__gallery {
+      grid-column: 1 / -1;
+      padding-top: clamp(var(--s-4), 4vw, var(--s-6));
     }
     .feature__body {
       padding-inline: clamp(var(--s-5), 6vw, var(--s-7));

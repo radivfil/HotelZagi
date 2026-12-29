@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
+import GuestInfo from '@/components/GuestInfo.astro';
 import Section from '@/components/Section.astro';
 import Picture from '@/components/Picture.astro';
 import TextImage from '@/components/TextImage.astro';
@@ -8,6 +9,8 @@ import PdfDownload from '@/components/PdfDownload.astro';
 import InquiryForm from '@/components/InquiryForm.astro';
 import Button from '@/components/Button.astro';
 import Icon from '@/components/Icon.astro';
+import PhotoStrip from '@/components/PhotoStrip.astro';
+import Lightbox from '@/components/Lightbox.astro';
 import RestaurantOffers from '@/components/RestaurantOffers.astro';
 import { useTranslations } from '@/i18n';
 import { pathFor } from '@/i18n/routes';
@@ -29,6 +32,12 @@ const crumbs = [
 const [leadDish, ...dishes] = r.dishes.items;
 const offers = (await getLocalizedList('restaurantOffers', locale)).entries.map((e) => e.data);
 const today = todayIso();
+// Potvrđeno u brief/chatbot.xlsx (q022): domaća zagorska i internacionalna jela
+const CUISINE: Record<string, string[]> = {
+  hr: ['Zagorska kuhinja', 'Međunarodna kuhinja'],
+  en: ['Zagorje cuisine', 'International cuisine'],
+  pl: ['Kuchnia Zagorja', 'Kuchnia międzynarodowa'],
+};
 const jsonLd = [
   restaurantSchema(g, locale, {
     name: `Restoran ${g.hotelName}`,
@@ -36,7 +45,7 @@ const jsonLd = [
     image: r.hero.image?.src ?? '/uploads/restaurant/restoran-svecano-postavljen-stol.jpg',
     // Samo stvarne (ne probne) aktivne ponude s poznatom cijenom
     offers: offers.filter((o) => !o.example && offerPhase(o, today) === 'active'),
-    cuisine: locale === 'hr' ? ['Zagorska kuhinja', 'Hrvatska kuhinja', 'Međunarodna kuhinja'] : ['Zagorje cuisine', 'Croatian cuisine', 'International cuisine'],
+    cuisine: CUISINE[locale] ?? CUISINE.en,
   }),
 ];
 ---
@@ -61,7 +70,16 @@ const jsonLd = [
         }
       </dl>
     </TextImage>
+    {
+      r.story.gallery && (
+        <div class="photos">
+          <PhotoStrip locale={locale} images={r.story.gallery} columns={2} />
+        </div>
+      )
+    }
   </Section>
+
+  <GuestInfo locale={locale} items={['restaurant']} />
 
   <Section id="jela" tone="surface" heading={r.dishes.heading} lead={r.dishes.lead}>
     <div class="dishes">
@@ -111,6 +129,14 @@ const jsonLd = [
     >
       <Button href="#upit" variant="link" icon="arrowRight">{t('restaurant.inquiry')}</Button>
     </TextImage>
+    {
+      r.catering.gallery && (
+        <div class="photos" id="grupe">
+          {r.catering.galleryHeading && <h3>{r.catering.galleryHeading}</h3>}
+          <PhotoStrip locale={locale} images={r.catering.gallery} columns={4} />
+        </div>
+      )
+    }
   </Section>
 
   <Section tone="surface" tight>
@@ -140,8 +166,9 @@ const jsonLd = [
       <Icon name="phone" size={18} />
       <a href={telHref(g.phones.main)}>{g.phones.main}</a> · <a href={`mailto:${g.emails.info}`}>{g.emails.info}</a>
     </p>
-    <InquiryForm locale={locale} kind="restaurant" email={g.emails.info} />
+    <InquiryForm locale={locale} kind="restaurant" email={g.emails.reception} />
   </Section>
+  <Lightbox locale={locale} />
 </BaseLayout>
 
 <style>
@@ -173,6 +200,11 @@ const jsonLd = [
     font-size: var(--step--1);
     color: var(--c-text-muted);
   }
+  .photos {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: clamp(var(--s-4), 4vw, var(--s-6));
+  }
   .dishes {
     display: grid;
     gap: var(--s-4);
@@ -202,9 +234,17 @@ const jsonLd = [
   }
   @media (min-width: 40em) {
     .dishes__side .dish {
-      grid-template-columns: 9rem 1fr;
+      grid-template-columns: 9rem minmax(0, 1fr);
       align-items: center;
       gap: var(--s-3);
+      overflow-wrap: break-word;
+    }
+  }
+  /* Uski stupac uz glavno jelo: manja slika, da duži nazivi (EN, PL) stanu */
+  @media (min-width: 64em) and (max-width: 74.99em) {
+    .dishes__side .dish {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: var(--s-2);
     }
   }
   @media (min-width: 64em) {

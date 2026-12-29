@@ -41,7 +41,7 @@
       },
       "eyebrow": "À la carte restaurant",
       "title": "The flavours of Zagorje",
-      "subtitle": "Štrukli, turkey with mlinci and wines from our own OPG Čmarec winery – for every day and every celebration.",
+      "subtitle": "Štrukli, turkey with mlinci and wines from our own “Vina Čmarec” winery – for every day and every celebration.",
       "cta": {
         "label": "Visit the restaurant",
         "href": "restaurant"
@@ -117,6 +117,49 @@
       }
     }
   ],
+  "guestReviews": [
+    {
+      "author": "Žaklina Kvesić",
+      "rating": 5,
+      "context": "Holiday · Family",
+      "text": "Friendly staff, the room clean and tidy, the bed and bedding comfortable – they really pay attention to detail. The food is very tasty and generous, and the waiters patient and attentive. Breakfast was fantastic, rich and with an exceptionally wide choice of fresh and tasty dishes to suit every taste. Special praise goes to all the staff at reception and in the restaurant – they are incredibly professional, smiling and always ready to help. The hotel’s location is excellent, with secure and convenient parking, which made our stay much easier. I think they deserve one more star. For that money you get truly excellent accommodation and free parking. I warmly recommend it, because the hotel and the staff deserve every praise."
+    },
+    {
+      "author": "Damir Zuanović",
+      "rating": 5,
+      "context": "Holiday · Family",
+      "text": "We have been coming to Hotel Zagi for years, and it is wonderful to see the owners’ effort in developing the hotel. In a few years they have gone from a roadside place to stay the night to probably the best hotel in the region. So much refurbishment and renovation of the rooms, and a wellness area you have to experience. Simply amazing. The only thing that hasn’t changed all these years is the food. Excellent every time. Whether it’s the Sunday buffet or à la carte, excellent every time. They have a great house beer made by a local brewery, and the wines from the Čmarec winery speak for themselves. Today they get 5 from me, because unfortunately I can’t give more."
+    },
+    {
+      "author": "Ivan Boroša",
+      "rating": 5,
+      "context": "Holiday · Couple",
+      "text": "Hotel Zagi and its staff are the soul of Croatian Zagorje. The quality of the hotel, the friendliness of the staff, food that is very tasty and generous, the wellness, the location, the cleanliness, affordably priced. Thank you for everything, my good people of Zagorje. Kind regards, Ana Mari and Ivan Boroša, Vukovar."
+    },
+    {
+      "author": "Luna Bella Prebanda",
+      "rating": 5,
+      "text": "First of all, praise to the staff for their friendliness and approachability, in a way that makes a guest truly feel like a guest. The rooms are very clean, the food is tasty and has a homely Zagorje touch, and there is the option of using the wellness. Just keep it up!"
+    },
+    {
+      "author": "DeNi",
+      "rating": 5,
+      "context": "Holiday · Couple",
+      "text": "Friendly and helpful staff, the rooms and the hotel clean and tidy! The wellness is excellent, quiet, clean and large, with lots of facilities. Dinner and breakfast excellent, tasty, and the portions are quite large. The location is great, quiet. Definitely deserves every praise and we will certainly be back!"
+    },
+    {
+      "author": "Lea Stjepanović",
+      "rating": 5,
+      "context": "Holiday · Family",
+      "text": "Friendly staff, tidy rooms, good food, close to the thermal spa, ideal for a family holiday."
+    },
+    {
+      "author": "Davor Đurček",
+      "rating": 5,
+      "context": "Holiday · Family",
+      "text": "Friendly and accommodating staff, clean and tidy rooms, food at affordable prices, bikers welcome, recommended."
+    }
+  ],
   "intro": {
     "eyebrow": "Since 1986",
     "heading": "A place people come back to",
@@ -125,8 +168,8 @@
       "Among the gentle hills of Zagorje, in Oroslavje, just some thirty kilometres from Zagreb, we have been welcoming families, travellers and business guests since 1986."
     ],
     "image": {
-      "src": "/uploads/hotel/restoran-zagi-ulaz-bike-friendly.jpg",
-      "alt": "Entrance to the Zagi restaurant with a covered terrace and parked bicycles"
+      "src": "/uploads/hotel/restoran-zagi-1986.jpg",
+      "alt": "Black-and-white photo of Restaurant Zagi in 1986: a single-storey building with a tiled roof, a round “Restaurant Zagi” sign, a vine-covered pergola and potted plants along the front"
     }
   },
   "sections": [],

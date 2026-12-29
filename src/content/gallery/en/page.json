@@ -102,7 +102,7 @@
     },
     {
       "src": "/uploads/rooms/soba-cetverokrevetna.jpg",
-      "alt": "Family quadruple room",
+      "alt": "Family room",
       "category": "rooms",
       "wide": false
     },
@@ -174,7 +174,7 @@
     },
     {
       "src": "/uploads/wellness/wellness-bio-sauna.jpg",
-      "alt": "Bio sauna",
+      "alt": "Bio sauna with wooden benches",
       "category": "wellness",
       "wide": false
     },
@@ -217,6 +217,66 @@
     {
       "src": "/uploads/restaurant/restoran-stol-detalj.jpg",
       "alt": "Detail of a festive table",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-stol-zeleni-zid.jpg",
+      "alt": "Festively laid table by the green wall",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-1.jpg",
+      "alt": "Restaurant hall set for a group",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-2.jpg",
+      "alt": "Long table for larger parties",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-3.jpg",
+      "alt": "Long table laid for a group visit",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-4.jpg",
+      "alt": "Festive table with flowers for groups and celebrations",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-grupe-dugi-stol-5.jpg",
+      "alt": "Table laid and ready for guests",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-topla-jela.jpg",
+      "alt": "Hot dishes on the buffet",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-prilozi.jpg",
+      "alt": "Hot dishes, sides and fresh vegetables on the buffet",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-naresci.jpg",
+      "alt": "Buffet with cold cuts and home-style dishes",
+      "category": "restaurant",
+      "wide": false
+    },
+    {
+      "src": "/uploads/restaurant/restoran-svedski-stol-slastice.jpg",
+      "alt": "Cakes, pastries and strudels on the buffet",
       "category": "restaurant",
       "wide": false
     }

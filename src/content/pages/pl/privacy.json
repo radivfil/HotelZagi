@@ -1,0 +1,92 @@
+{
+  "seo": {
+    "title": "Polityka prywatności | Hotel Zagi",
+    "description": "Jak ZAGI GRUPA d.o.o. przetwarza dane osobowe użytkowników strony i gości Hotelu Zagi: zapytania, rezerwacje, prawa osób i kontakt w sprawie ochrony danych.",
+    "noindex": false
+  },
+  "hero": {
+    "eyebrow": "Informacje prawne",
+    "title": "Polityka prywatności"
+  },
+  "updated": "2026-12-10",
+  "draft": true,
+  "sections": [
+    {
+      "id": "administrator",
+      "heading": "Administrator danych",
+      "paragraphs": [
+        "Administratorem danych osobowych jest ZAGI GRUPA d.o.o., Milana Prpića 46, 49243 Oroslavje, Chorwacja, OIB (chorwacki numer identyfikacyjny) 90507583878. We wszystkich sprawach dotyczących ochrony danych napisz na adres info@zagi.hr lub zadzwoń pod numer +385 49 284 666."
+      ]
+    },
+    {
+      "id": "dane",
+      "heading": "Jakie dane przetwarzamy",
+      "paragraphs": [
+        "Gdy wysyłasz do nas zapytanie za pomocą formularza, e-maila lub telefonicznie, przetwarzamy dane, które sam(a) nam podajesz: imię i nazwisko, adres e-mail, numer telefonu, preferowane daty, liczbę osób i treść wiadomości. Dane wykorzystujemy wyłącznie po to, aby odpowiedzieć na Twoje zapytanie i przygotować ofertę.",
+        "Podstawą prawną jest podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b) ogólnego rozporządzenia o ochronie danych – RODO) oraz Twoja zgoda (art. 6 ust. 1 lit. a)). TODO: prawnik musi potwierdzić podstawę prawną."
+      ]
+    },
+    {
+      "id": "formularz",
+      "heading": "Formularz zapytania",
+      "paragraphs": [
+        "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. W wersji demonstracyjnej formularz niczego nie wysyła ze strony: po sprawdzeniu pól otwiera wiadomość w Twoim programie pocztowym, a zapytanie wysyłasz samodzielnie na adres recepcija@zagi.hr.",
+        "Wiadomości wysłane przez formularz zapytań trafiają na adres recepcija@zagi.hr. Recepcja hotelu odbiera i przetwarza zapytania."
+      ],
+      "paragraphsConnected": [
+        "Formularze na tej stronie służą wyłącznie do zapytań o noclegi, restaurację, wellness i salę konferencyjną. Gdy wyślesz zapytanie przez formularz, wpisane dane są przesyłane e-mailem na adres recepcija@zagi.hr.",
+        "Do dostarczania tych wiadomości korzystamy z usługi Resend (Resend, Inc.) jako podmiotu przetwarzającego. Dane są przetwarzane w regionie UE (Irlandia)."
+      ]
+    },
+    {
+      "id": "rezerwacje",
+      "heading": "Rezerwacje online",
+      "paragraphs": [
+        "Formularz rezerwacji pokoi jest wbudowany w stronę rezerwacji w naszym serwisie. Otrzymuje on język, wybrane daty, liczbę gości oraz informację, że przechodzisz z naszej strony; dane do rezerwacji wpisujesz w tym formularzu. Dane dotyczące pobytu są również przetwarzane w celu wypełnienia obowiązków prawnych (meldunek gości, rachunki).",
+        "Dostawcą systemu rezerwacji jest WebBookingPro (Alpha Software, Ltd.). TODO: hotel musi potwierdzić umowę powierzenia przetwarzania danych z dostawcą systemu rezerwacji."
+      ]
+    },
+    {
+      "id": "hosting",
+      "heading": "Hosting strony",
+      "paragraphs": [
+        "Podczas otwierania strony serwer otrzymuje dane techniczne potrzebne do jej wyświetlenia, na przykład adres IP. Wersja demonstracyjna znajduje się w usłudze GitHub Pages.",
+        "TODO: przed publikacją podać dostawcę hostingu pod docelowym adresem i okres przechowywania logów serwera."
+      ]
+    },
+    {
+      "id": "przechowywanie",
+      "heading": "Jak długo przechowujemy dane",
+      "paragraphs": [
+        "Dane z zapytań przechowujemy tak długo, jak jest to potrzebne do udzielenia odpowiedzi i ewentualnej rezerwacji, chyba że przepisy prawa przewidują dłuższy okres.",
+        "TODO: potwierdzić z hotelem maksymalny okres przechowywania zapytań."
+      ]
+    },
+    {
+      "id": "prawa",
+      "heading": "Twoje prawa",
+      "paragraphs": [
+        "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wniesienia sprzeciwu, a także prawo do wycofania zgody w dowolnym momencie. Jeśli uważasz, że Twoje prawa zostały naruszone, możesz złożyć skargę do chorwackiej Agencji Ochrony Danych Osobowych (AZOP), www.azop.hr."
+      ]
+    },
+    {
+      "id": "pliki-cookie",
+      "heading": "Pliki cookie",
+      "paragraphs": [
+        "Ta strona nie zapisuje plików cookie ani nie korzysta z analityki i reklamy. Szczegóły znajdziesz na stronie o plikach cookie."
+      ]
+    },
+    {
+      "id": "chatbot",
+      "heading": "Wirtualny asystent (chatbot)",
+      "paragraphs": [
+        "Wirtualny asystent udziela automatycznych odpowiedzi z przygotowanej przez hotel bazy pytań i odpowiedzi. Działa na jeden z dwóch sposobów: wyłącznie w Twojej przeglądarce albo z użyciem modelu sztucznej inteligencji (tryb AI, opisany niżej).",
+        "Gdy asystent działa wyłącznie w przeglądarce, odpowiedź jest wyszukiwana w Twojej przeglądarce. Wpisanych pytań wtedy nie wysyłamy ani nie zapisujemy. W żadnym trybie asystent nie używa plików cookie, a rozmowa znika po opuszczeniu lub odświeżeniu strony.",
+        "Tryb AI: wiadomości są przetwarzane przez Anthropic API firmy Anthropic PBC z USA. Wysyłany jest tekst rozmowy z otwartego okna (Twoje pytania i wcześniejsze odpowiedzi asystenta, najwyżej 40 wiadomości), język strony oraz instrukcje dla asystenta z publicznymi informacjami o hotelu. Wiadomości trafiają najpierw na serwer hotelu (Cloudflare Worker), a stamtąd do Anthropic; nie przekazujemy Anthropic Twojego adresu IP, imienia ani innych danych o Tobie.",
+        "Serwer hotelu nie zapisuje ani nie rejestruje rozmowy. Na potrzeby dziennego limitu liczby pytań przechowuje najwyżej przez jeden dzień wyłącznie jednokierunkowy skrót (hash) adresu IP, nigdy sam adres. Zgodnie ze swoimi zasadami Anthropic co do zasady usuwa dane wejściowe i wyjściowe API w ciągu 30 dni, a wiadomości oznaczone przez jego systemy bezpieczeństwa jako naruszające zasady korzystania może przechowywać do 2 lat.",
+        "Prosimy nie podawać na czacie danych osobowych (imienia i nazwiska, numeru telefonu, adresu e-mail, informacji o zdrowiu, numerów dokumentów ani kart). W sprawie rezerwacji i spraw osobistych prosimy kontaktować się bezpośrednio z recepcją.",
+        "TODO: przegląd prawny – podstawa prawna, przekazywanie danych do USA, umowa powierzenia przetwarzania danych z Anthropic i okresy przechowywania."
+      ]
+    }
+  ]
+}

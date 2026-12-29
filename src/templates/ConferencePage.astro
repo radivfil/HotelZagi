@@ -27,9 +27,7 @@ const crumbs = [
 const jsonLd = [
   eventVenueSchema(g, locale, {
     name: `${t('nav.conference')} – ${g.hotelName}`,
-    description: c.seo.description,
     image: c.hero.image?.src ?? '/uploads/conference/kongresna-dvorana-kino-raspored.jpg',
-    capacity: g.facts.conferenceCapacity,
   }),
 ];
 ---
@@ -106,7 +104,7 @@ const jsonLd = [
       <Icon name="phone" size={18} />
       <a href={telHref(g.phones.main)}>{g.phones.main}</a> · <a href={`mailto:${g.emails.info}`}>{g.emails.info}</a>
     </p>
-    <InquiryForm locale={locale} kind="conference" email={g.emails.info} />
+    <InquiryForm locale={locale} kind="conference" email={g.emails.reception} />
   </Section>
 </BaseLayout>
 
