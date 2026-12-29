@@ -16,8 +16,8 @@ await requireServer();
 const OLD_BOOKING_URL = process.env.PUBLIC_WEBBOOKING_URL || 'https://www.zagi.hr/booknow.php';
 const WBP_HOST = 'booking.webbookingpro.com';
 const HOTEL_ID = process.env.PUBLIC_WBP_HOTEL_ID || '33419';
-// Jezik koji WebBooking prima; pl ide na en dok hotel ne potvrdi podršku (BOOKING.languages)
-const LANGS = { hr: 'hr', en: 'en', pl: 'en' };
+// Jezik koji WebBooking prima (BOOKING.languages)
+const LANGS = { hr: 'hr', en: 'en', pl: 'pl' };
 const ROOMS = { hr: 'smjestaj', en: 'accommodation', pl: 'noclegi' };
 const BOOKING_PAGE = { hr: 'rezervacija', en: 'booking', pl: 'rezerwacja' };
 const VIEWPORTS = [

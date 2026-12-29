@@ -30,8 +30,8 @@ export const BOOKING = {
   url: env.PUBLIC_WEBBOOKING_URL || 'https://www.zagi.hr/booknow.php',
   /** Parametar jezika koji očekuje postojeća stranica */
   langParam: 'jez',
-  /** Jezici koji se šalju WebBookingu; ostali idu na en. TODO: potvrditi s hotelom podržava li poljski (pl) */
-  languages: ['hr', 'en'],
+  /** Jezici koji se šalju WebBookingu; ostali idu na en. Poljski (pl) potvrđen s WebBookingPro 29. 12. 2026. */
+  languages: ['hr', 'en', 'pl'],
   /** WBP_HOTEL_ID – hotelId u WebBookingPro (pročitan s booknow.php) */
   hotelId: env.PUBLIC_WBP_HOTEL_ID || '33419',
   /**
