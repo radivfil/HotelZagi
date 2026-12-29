@@ -1,6 +1,6 @@
 // Provjera pravnih stranica i tvrdnji u njima:
 //  - svaka stranica (i 404) u podnožju ima poveznice na impressum, privatnost i kolačiće na svom jeziku
-//  - impressum ima podatke iz brief/podaci-tvrtke.md, a ono što nedostaje vidljivo je označeno TODO
+//  - impressum ima podatke iz brief/podaci-tvrtke.md i Sudskog registra, bez oznaka TODO
 //  - pravne stranice nose oznaku predloška, dok se ne ukloni `draft` u sadržaju
 //  - web stvarno ne postavlja kolačiće, ništa ne sprema i ne poziva druge poslužitelje
 //  - obrasci: svrha i poveznica na privatnost, privola, zamka za spam, u demu ništa ne šalju s weba
@@ -62,10 +62,10 @@ const squash = (s) => s.replace(/\s+/g, ' ').toLowerCase();
 for (const lang of Object.keys(LEGAL)) {
   await page.goto(`${BASE}/${lang}/${LEGAL[lang][0]}/`);
   const text = squash(await page.locator('.company').innerText());
-  const expected = [field('Naziv'), field('OIB'), field('Telefon'), field('E-mail'), ...field('Adresa').replace('HR-', '').split(', ')];
+  const expected = ['ZAGI GRUPA d.o.o. za ugostiteljstvo', field('OIB'), field('Telefon'), field('E-mail'), ...field('Adresa').replace('HR-', '').split(', '), 'Trgovački sud u Zagrebu', '081403011', 'HRK 20.000,00', 'EUR 2.654,46', 'Petar Čmarec', 'Kristina Čmarec'];
   const rows = await page.locator('.company > div').count();
   const todo = await page.locator('.company__todo').count();
-  ok([...expected.filter((e) => !text.includes(squash(e))), ...(rows === 9 && todo === 4 ? [] : [`redaka ${rows}, TODO ${todo}`])], `${lang}: impressum ima podatke iz briefa, a sud, MBS, kapital i uprava označeni su TODO`);
+  ok([...expected.filter((e) => !text.includes(squash(e))), ...(rows === 9 && todo === 0 ? [] : [`redaka ${rows}, TODO ${todo}`])], `${lang}: impressum ima podatke iz briefa i Sudskog registra, bez oznaka TODO`);
   const wrong = [];
   for (const [i, key] of ['imprint', 'privacy', 'cookies'].entries()) {
     await page.goto(`${BASE}/${lang}/${LEGAL[lang][i]}/`);

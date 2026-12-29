@@ -1,6 +1,6 @@
 {
   "hotelName": "Hotel Zagi",
-  "legalName": "Zagi Grupa d.o.o.",
+  "legalName": "ZAGI GRUPA d.o.o. za ugostiteljstvo",
   "stars": 3,
   "foundedYear": 1986,
   "address": {
@@ -19,6 +19,20 @@
   },
   "emails": { "info": "info@zagi.hr", "reception": "recepcija@zagi.hr", "management": "uprava@zagi.hr" },
   "vatId": "HR90507583878",
+  "registry": {
+    "court": "Trgovački sud u Zagrebu",
+    "registerNumber": "081403011",
+    "seat": "Ulica Milana Prpića 46, 49243 Oroslavje",
+    "shareCapital": {
+      "hrk": "HRK 20.000,00",
+      "eur": "EUR 2.654,46",
+      "fixedRate": "7.53450"
+    },
+    "representatives": [
+      "Petar Čmarec",
+      "Kristina Čmarec"
+    ]
+  },
   "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20Zagi%2C%20Milana%20Prpi%C4%87a%2046%2C%2049243%20Oroslavje",
   "reviews": {
     "rating": 4.4,

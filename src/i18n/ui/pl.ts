@@ -201,6 +201,8 @@ const pl: UiDict = {
   'imprint.registerNumber': 'Numer w rejestrze (MBS)',
   'imprint.capital': 'Kapitał zakładowy',
   'imprint.management': 'Zarząd / osoby upoważnione',
+  'imprint.capitalValue': '{hrk} / {eur}, podano informacyjnie według stałego kursu wymiany {fixedRate}',
+  'imprint.representativeValue': '{name}, dyrektor (reprezentuje spółkę samodzielnie i indywidualnie)',
 
   '404.title': 'Nie znaleziono strony',
   '404.text': 'Strona, której szukasz, nie istnieje lub została przeniesiona. Przejdź do strony głównej lub skontaktuj się z nami.',

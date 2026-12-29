@@ -278,6 +278,13 @@ const global = defineCollection({
     phones: z.object({ main: z.string().describe('Hotel (centrala)'), restaurant: z.string().describe('Restoran'), reception: z.string().describe('Recepcija') }),
     emails: z.object({ info: z.email(), reception: z.email(), management: z.email().describe('Uprava') }),
     vatId: z.string().optional(),
+    registry: z.object({
+      court: z.string(),
+      registerNumber: z.string(),
+      seat: z.string(),
+      shareCapital: z.object({ hrk: z.string(), eur: z.string(), fixedRate: z.string() }),
+      representatives: z.array(z.string()),
+    }).optional(),
     mapUrl: z.url(),
     reviews: z.object({ rating: z.number(), count: z.number().int(), url: z.url(), source: z.string() }),
     social: z.object({ facebook: z.url().optional(), instagram: z.url().optional() }),

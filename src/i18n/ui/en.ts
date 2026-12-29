@@ -201,6 +201,8 @@ const en: UiDict = {
   'imprint.registerNumber': 'Registration number (MBS)',
   'imprint.capital': 'Share capital',
   'imprint.management': 'Management / authorised representatives',
+  'imprint.capitalValue': '{hrk} / {eur}, shown for information at the fixed conversion rate of {fixedRate}',
+  'imprint.representativeValue': '{name}, Director (authorised to represent the company independently and individually)',
 
   '404.title': 'Page not found',
   '404.text': 'The page you are looking for does not exist or has moved. Try the home page or get in touch.',

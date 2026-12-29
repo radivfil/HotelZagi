@@ -218,6 +218,8 @@ const hr = {
   'imprint.registerNumber': 'Matični broj subjekta (MBS)',
   'imprint.capital': 'Temeljni kapital',
   'imprint.management': 'Uprava / ovlaštene osobe',
+  'imprint.capitalValue': '{hrk} / {eur} (iznos u eurima prikazan je informativno, po fiksnom tečaju konverzije {fixedRate})',
+  'imprint.representativeValue': '{name}, direktor (zastupa samostalno i pojedinačno)',
 
   // 404
   '404.title': 'Stranica nije pronađena',

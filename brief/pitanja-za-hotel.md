@@ -166,7 +166,8 @@ Stranice Impressum, Privatnost i Kolačići zasad su predlošci i na njima to vi
 
 **F1. Podaci za impressum**
 Trebamo: registarski sud i MBS, temeljni kapital, upravu (osobe ovlaštene za zastupanje) i službeni oblik naziva tvrtke („ZAGI GRUPA d.o.o.” u potpisu maila, „Zagi Grupa d.o.o.” na stranici).
-Gdje se koristi: stranica Impressum; sada na tim mjestima piše „TODO: potvrditi s hotelom”.
+Gdje se koristi: stranica Impressum.
+Riješeno 29. 12. 2026.: impressum na HR, EN i PL popunjen je prema Sudskom registru (https://sudreg.pravosudje.hr/ords/r/esudreg/public/28?p28_sbt_mbs=081403011). Pun naziv je „ZAGI GRUPA d.o.o. za ugostiteljstvo”, a skraćeni „ZAGI GRUPA d.o.o.”. Sudski registar još iskazuje temeljni kapital od 20.000,00 HRK, a 2.654,46 EUR prikazuje samo informativno. Ne navodi je li kapital uplaćen u cijelosti, pa to na stranici nije navedeno.
 
 **F2. Podaci za stranicu Privatnost**
 Trebamo:

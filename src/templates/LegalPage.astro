@@ -27,17 +27,18 @@ const updated = page.updated
   ? new Intl.DateTimeFormat(getLocale(locale).intl, { dateStyle: 'long' }).format(new Date(page.updated))
   : undefined;
 
-// Podaci iz brief/podaci-tvrtke.md (settings/global.json); bez vrijednosti se vidi TODO
+// Podaci iz brief/podaci-tvrtke.md i Sudskog registra (settings/global.json); bez vrijednosti se vidi TODO
+const registry = g.registry;
 const company: { label: string; value?: string; href?: string }[] = [
   { label: t('imprint.name'), value: g.legalName },
-  { label: t('imprint.seat'), value: `${g.address.street}, ${g.address.postalCode} ${g.address.city}, ${t('imprint.country')}` },
+  { label: t('imprint.seat'), value: (registry?.seat ?? [g.address.street, g.address.postalCode + ' ' + g.address.city].join(', ')) + ', ' + t('imprint.country') },
   { label: t('imprint.oib'), value: g.vatId?.replace(/^HR/, '') },
   { label: t('form.phone'), value: g.phones.main, href: telHref(g.phones.main) },
   { label: t('form.email'), value: g.emails.info, href: `mailto:${g.emails.info}` },
-  { label: t('imprint.court') },
-  { label: t('imprint.registerNumber') },
-  { label: t('imprint.capital') },
-  { label: t('imprint.management') },
+  { label: t('imprint.court'), value: registry?.court },
+  { label: t('imprint.registerNumber'), value: registry?.registerNumber },
+  { label: t('imprint.capital'), value: registry ? t('imprint.capitalValue', registry.shareCapital) : undefined },
+  { label: t('imprint.management'), value: registry?.representatives.map((name) => t('imprint.representativeValue', { name })).join('; ') },
 ];
 ---
 
