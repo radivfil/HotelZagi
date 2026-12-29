@@ -1,0 +1,86 @@
+---
+/** Potvrdio vlasnik hotela preko Filipa Radivojevića, 29. 12. 2026. */
+import Section from '@/components/Section.astro';
+import { typo } from '@/lib/typography';
+
+type Key = 'reception' | 'restaurant' | 'stay' | 'payment' | 'access';
+interface Props {
+  locale: string;
+  items?: Key[];
+  footer?: boolean;
+}
+const { locale, items = ['reception', 'restaurant', 'stay', 'payment', 'access'], footer = false } = Astro.props;
+
+const texts = {
+  hr: {
+    heading: 'Korisne informacije za vaš boravak',
+    reception: ['Recepcija', 'Recepcija radi 24 sata dnevno, svaki dan.'],
+    restaurant: ['Restoran', 'Restoran radi svaki dan od 7:00 do 22:00, a petkom i subotom od 7:00 do 23:00.'],
+    stay: ['Prijava i odjava', 'Prijava (check-in) je od 14:00, a odjava (check-out) do 10:00.'],
+    payment: ['Plaćanje', 'Primamo sve platne kartice.'],
+    access: ['Pristupačnost', 'Hotel nema dizalo. Ako trebate informacije o pristupačnosti, slobodno se obratite recepciji; rado će vam pomoći.'],
+  },
+  en: {
+    heading: 'Useful information for your stay',
+    reception: ['Reception', 'Reception is open 24 hours a day, every day.'],
+    restaurant: ['Restaurant', 'The restaurant is open every day from 7:00 to 22:00, and on Friday and Saturday from 7:00 to 23:00.'],
+    stay: ['Check-in and check-out', 'Check-in is from 14:00 and check-out is by 10:00.'],
+    payment: ['Payment', 'We accept all payment cards.'],
+    access: ['Accessibility', 'The hotel does not have a lift. If you have any questions about accessibility, please contact reception for assistance.'],
+  },
+  pl: {
+    heading: 'Przydatne informacje o pobycie',
+    reception: ['Recepcja', 'Recepcja jest czynna 24 godziny na dobę, każdego dnia.'],
+    restaurant: ['Restauracja', 'Restauracja jest czynna codziennie od 7:00 do 22:00, a w piątki i soboty od 7:00 do 23:00.'],
+    stay: ['Zameldowanie i wymeldowanie', 'Zameldowanie (check-in) od 14:00, wymeldowanie (check-out) do 10:00.'],
+    payment: ['Płatność', 'Akceptujemy wszystkie karty płatnicze.'],
+    access: ['Dostępność', 'Hotel nie ma windy. W sprawie dostępności prosimy o kontakt z recepcją, która chętnie udzieli informacji.'],
+  },
+};
+const d = texts[locale as keyof typeof texts] ?? texts[locale === 'hr' ? 'hr' : 'en'];
+const tr = (s: string) => typo(s, locale);
+const heading = items.length === 1 && items[0] === 'restaurant'
+  ? tr(locale === 'hr' ? 'Radno vrijeme restorana' : locale === 'pl' ? 'Godziny otwarcia restauracji' : 'Restaurant opening hours')
+  : tr(d.heading);
+---
+
+{
+  footer ? (
+    <div class="guest-info-footer" data-guest-info="footer">
+      {items.map((key) => <p>{tr(d[key][1])}</p>)}
+    </div>
+  ) : (
+    <Section id="informacije-za-goste" tight heading={heading}>
+      <dl class="guest-info" data-guest-info="page">
+        {items.map((key) => (
+          <div>
+            <dt>{tr(d[key][0])}</dt>
+            <dd>{tr(d[key][1])}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )
+}
+
+<style>
+  .guest-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--s-4);
+    margin: 0;
+  }
+  .guest-info dt {
+    font-weight: 600;
+    margin-bottom: var(--s-1);
+  }
+  .guest-info dd,
+  .guest-info-footer p {
+    margin: 0;
+  }
+  .guest-info-footer {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-3);
+  }
+</style>

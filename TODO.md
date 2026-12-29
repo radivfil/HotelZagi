@@ -21,16 +21,17 @@ Pravilo: kad se izvori razilaze, korištena je brošura.
 - [ ] **Google ocjena 4,4 / 1.800+ recenzija** – iz briefa, nije provjereno u izvorima. Dostaviti **Place ID** za izravnu poveznicu na recenzije (sada je poveznica na pretragu Google karata).
 - [ ] **EV punionica, najam bicikala, kućni ljubimci uz doplatu** – samo u briefu; na zagi.hr ni u brošurama nema potvrde (bike friendly je potvrđen: „Bike Professional”, partner za aktivni odmor). Iznos doplate za ljubimce, uvjeti, broj punjača i snaga.
 - [x] **Cijene soba „od”** uklonjene su s weba (Z3c), zajedno s poljem `priceFrom`. Cijene se vide samo u rezervaciji na WebBookingu.
-- [ ] **Nedjeljni švedski stol** – cijene su uklonjene s weba (Z3b); **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
-- [ ] **Radno vrijeme restorana i recepcije** – nije nigdje navedeno; nije prikazano.
-- [ ] **Check-in / check-out**, doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.
+- [ ] **Nedjeljni švedski stol** – cijena 28 € po osobi potvrđena 29. 12. 2026. i prikazana; **vrijeme posluživanja** za sezonu 2026./27. nije navedeno (stari plakat: 12–15 h) – nije prikazano.
+- [x] **Radno vrijeme restorana i recepcije** – potvrdio vlasnik preko Filipa 29. 12. 2026.: restoran svaki dan 7:00–22:00, petkom i subotom 7:00–23:00; recepcija 0–24 svaki dan.
+- [x] **Check-in / check-out** – potvrđeno 29. 12. 2026.: prijava od 14:00, odjava do 10:00.
+- [ ] Doručak (vrijeme, buffet za sve goste?), parkiranje autobusa – potvrditi.
 - [ ] **Jednokrevetna soba i obiteljska soba za 7 osoba s balkonom** – postoje samo na naslovnici zagi.hr (cijena), bez opisa i fotografija; prikazane kao popis „Ostali tipovi soba”. Nema ih na popisu 7 tipova iz maila direktora (9. 11. 2026.): ostaju ili se brišu?
 - [x] **Specifikacije soba** (kreveti, broj gostiju, površina, oprema) prenesene s WebBookinga 13. 12. 2026. za svih 7 tipova; otvorena pitanja u PROGRESS.md.
 - [ ] **Wellness** – cijene termina i paketa, „Private SPA”, „Girls wanna relax”, uvjeti za vanjske goste, kapacitet, minimalna dob.
 - [ ] **Kongresna dvorana** – kapacitet po rasporedu (kino / U / učionica / sastanak), detaljna oprema (ozvučenje, mikrofoni, flipchart, klima), fotografije manje dvorane.
 - [ ] **Upute za dolazak** – „izlaz Zabok na A2” je zaključak na temelju karte iz brošure; potvrditi preporučeni izlaz.
 - [ ] **Zdravstvene tvrdnje** u wellness brošuri (infra sauna: respiratorni problemi, reuma …) – zadržane uz „Prema brošuri…”; preporuka pravnog pregleda ili ublažavanja.
-- [ ] **Pravni tekstovi** (Impressum, Privatnost, Kolačići) – predložak s vidljivim TODO oznakama (PROGRESS.md, Z8). Pregled vlasnika ili pravnika, zatim ukloniti `"draft": true`.
+- [ ] **Pravni tekstovi** (Privatnost, Kolačići; Impressum je odobren 29. 12. 2026. i oznaka je uklonjena) – predložak s vidljivim TODO oznakama (PROGRESS.md, Z8). Pregled vlasnika ili pravnika, zatim ukloniti `"draft": true`.
 - [ ] **Društvene mreže** – potvrditi da su /hotelzagi i @hotel_zagi aktivni profili (brošura) i ugasiti/preusmjeriti stari „Pansion ZAGI”.
 
 ## 2a. Ponude restorana (nova kolekcija)

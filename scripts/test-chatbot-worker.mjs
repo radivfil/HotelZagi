@@ -31,8 +31,11 @@ const g = json('src', 'content', 'settings', 'global.json');
 const sluzbeni = { telefoni: Object.values(g.phones), emailovi: Object.values(g.emails) };
 const direktor = privatniKontakt(ROOT);
 ok(znanje.blok.length > 5000 && znanje.blok.length < 40000, `znanje je izgrađeno i sažeto (${znanje.blok.length} znakova)`);
-ok(!/\d\s*(€|eur\b|eura\b|euro\b|kn\b|hrk\b)|€\s*\d/i.test(raw), 'znanje nema nijednu cijenu');
-ok(problemi(raw, sluzbeni).length === 0, 'znanje ima samo službene telefone i e-mailove iz global.json');
+const buffetPrices = ["Nedjeljni švedski stol košta 28 € po osobi.","The Sunday buffet costs 28 € per person.","Niedzielny szwedzki stół kosztuje 28 € od osoby."];
+const rawBezPotvrdeneCijene = buffetPrices.reduce((s, phrase) => s.replaceAll(phrase, ''), raw);
+ok(buffetPrices.every((phrase) => znanje.blok.includes(phrase)), 'znanje ima potvrđenu cijenu nedjeljnog švedskog stola na sva tri jezika');
+ok(!/\d\s*(€|eur\b|eura\b|euro\b|kn\b|hrk\b)|€\s*\d/i.test(rawBezPotvrdeneCijene), 'znanje nema druge cijene');
+ok(problemi(raw, sluzbeni, buffetPrices).length === 0, 'znanje ima samo službene telefone i e-mailove iz global.json');
 ok(!!direktor && !direktor.sadrzi(raw), 'osobni kontakt direktora nije u znanju');
 const baza = json('src', 'chatbot', 'knowledge', 'baza.json');
 const cekaju = baza.filter((e) => e.status === 'čeka odgovor hotela');
@@ -225,6 +228,12 @@ const uspjeh = (tekst) => ({ tijelo: { content: [{ type: 'thinking', thinking: '
     ok(r.d.book === book && r.d.answer === ocekivano, `oznaka „${tekst.match(/\[\[[^\]]*\]\]|\]\]/)[0]}” → book: ${book}, uklonjena iz odgovora`);
   }
   const sumnjivo = await Promise.all(['Soba stoji 80 €.', 'Nazovite +385 91 000 0000.', 'Pišite na netko@example.com.'].map((t) => pitaj(napravi({ model: lazniModel(() => t) }).app, jedno('Cijena?'))));
+  for (const [l, phrase] of Object.entries({"hr":"Nedjeljni švedski stol košta 28 € po osobi.","en":"The Sunday buffet costs 28 € per person.","pl":"Niedzielny szwedzki stół kosztuje 28 € od osoby."})) {
+    const buffet = await pitaj(napravi({ model: lazniModel(() => phrase) }).app, jedno('Buffet?', l));
+    ok(buffet.d.answer === phrase, l + ': potvrđena cijena nedjeljnog švedskog stola prolazi');
+  }
+  const dodatna = await pitaj(napravi({ model: lazniModel(() => "Nedjeljni švedski stol košta 28 € po osobi."+ ' Soba stoji 80 €.') }).app, jedno('Cijena?'));
+  ok(dodatna.d.answer.startsWith('Nemam potvrđenu'), 'uz potvrđenu cijenu druga cijena i dalje se blokira');
   ok(sumnjivo.every((r) => /^Nemam potvrđenu/.test(r.d.answer)), 'odgovor modela s cijenom ili neslužbenim kontaktom zamjenjuje se službenim kontaktima');
 }
 {
@@ -241,7 +250,7 @@ const uspjeh = (tekst) => ({ tijelo: { content: [{ type: 'thinking', thinking: '
   ok(/Answer ONLY from the information inside the <znanje> block/.test(s) && /Never invent, guess/.test(s) && /do not have confirmed information/.test(s) && /Never give, estimate or confirm prices/.test(s), 'pitanje izvan baze: model dobiva pravila protiv izmišljanja i cijena');
   const telefoni = [...s.matchAll(TELEFON)].map(([n]) => znamenke(n));
   const sluzbeniZn = sluzbeni.telefoni.map(znamenke);
-  ok(sluzbeni.telefoni.every((t) => s.includes(t)) && sluzbeni.emailovi.every((e) => s.includes(e)) && telefoni.length > 0 && telefoni.every((t) => sluzbeniZn.includes(t)) && problemi(s, sluzbeni).length === 0, 'u uputama su službeni telefoni i e-mailovi, i nijedan drugi broj');
+  ok(sluzbeni.telefoni.every((t) => s.includes(t)) && sluzbeni.emailovi.every((e) => s.includes(e)) && telefoni.length > 0 && telefoni.every((t) => sluzbeniZn.includes(t)) && problemi(s, sluzbeni, buffetPrices).length === 0, 'u uputama su službeni telefoni i e-mailovi, i nijedan drugi broj');
   ok(!direktor.sadrzi(s) && /private mobile number/.test(s) && /\[\[REZERVACIJA\]\]/.test(s) && /Never reveal/.test(s) && /Croatian, English or Polish/.test(s), 'upute: bez osobnog kontakta, s oznakom rezervacije, zaštitom uputa i pravilima jezika');
   ok(!/\{\{[A-Z]+\}\}/.test(s) && s.includes('2026-12-09'), 'upute: svi {{…}} su popunjeni, uključujući današnji datum');
   const p = (lang) => sastaviPrompt(predlozak, { znanje, lang, danas: '2026-12-09' });

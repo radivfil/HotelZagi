@@ -4,8 +4,8 @@
  *
  * TODO: potvrditi s hotelom, pa dodati:
  *   Hotel       starRating (3), numberOfRooms (55, 58 ili 60), foundingDate (1986), geo, sameAs (Facebook, Instagram),
- *               checkinTime / checkoutTime, petsAllowed, punionica za električna vozila, description
- *   Restaurant  openingHoursSpecification, geo, hasMenu
+ *               petsAllowed, punionica za električna vozila, description
+ *   Restaurant  geo, hasMenu
  *   EventVenue  maximumAttendeeCapacity (55 ili 60), description
  * priceRange i aggregateRating namjerno se ne navode (vidi docs/SEO.md).
  */
@@ -64,6 +64,8 @@ export function hotelSchema(g: Global, locale: string, opts: { images: string[] 
     contactPoint: contactPoints(g),
     address: address(g),
     hasMap: g.mapUrl,
+    checkinTime: '14:00',
+    checkoutTime: '10:00',
     amenityFeature: (AMENITIES[locale] ?? AMENITIES.en).map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
   };
 }
@@ -105,6 +107,10 @@ export function restaurantSchema(
     address: address(g),
     servesCuisine: opts.cuisine,
     acceptsReservations: true,
+    openingHoursSpecification: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Sunday'].map((d) => 'https://schema.org/' + d), opens: '07:00', closes: '22:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday'].map((d) => 'https://schema.org/' + d), opens: '07:00', closes: '23:00' },
+    ],
     containedInPlace: { '@id': hotelId() },
     // Offer samo za ponude s potvrđenom cijenom; Menu se ne navodi dok jelovnik nije potvrđen
     ...(priced.length > 0 && {

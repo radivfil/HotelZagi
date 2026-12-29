@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { validate } from '../src/chatbot/knowledge/validate.ts';
+import { validate, BUFFET_PRICES } from '../src/chatbot/knowledge/validate.ts';
 import { LANGS, SECTIONS, TRANSLATIONS, formatHours } from './fields.mjs';
 
 /** Greška koju korisnik može ispraviti; poruka se prikazuje u panelu. */
@@ -57,7 +57,7 @@ const PRICE = /\d\s*(€|eur\b|eura\b|kn\b)|€\s*\d/i;
 function parseText(field, raw) {
   if (typeof raw !== 'string' || raw.length > 20000) throw new UserError(`${field.label}: neispravan unos.`);
   const value = field.lines ? raw.split(/\r?\n/).map(clean).filter(Boolean) : clean(raw.replace(/\s*\r?\n\s*/g, field.multiline ? '\n' : ' '));
-  if (PRICE.test([value].flat().join('\n'))) throw new UserError(`${field.label}: cijene se ne objavljuju na stranici bez potvrde vlasnika.`);
+  if (PRICE.test(Object.values(BUFFET_PRICES).reduce((s, phrase) => s.replaceAll(phrase, ''), [value].flat().join('\n')))) throw new UserError(`${field.label}: cijene se ne objavljuju na stranici bez potvrde vlasnika.`);
   return value;
 }
 

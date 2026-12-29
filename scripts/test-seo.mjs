@@ -99,8 +99,8 @@ ok([...alts].flatMap(([src, e]) => (LANGS.some((l) => !e[l]) ? [`${src}: nema na
 // ---------------------------------------------------------------- JSON-LD
 // Potvrđeno u brief/podaci-tvrtke.md i brief/chatbot.xlsx („Potvrđeno”); popis TODO-a je u src/lib/schema.ts
 const ALLOWED = {
-  Hotel: ['name', 'legalName', 'taxID', 'url', 'logo', 'image', 'telephone', 'email', 'contactPoint', 'address', 'hasMap', 'amenityFeature'],
-  Restaurant: ['name', 'description', 'url', 'image', 'telephone', 'address', 'servesCuisine', 'acceptsReservations', 'containedInPlace'],
+  Hotel: ['name', 'legalName', 'taxID', 'url', 'logo', 'image', 'telephone', 'email', 'contactPoint', 'address', 'hasMap', 'amenityFeature', 'checkinTime', 'checkoutTime'],
+  Restaurant: ['name', 'description', 'url', 'image', 'telephone', 'address', 'servesCuisine', 'acceptsReservations', 'containedInPlace', 'openingHoursSpecification'],
   DaySpa: ['name', 'description', 'url', 'image', 'telephone', 'email', 'address', 'openingHoursSpecification', 'containedInPlace'],
   EventVenue: ['name', 'url', 'image', 'address', 'containedInPlace'],
   WebSite: ['name', 'url', 'inLanguage', 'publisher'],
@@ -118,6 +118,13 @@ ok(pages.flatMap((p) => p.jsonLd.flatMap((raw) => {
   (found[d['@type']] ??= []).push(p.lang);
   const out = Object.keys(d).filter((k) => !k.startsWith('@') && !ALLOWED[d['@type']]?.includes(k)).map((k) => `nepotvrđeno polje ${d['@type']}.${k}`);
   for (const [k, values] of Object.entries(COMPANY)) if (d[k] && !values.includes(d[k])) out.push(`${k}: ${d[k]}`);
+  // Potvrđeno 29. 12. 2026.
+  if (d['@type'] === 'Hotel' && (d.checkinTime !== '14:00' || d.checkoutTime !== '10:00')) out.push('Hotel: netočno vrijeme prijave ili odjave');
+  if (d['@type'] === 'Restaurant') {
+    const hours = (d.openingHoursSpecification ?? []).flatMap((h) => (h.dayOfWeek ?? []).map((day) => day.split('/').pop() + ':' + h.opens + '-' + h.closes));
+    const expected = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => day + ':07:00-' + (day === 'Friday' || day === 'Saturday' ? '23:00' : '22:00'));
+    if (JSON.stringify([...hours].sort()) !== JSON.stringify([...expected].sort())) out.push('Restaurant: netočno radno vrijeme');
+  }
   // Kontakti: hotel, restoran i recepcija (Filip, 26. 12. 2026.) te tri službene adrese
   const CONTACTS = { telephone: ['+38549284666', '+385992283919', '+385992348086'], email: ['info@zagi.hr', 'recepcija@zagi.hr', 'uprava@zagi.hr'] };
   if (d.contactPoint) {

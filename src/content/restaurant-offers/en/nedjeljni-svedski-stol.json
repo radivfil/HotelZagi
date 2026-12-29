@@ -27,6 +27,7 @@
       "alt": "Buffet with cold cuts and home-style dishes"
     }
   ],
+  "prices": [{ "label": "Per person", "price": "28 €" }],
   "schedule": {
     "days": "on Sundays"
   },

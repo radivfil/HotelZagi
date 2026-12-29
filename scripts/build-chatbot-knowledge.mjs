@@ -6,6 +6,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { CIJENA, problemi } from '../chatbot-worker/src/zastita.mjs';
+import { BUFFET_PRICES } from '../src/chatbot/knowledge/validate.ts';
 import { privatniKontakt } from './lib/privatni-kontakt.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -112,7 +113,10 @@ const straniceBlok = ['# Text published on the hotel website (Croatian; translat
 
 // ---------------------------------------------------------------- provjera i zapis
 const blok = [sluzbeniBlok, qaBlok, straniceBlok].join('\n\n');
+const buffet = baza.find((e) => e.id === 'q023' && e.status === 'Potvrđeno');
+const dopusteneCijene = buffet ? LANGS.map((l) => BUFFET_PRICES[l]).filter((s, i) => buffet[LANGS[i]].odgovor.includes(s)) : [];
 const znanje = {
+  dopusteneCijene,
   generirano: danas,
   kontakti,
   statistika: { pitanja: qa.length, nepotvrdeno: qa.filter((e) => e.status === UNCONFIRMED).length, izostavljeno, stranica: stranice.length, izbacenoCijena, znakova: blok.length },
@@ -120,7 +124,7 @@ const znanje = {
 };
 const izlaz = JSON.stringify(znanje, null, 1);
 
-const greske = [...new Set(problemi(izlaz, sluzbeni))];
+const greske = [...new Set(problemi(izlaz, sluzbeni, dopusteneCijene))];
 const direktor = privatniKontakt(ROOT);
 if (!direktor) console.warn('! brief/podaci-tvrtke.md nije dostupan: osobni kontakt direktora nije provjeren');
 else if (direktor.sadrzi(izlaz)) greske.push('osobni kontakt direktora');

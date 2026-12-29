@@ -82,7 +82,7 @@ const cardRatio = (src: string) => {
             )}
             {o.prices.length > 0 && (
               <>
-                <h4 class="feature__prices-title">{t('offers.prices')}</h4>
+                <h4 class="feature__prices-title">{t(o.type === 'svedski-stol' ? 'restaurant.buffetPrices' : 'offers.prices')}</h4>
                 <dl class="prices">
                   {o.prices.map((p) => (
                     <div>

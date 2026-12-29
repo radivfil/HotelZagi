@@ -8,6 +8,7 @@ import path from 'node:path';
 import { loadEnv } from 'vite';
 import { SECTIONS } from '../admin/fields.mjs';
 import { createModel } from '../admin/model.mjs';
+import { BUFFET_PRICES } from '../src/chatbot/knowledge/validate.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.resolve(process.argv[2] ?? path.join(ROOT, 'dist'));
@@ -106,7 +107,7 @@ function build() {
 function assertPublic(text, { phones, emails }) {
   const digits = (s) => s.replace(/\D/g, '').replace(/^00/, '').replace(/^385/, '').replace(/^0/, '');
   const official = new Set(phones.map(digits));
-  if (/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d/i.test(text)) throw new Error('[admin-demo] u sadržaju je cijena.');
+  if (/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d/i.test(Object.values(BUFFET_PRICES).reduce((s, phrase) => s.replaceAll(phrase, ''), text))) throw new Error('[admin-demo] u sadržaju je cijena.');;
   for (const [n] of text.matchAll(/(?:\+|\b0)\d[\d\s./()-]{6,}\d/g)) if (!official.has(digits(n))) throw new Error('[admin-demo] u sadržaju je telefon koji nije službeni kontakt hotela.');
   for (const [m] of text.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) if (!emails.includes(m)) throw new Error('[admin-demo] u sadržaju je e-mail koji nije službeni kontakt hotela.');
 }

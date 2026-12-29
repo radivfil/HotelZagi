@@ -6,6 +6,7 @@ import Picture from '@/components/Picture.astro';
 import FeatureList from '@/components/FeatureList.astro';
 import Button from '@/components/Button.astro';
 import Icon from '@/components/Icon.astro';
+import GuestInfo from '@/components/GuestInfo.astro';
 import PracticalInfo from '@/components/PracticalInfo.astro';
 import CtaBanner from '@/components/CtaBanner.astro';
 import Lightbox from '@/components/Lightbox.astro';
@@ -154,6 +155,8 @@ const crumbs = [
       </Section>
     ))
   }
+
+  <GuestInfo locale={locale} items={['stay', 'reception', 'payment', 'access']} />
 
   <Section tone="surface" tight>
     <PracticalInfo items={settings.practicalInfo} heading={t('info.title')} />

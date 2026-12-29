@@ -122,7 +122,7 @@ const clean = (s) => s.normalize('NFC').replace(/[​-‍⁠﻿­]/g, '').replac
 function parseText(f, label, raw) {
   const value = f.lines ? raw.split(/\r?\n/).map(clean).filter(Boolean).join('\n') : clean(raw.replace(/\s*\r?\n\s*/g, f.multiline ? '\n' : ' '));
   if (value.length > 20000) throw new UserError(`${label}: tekst je predugačak.`);
-  if (/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d/i.test(value)) throw new UserError(`${label}: cijene se ne objavljuju na stranici bez potvrde vlasnika.`);
+  if (/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d/i.test(["Nedjeljni švedski stol košta 28 € po osobi.","The Sunday buffet costs 28 € per person.","Niedzielny szwedzki stół kosztuje 28 € od osoby."].reduce((s, phrase) => s.replaceAll(phrase, ''), value))) throw new UserError(`${label}: cijene se ne objavljuju na stranici bez potvrde vlasnika.`);
   return value;
 }
 

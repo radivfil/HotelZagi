@@ -27,6 +27,7 @@
       "alt": "Szwedzki stół z wędlinami i domowymi daniami"
     }
   ],
+  "prices": [{ "label": "Od osoby", "price": "28 €" }],
   "schedule": {
     "days": "w niedziele"
   },

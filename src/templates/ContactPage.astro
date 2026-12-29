@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
+import GuestInfo from '@/components/GuestInfo.astro';
 import Section from '@/components/Section.astro';
 import InquiryForm from '@/components/InquiryForm.astro';
 import Icon from '@/components/Icon.astro';
@@ -94,6 +95,8 @@ const emails = [
       </div>
     </div>
   </Section>
+
+  <GuestInfo locale={locale} />
 </BaseLayout>
 
 <style>

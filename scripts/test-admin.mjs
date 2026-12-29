@@ -117,9 +117,9 @@ try {
   await save('pitanje/q013', { texts: { en: { odgovor: 'New.' } }, confirm: { en: ['odgovor'] } });
   ok(kb('q013').en.odgovor === 'New.' && kb('q013').pregled.en === 'pregledano' && kb('q013').pregled.pl === 'treba pregled', 'chatbot: potvrda skida oznaku samo s tog jezika');
   await rejects(save('pitanje/q013', { texts: { hr: { odgovor: 'Nazovite +385 91 000 0000.' } } }), 'službeni', 'chatbot: neslužbeni telefon se odbija');
-  await rejects(save('pitanje/q035', { texts: { hr: { odgovor: 'Da.' } } }), 'status', 'chatbot: odgovor traži i promjenu statusa');
-  await save('pitanje/q035', { texts: { hr: { odgovor: 'Da.' }, pl: { kljucne_rijeci: 'nocna recepcja' } }, neutral: { status: 'Potvrđeno', datum_provjere: '2026-12-08' } });
-  ok(kb('q035').status === 'Potvrđeno' && kb('q035').en.odgovor === '' && kb('q035').pl.kljucne_rijeci.join() === 'nocna recepcja' && stale('pitanje/q035', 'pl').join() === 'odgovor', 'chatbot: odgovor hotela objavljuje se na HR, a EN i PL čekaju prijevod');
+  await rejects(save('pitanje/q036', { texts: { hr: { odgovor: 'Da.' } } }), 'status', 'chatbot: odgovor traži i promjenu statusa');
+  await save('pitanje/q036', { texts: { hr: { odgovor: 'Da.' }, pl: { kljucne_rijeci: 'nocna recepcja' } }, neutral: { status: 'Potvrđeno', datum_provjere: '2026-12-08' } });
+  ok(kb('q036').status === 'Potvrđeno' && kb('q036').en.odgovor === '' && kb('q036').pl.kljucne_rijeci.join() === 'nocna recepcja' && stale('pitanje/q036', 'pl').join() === 'odgovor', 'chatbot: odgovor hotela objavljuje se na HR, a EN i PL čekaju prijevod');
 
   // ---------------------------------------------------------------- 2) zaštita
   server = createServer({ root, onImages: async () => {} });

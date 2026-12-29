@@ -15,13 +15,15 @@ export const znamenke = (s) => String(s).replace(/\D/g, '').replace(/^00/, '').r
  * Problemi u tekstu: cijena, telefon ili e-mail izvan službenih kontakata.
  * @param {string} tekst
  * @param {{ telefoni: string[], emailovi: string[] }} kontakti
+ * @param {string[]} [dopusteneCijene]
  * @returns {string[]}
  */
-export function problemi(tekst, kontakti) {
+export function problemi(tekst, kontakti, dopusteneCijene = []) {
   const out = [];
   const telefoni = new Set(kontakti.telefoni.map(znamenke));
   const emailovi = new Set(kontakti.emailovi.map((e) => e.toLowerCase()));
-  if (CIJENA.test(tekst)) out.push('cijena');
+  const bezCijene = dopusteneCijene.reduce((s, f) => f ? s.replaceAll(f, '') : s, tekst);
+  if (CIJENA.test(bezCijene)) out.push('cijena');
   for (const [n] of tekst.matchAll(TELEFON)) if (!telefoni.has(znamenke(n))) out.push('telefon');
   for (const [m] of tekst.matchAll(EMAIL)) if (!emailovi.has(m.toLowerCase())) out.push('e-mail');
   return out;

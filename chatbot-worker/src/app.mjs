@@ -124,7 +124,7 @@ export function createApp({ model, znanje, predlozak, cijene, izvori, sol, sprem
       .replace(/[ \t]+\n/g, '\n')
       .trim();
     // Prazan odgovor ili cijena / neslužbeni kontakt u odgovoru: gost dobiva samo službene kontakte
-    if (!answer || problemi(answer, sluzbeni).length) answer = poruka('nepoznato', lang, kontakti);
+    if (!answer || problemi(answer, sluzbeni, znanje.dopusteneCijene ?? []).length) answer = poruka('nepoznato', lang, kontakti);
     return json(200, { answer, book, remaining: Math.max(0, o.maxPitanja - pitanja) }, h);
   }
 

@@ -4,6 +4,7 @@
 //  3) preglednik: natpis, spremanje samo u localStorage, ista pravila kao lokalni panel, vraćanje izvornog stanja
 //  4) 360, 390 i 1024 px: bez vodoravnog pomicanja, polja barem 16 px, tipke barem 44 px
 // Pokretanje: kao test:booking (poslužen dist/ iz istog builda); uz `-- --screens` sprema snimke u test-results/admin-demo.
+import { BUFFET_PRICES } from '../src/chatbot/knowledge/validate.ts';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -53,7 +54,10 @@ const snapshot = JSON.parse(raw);
 const ids = Object.keys(snapshot.entries);
 ok(snapshot.overview.map((s) => s.id).join() === 'restoran,smjestaj,wellness,ponude,aktualno,jelovnik,chatbot' && snapshot.overview.every((s) => s.id === 'aktualno' || s.entries.length), 'snimak ima pet cjelina, Aktualno / Novosti i bazu znanja chatbota');
 ok(snapshot.newNews?.groups.flatMap((g) => g.fields).map((f) => f.path).join() === 'status,date,category,featured,title,summary,body,image', 'snimak ima predložak nove objave s poljima naslov, datum, sažetak, fotografija s opisom, kategorija, istaknuto i tekst');
-ok(!/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d|"prices"/i.test(raw), 'snimak nema nijednu cijenu');
+const buffetPrices = Object.values(BUFFET_PRICES);
+const rawBezPotvrdeneCijene = buffetPrices.reduce((s, phrase) => s.replaceAll(phrase, ''), raw);
+ok(buffetPrices.every((phrase) => raw.includes(phrase)), 'snimak ima potvrđenu cijenu nedjeljnog švedskog stola');
+ok(!/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d|"prices"/i.test(rawBezPotvrdeneCijene), 'snimak nema druge cijene');
 const personal = readFileSync(path.join(ROOT, 'brief', 'podaci-tvrtke.md'), 'utf8').split('## Kontakt direktora')[1].split('\n## ')[0];
 const phone = (personal.match(/M: ([+\d. ]+)/)?.[1] ?? '').replace(/\D/g, '').replace(/^385/, '');
 const email = personal.match(/E: (\S+)/)[1];

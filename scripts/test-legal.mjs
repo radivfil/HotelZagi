@@ -72,7 +72,8 @@ for (const lang of Object.keys(LEGAL)) {
   const wrong = [];
   for (const [i, key] of ['imprint', 'privacy', 'cookies'].entries()) {
     await page.goto(`${BASE}/${lang}/${LEGAL[lang][i]}/`);
-    if ((await page.locator('[data-legal-draft]').isVisible()) !== !!contentOf(lang, key).draft) wrong.push(key);
+    if (key === 'imprint' && (await page.locator('[data-legal-draft]').count()) !== 0) wrong.push('impressum: ostala je oznaka predloška');
+    if ((await page.locator('[data-legal-draft]').count() > 0 && await page.locator('[data-legal-draft]').isVisible()) !== !!contentOf(lang, key).draft) wrong.push(key);
     if (/TODO/.test(await page.locator('main').innerText()) && !contentOf(lang, key).draft) wrong.push(`${key}: TODO bez oznake predloška`);
   }
   ok(wrong, `${lang}: oznaka predloška prati sadržaj, a TODO ne ostaje bez nje`);

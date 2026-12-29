@@ -459,12 +459,12 @@
   {
     "id": "q009",
     "kategorija": "Rezervacije",
-    "status": "Potvrditi s hotelom",
-    "izvor": "različiti izvori",
-    "datum_provjere": "2026-12-07",
+    "status": "Potvrđeno",
+    "izvor": "vlasnik hotela, prenio Filip Radivojević, 29. 12. 2026.",
+    "datum_provjere": "2026-12-29",
     "hr": {
       "pitanje": "U koliko sati je prijava, a u koliko odjava?",
-      "odgovor": "Točno vrijeme prijave i odjave potvrdit će vam recepcija na +385 99 234 8086. Ako stižete kasnije, molimo vas da to javite unaprijed.",
+      "odgovor": "Prijava (check-in) je od 14:00, a odjava (check-out) do 10:00.",
       "kljucne_rijeci": [
         "check-in",
         "check-out",
@@ -478,7 +478,7 @@
     },
     "en": {
       "pitanje": "What time is check-in and check-out?",
-      "odgovor": "Reception will confirm the exact check-in and check-out times on +385 99 234 8086. If you are arriving late, please let them know in advance.",
+      "odgovor": "Check-in is from 14:00 and check-out is by 10:00.",
       "kljucne_rijeci": [
         "check-in",
         "check-out",
@@ -490,7 +490,7 @@
     },
     "pl": {
       "pitanje": "O której godzinie jest zameldowanie, a o której wymeldowanie?",
-      "odgovor": "Dokładne godziny zameldowania i wymeldowania potwierdzi recepcja pod numerem +385 99 234 8086. W przypadku późniejszego przyjazdu prosimy o wcześniejszą informację.",
+      "odgovor": "Zameldowanie (check-in) jest od 14:00, a wymeldowanie (check-out) do 10:00.",
       "kljucne_rijeci": [
         "check-in",
         "check-out",
@@ -1137,12 +1137,12 @@
   {
     "id": "q023",
     "kategorija": "Restoran",
-    "status": "Potvrditi s hotelom",
-    "izvor": "zagi.hr/nedjeljni-rucak; ponude restorana",
-    "datum_provjere": "2026-12-07",
+    "status": "Potvrđeno",
+    "izvor": "ponude restorana; cijenu potvrdio Filip Radivojević, 29. 12. 2026.",
+    "datum_provjere": "2026-12-29",
     "hr": {
       "pitanje": "Imate li nedjeljni švedski stol?",
-      "odgovor": "Da. Nedjeljni ručak „Švedski stol“ vratio se u ponudu 20. 9. 2026. i održava se sezonski, a ponuda se mijenja. Aktualne dane, vrijeme i cijenu provjerite u restoranu: +385 99 228 3919.",
+      "odgovor": "Da. Nedjeljni švedski stol košta 28 € po osobi. Za vrijeme posluživanja provjerite u restoranu: +385 99 228 3919.",
       "kljucne_rijeci": [
         "švedski stol",
         "nedjeljni ručak",
@@ -1154,7 +1154,7 @@
     },
     "en": {
       "pitanje": "Do you have a Sunday buffet?",
-      "odgovor": "Yes. The Sunday buffet lunch returned to the menu on 20 September 2026. It is seasonal and the selection changes. Please check the current days, times and price with the restaurant: +385 99 228 3919.",
+      "odgovor": "Yes. The Sunday buffet costs 28 € per person. Please check serving times with the restaurant: +385 99 228 3919.",
       "kljucne_rijeci": [
         "sunday lunch",
         "sunday buffet",
@@ -1167,7 +1167,7 @@
     },
     "pl": {
       "pitanje": "Czy w niedzielę jest szwedzki stół?",
-      "odgovor": "Tak. Niedzielny obiad w formie szwedzkiego stołu wrócił do oferty 20 września 2026 r. Odbywa się sezonowo, a oferta się zmienia. Aktualne dni, godziny i cenę prosimy sprawdzić w restauracji: +385 99 228 3919.",
+      "odgovor": "Tak. Niedzielny szwedzki stół kosztuje 28 € od osoby. Godziny podawania prosimy sprawdzić w restauracji: +385 99 228 3919.",
       "kljucne_rijeci": [
         "szwedzki stół",
         "niedzielny obiad",
@@ -1229,24 +1229,25 @@
   {
     "id": "q025",
     "kategorija": "Restoran",
-    "status": "Potvrditi s hotelom",
-    "izvor": "nije na zagi.hr",
-    "datum_provjere": "2026-12-07",
+    "status": "Potvrđeno",
+    "izvor": "vlasnik hotela, prenio Filip Radivojević, 29. 12. 2026.",
+    "datum_provjere": "2026-12-29",
     "hr": {
       "pitanje": "Koje je radno vrijeme restorana?",
-      "odgovor": "Radno vrijeme restorana može se mijenjati ovisno o sezoni i danu u tjednu, pa ga je najbolje provjeriti telefonom: +385 99 228 3919.",
+      "odgovor": "Restoran radi svaki dan od 7:00 do 22:00, a petkom i subotom od 7:00 do 23:00.",
       "kljucne_rijeci": [
         "radno vrijeme restoran",
         "restoran otvoren",
         "do kada radi restoran",
         "kada radi restoran",
         "radi li restoran",
-        "kuhinja radi"
+        "kuhinja radi",
+        "kad radi restoran"
       ]
     },
     "en": {
       "pitanje": "What are the restaurant opening hours?",
-      "odgovor": "The restaurant opening hours may vary by season and day of the week, so it is best to check by phone: +385 99 228 3919.",
+      "odgovor": "The restaurant is open every day from 7:00 to 22:00, and on Friday and Saturday from 7:00 to 23:00.",
       "kljucne_rijeci": [
         "restaurant open",
         "restaurant hours",
@@ -1256,7 +1257,7 @@
     },
     "pl": {
       "pitanje": "Jakie są godziny otwarcia restauracji?",
-      "odgovor": "Godziny otwarcia restauracji mogą się zmieniać w zależności od sezonu i dnia tygodnia, dlatego najlepiej sprawdzić je telefonicznie: +385 99 228 3919.",
+      "odgovor": "Restauracja jest czynna codziennie od 7:00 do 22:00, a w piątki i soboty od 7:00 do 23:00.",
       "kljucne_rijeci": [
         "restauracja otwarta",
         "restauracja czynna",
@@ -1694,12 +1695,12 @@
   {
     "id": "q035",
     "kategorija": "Predložena pitanja",
-    "status": "čeka odgovor hotela",
-    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
-    "datum_provjere": "",
+    "status": "Potvrđeno",
+    "izvor": "vlasnik hotela, prenio Filip Radivojević, 29. 12. 2026.",
+    "datum_provjere": "2026-12-29",
     "hr": {
-      "pitanje": "Radi li recepcija 24 sata? Ako ne, u koje je vrijeme zatvorena?",
-      "odgovor": "",
+      "pitanje": "Koje je radno vrijeme recepcije?",
+      "odgovor": "Recepcija radi 24 sata dnevno, svaki dan.",
       "kljucne_rijeci": [
         "radno vrijeme recepcije",
         "recepcija noću",
@@ -1709,8 +1710,8 @@
       ]
     },
     "en": {
-      "pitanje": "Is reception open 24 hours? If not, when is it closed?",
-      "odgovor": "",
+      "pitanje": "What are the reception opening hours?",
+      "odgovor": "Reception is open 24 hours a day, every day.",
       "kljucne_rijeci": [
         "reception hours",
         "reception open",
@@ -1719,8 +1720,8 @@
       ]
     },
     "pl": {
-      "pitanje": "Czy recepcja jest czynna całą dobę? Jeśli nie, w jakich godzinach jest zamknięta?",
-      "odgovor": "",
+      "pitanje": "Jakie są godziny otwarcia recepcji?",
+      "odgovor": "Recepcja jest czynna 24 godziny na dobę, każdego dnia.",
       "kljucne_rijeci": [
         "godziny recepcji",
         "recepcja czynna",
@@ -1785,44 +1786,38 @@
   {
     "id": "q037",
     "kategorija": "Predložena pitanja",
-    "status": "čeka odgovor hotela",
-    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
-    "datum_provjere": "",
+    "status": "Potvrđeno",
+    "izvor": "vlasnik hotela, prenio Filip Radivojević, 29. 12. 2026.",
+    "datum_provjere": "2026-12-29",
     "hr": {
-      "pitanje": "Koje načine plaćanja hotel prihvaća (gotovina, kartice, virman)?",
-      "odgovor": "",
+      "pitanje": "Mogu li platiti karticom?",
+      "odgovor": "Primamo sve platne kartice.",
       "kljucne_rijeci": [
         "plaćanje",
         "platiti karticom",
         "kartica",
-        "kreditna kartica",
-        "gotovina",
-        "virman"
+        "kreditna kartica"
       ]
     },
     "en": {
-      "pitanje": "Which payment methods does the hotel accept (cash, cards, bank transfer)?",
-      "odgovor": "",
+      "pitanje": "Can I pay by card?",
+      "odgovor": "We accept all payment cards.",
       "kljucne_rijeci": [
         "payment",
         "pay by card",
         "credit card",
-        "cash",
-        "bank transfer",
         "visa",
         "mastercard"
       ]
     },
     "pl": {
-      "pitanje": "Jakie formy płatności akceptuje hotel (gotówka, karty, przelew)?",
-      "odgovor": "",
+      "pitanje": "Czy mogę zapłacić kartą?",
+      "odgovor": "Akceptujemy wszystkie karty płatnicze.",
       "kljucne_rijeci": [
         "płatność",
         "płacić kartą",
         "zapłacić kartą",
-        "karta kredytowa",
-        "gotówka",
-        "przelew"
+        "karta kredytowa"
       ]
     },
     "pregled": {
@@ -1887,9 +1882,7 @@
         "invaliditet",
         "invalidska kolica",
         "pristup za invalide",
-        "pristupačnost",
-        "lift",
-        "dizalo"
+        "pristupačnost"
       ]
     },
     "en": {
@@ -1900,9 +1893,7 @@
         "wheelchair",
         "wheelchair access",
         "accessible room",
-        "accessibility",
-        "lift",
-        "elevator"
+        "accessibility"
       ]
     },
     "pl": {
@@ -1912,8 +1903,7 @@
         "niepełnosprawni",
         "wózek inwalidzki",
         "dostęp dla wózków",
-        "dostępność dla niepełnosprawnych",
-        "winda"
+        "dostępność dla niepełnosprawnych"
       ]
     },
     "pregled": {
@@ -1997,6 +1987,81 @@
         "alergia",
         "alergia na orzechy",
         "alergeny w menu"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q042",
+    "kategorija": "Smještaj",
+    "status": "Potvrđeno",
+    "izvor": "vlasnik hotela, prenio Filip Radivojević, 29. 12. 2026.",
+    "datum_provjere": "2026-12-29",
+    "hr": {
+      "pitanje": "Imate li dizalo?",
+      "odgovor": "Hotel nema dizalo. Ako trebate informacije o pristupačnosti, slobodno se obratite recepciji; rado će vam pomoći.",
+      "kljucne_rijeci": [
+        "lift",
+        "dizalo",
+        "lifta",
+        "dizala"
+      ]
+    },
+    "en": {
+      "pitanje": "Do you have a lift?",
+      "odgovor": "The hotel does not have a lift. If you have any questions about accessibility, please contact reception for assistance.",
+      "kljucne_rijeci": [
+        "lift",
+        "elevator"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy jest winda?",
+      "odgovor": "Hotel nie ma windy. W sprawie dostępności prosimy o kontakt z recepcją, która chętnie udzieli informacji.",
+      "kljucne_rijeci": [
+        "winda",
+        "windy"
+      ]
+    },
+    "pregled": {
+      "en": "treba pregled",
+      "pl": "treba pregled"
+    }
+  },
+  {
+    "id": "q043",
+    "kategorija": "Predložena pitanja",
+    "status": "čeka odgovor hotela",
+    "izvor": "Word baza znanja, 7. 12. 2026. (predloženo pitanje)",
+    "datum_provjere": "",
+    "hr": {
+      "pitanje": "Mogu li platiti gotovinom ili virmanom?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "gotovina",
+        "gotovinom",
+        "virman",
+        "bankovni prijenos"
+      ]
+    },
+    "en": {
+      "pitanje": "Can I pay in cash or by bank transfer?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "cash",
+        "bank transfer"
+      ]
+    },
+    "pl": {
+      "pitanje": "Czy mogę zapłacić gotówką lub przelewem?",
+      "odgovor": "",
+      "kljucne_rijeci": [
+        "gotówka",
+        "gotówką",
+        "przelew"
       ]
     },
     "pregled": {

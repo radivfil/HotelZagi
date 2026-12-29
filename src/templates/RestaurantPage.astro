@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
+import GuestInfo from '@/components/GuestInfo.astro';
 import Section from '@/components/Section.astro';
 import Picture from '@/components/Picture.astro';
 import TextImage from '@/components/TextImage.astro';
@@ -77,6 +78,8 @@ const jsonLd = [
       )
     }
   </Section>
+
+  <GuestInfo locale={locale} items={['restaurant']} />
 
   <Section id="jela" tone="surface" heading={r.dishes.heading} lead={r.dishes.lead}>
     <div class="dishes">

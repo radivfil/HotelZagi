@@ -29,6 +29,8 @@ export const WAITING = 'čeka odgovor hotela';
 export const STATUSES = ['Potvrđeno', 'Potvrditi s hotelom', WAITING];
 /** Stavka s općim odgovorom kad bot ne zna; ne pretražuje se. */
 export const FALLBACK_ID = 'q033';
+// Jedina potvrđena cijena koju chatbot smije navesti (29. 12. 2026.)
+export const BUFFET_PRICES: Record<Lang, string> = {"hr":"Nedjeljni švedski stol košta 28 € po osobi.","en":"The Sunday buffet costs 28 € per person.","pl":"Niedzielny szwedzki stół kosztuje 28 € od osoby."};
 const LANGS: Lang[] = ['hr', 'en', 'pl'];
 
 const digits = (s: string) => s.replace(/\D/g, '').replace(/^00/, '').replace(/^385/, '').replace(/^0/, '');
@@ -49,7 +51,8 @@ export function validate(entries: Entry[], contacts: { phones: string[]; emails:
       // Nova stavka smije čekati prijevod; na tom jeziku se tada ne koristi
       if (l === 'hr' && !t.pitanje) report('nema hrvatskog pitanja');
       const all = [t.pitanje, t.odgovor, ...t.kljucne_rijeci].join('\n');
-      if (/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d/i.test(all)) report(`cijena u tekstu (${l})`);
+      const priceText = e.id === 'q023' ? all.replaceAll(BUFFET_PRICES[l], '') : all;
+      if (/\d\s*(€|eur\b|eura\b|euro\b|kn\b)|€\s*\d/i.test(priceText)) report(`cijena u tekstu (${l})`);
       for (const [n] of all.matchAll(/(?:\+|\b0)\d[\d\s./()-]{6,}\d/g)) if (!phones.has(digits(n))) report(`telefon koji nije službeni kontakt hotela (${l})`);
       for (const [m] of all.matchAll(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)) if (!contacts.emails.includes(m)) report(`e-mail koji nije službeni kontakt hotela (${l})`);
     }

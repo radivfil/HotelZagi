@@ -27,6 +27,7 @@
       "alt": "Švedski stol s narescima i domaćim jelima"
     }
   ],
+  "prices": [{ "label": "Po osobi", "price": "28 €" }],
   "schedule": {
     "days": "nedjeljom"
   },

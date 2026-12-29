@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import GuestInfo from './GuestInfo.astro';
 import { withBase } from '@/lib/url';
 import { useTranslations } from '@/i18n';
 import { pathFor, type PageKey } from '@/i18n/routes';
@@ -94,6 +95,7 @@ const year = new Date().getFullYear();
             ))
           }
         </dl>
+        <GuestInfo locale={locale} footer items={['reception', 'restaurant']} />
         <p>
           <a href={g.mapUrl} rel="noopener" target="_blank"><Icon name="pin" size={18} />{t('contact.map')}<span class="visually-hidden"> {t('common.newWindow')}</span></a>
         </p>
