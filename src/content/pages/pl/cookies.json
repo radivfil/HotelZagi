@@ -21,8 +21,10 @@
       "id": "jakich-uzywamy",
       "heading": "Jakich plików cookie używamy",
       "paragraphs": [
-        "Ta strona nie zapisuje plików cookie ani innych danych w Twojej przeglądarce i nie ładuje zewnętrznych skryptów. Dlatego nie wyświetla prośby o zgodę. Wirtualny asystent również nie używa plików cookie.",
-        "System rezerwacji, Mapy Google i serwisy społecznościowe otwierają się jako oddzielne strony i mogą zapisywać własne pliki cookie. TODO: potwierdzić z hotelem, jakie pliki cookie zapisuje system rezerwacji."
+        "Nasza strona sama nie zapisuje plików cookie ani innych danych w Twojej przeglądarce. Dlatego nie wyświetla prośby o zgodę. Wirtualny asystent również nie używa plików cookie.",
+        "Strona rezerwacji wczytuje wbudowany formularz rezerwacji WebBookingPro (Alpha Software Ltd.) z serwerów tego dostawcy: booking.webbookingpro.com, secure.webbookingpro.com i cdn.webbookingpro.com. System rezerwacji może używać plików cookie lub pamięci przeglądarki potrzebnych do działania rezerwacji; zasady ich używania określa dostawca systemu rezerwacji.",
+        "Serwer secure.webbookingpro.com wysyła w odpowiedzi sesyjny plik cookie PHPSESSID (HttpOnly, Secure, bez daty wygaśnięcia). Podczas wczytywania strony rezerwacji w przeglądarce nie zaobserwowano zapisanych plików cookie ani danych w pamięci lokalnej (localStorage) lub pamięci sesji (sessionStorage).",
+        "Mapy Google i serwisy społecznościowe otwierają się jako oddzielne strony i mogą zapisywać własne pliki cookie."
       ]
     },
     {

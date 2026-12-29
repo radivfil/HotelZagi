@@ -35,7 +35,8 @@ const external = new Set();
 const origin = new URL(BASE).origin;
 // Iznimka: ugrađeni WebBookingPro (odobren) smije se učitati samo na stranicama rezervacije
 const BOOKING_PAGES = /^\/(?:[^/]+\/)*(?:hr\/rezervacija|en\/booking|pl\/rezerwacja)\/$/;
-const isWbp = (r) => new URL(r.url()).hostname === 'booking.webbookingpro.com' && BOOKING_PAGES.test(new URL(r.frame().url()).pathname);
+const WBP_HOSTS = ['booking.webbookingpro.com', 'secure.webbookingpro.com', 'cdn.webbookingpro.com'];
+const isWbp = (r) => WBP_HOSTS.includes(new URL(r.url()).hostname) && BOOKING_PAGES.test(new URL(r.frame().url()).pathname);
 const stanje = globalThis.__zagiForm ?? (globalThis.__zagiForm = { formAction: '' });
 page.on('request', (r) => !r.url().startsWith(origin) && !/^(data|blob):/.test(r.url()) && !isWbp(r) && external.add(r.url()));
 const errors = { links: [], stored: [], overflow: [], forms: [], sent: [] };

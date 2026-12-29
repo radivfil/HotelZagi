@@ -42,8 +42,8 @@
       "id": "rezervacije",
       "heading": "Online rezervacije",
       "paragraphs": [
-        "Rezervacije soba obavljaju se u zasebnom sustavu hotela, koji se otvara u novoj kartici. Ovaj web mu prosljeđuje samo jezik, odabrane datume, broj gostiju i oznaku da dolazite s ovog weba, a podatke za rezervaciju upisujete tek ondje. Podaci o boravku obrađuju se i radi ispunjavanja zakonskih obveza (prijava gostiju, računi).",
-        "TODO: potvrditi s hotelom pružatelja sustava za rezervacije i ugovor o obradi podataka."
+        "Obrazac za rezervaciju soba ugrađen je u stranicu za rezervacije ovog weba. Ondje mu se prosljeđuju jezik, odabrani datumi, broj gostiju i oznaka da dolazite s ovog weba, a podatke za rezervaciju upisujete u taj obrazac. Podaci o boravku obrađuju se i radi ispunjavanja zakonskih obveza (prijava gostiju, računi).",
+        "Pružatelj sustava za rezervacije je WebBookingPro (Alpha Software, Ltd.). TODO: hotel treba potvrditi ugovor o obradi podataka s pružateljem sustava za rezervacije."
       ]
     },
     {

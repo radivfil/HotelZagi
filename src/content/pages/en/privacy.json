@@ -42,8 +42,8 @@
       "id": "bookings",
       "heading": "Online bookings",
       "paragraphs": [
-        "Room bookings are made in the hotel’s separate booking system, which opens in a new tab. This website passes on only the language, the selected dates, the number of guests and a label showing that you came from this website; you enter your booking details there. Stay data is also processed to meet legal obligations (guest registration, invoicing).",
-        "TODO: confirm with the hotel the booking system provider and the data processing agreement."
+        "The room booking form is embedded in the booking page of this website. The form receives the language, the selected dates, the number of guests and a label showing that you came from this website; you enter your booking details in that form. Stay data is also processed to meet legal obligations (guest registration, invoicing).",
+        "The booking system provider is WebBookingPro (Alpha Software, Ltd.). TODO: the hotel must confirm the data processing agreement with the booking system provider."
       ]
     },
     {

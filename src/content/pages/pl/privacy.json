@@ -42,8 +42,8 @@
       "id": "rezerwacje",
       "heading": "Rezerwacje online",
       "paragraphs": [
-        "Rezerwacje pokoi odbywają się w oddzielnym systemie hotelu, który otwiera się w nowej karcie. Ta strona przekazuje do niego tylko język, wybrane daty, liczbę gości i oznaczenie, że przychodzisz z tej strony, a dane do rezerwacji podajesz dopiero tam. Dane dotyczące pobytu są przetwarzane także w celu wypełnienia obowiązków prawnych (meldunek gości, rachunki).",
-        "TODO: potwierdzić z hotelem dostawcę systemu rezerwacji i umowę powierzenia przetwarzania danych."
+        "Formularz rezerwacji pokoi jest wbudowany w stronę rezerwacji w naszym serwisie. Otrzymuje on język, wybrane daty, liczbę gości oraz informację, że przechodzisz z naszej strony; dane do rezerwacji wpisujesz w tym formularzu. Dane dotyczące pobytu są również przetwarzane w celu wypełnienia obowiązków prawnych (meldunek gości, rachunki).",
+        "Dostawcą systemu rezerwacji jest WebBookingPro (Alpha Software, Ltd.). TODO: hotel musi potwierdzić umowę powierzenia przetwarzania danych z dostawcą systemu rezerwacji."
       ]
     },
     {

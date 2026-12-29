@@ -21,8 +21,10 @@
       "id": "which",
       "heading": "Which cookies we use",
       "paragraphs": [
-        "This website does not set cookies, store data in your browser or load external scripts. That is why it shows no consent notice. The virtual assistant does not use cookies either.",
-        "The booking system, Google Maps and social networks open as separate websites and may set their own cookies. TODO: confirm with the hotel which cookies the booking system sets."
+        "Our website itself does not set cookies or store data in your browser. That is why it shows no consent notice. The virtual assistant does not use cookies either.",
+        "The booking page loads the embedded WebBookingPro (Alpha Software Ltd.) booking form from the provider's servers: booking.webbookingpro.com, secure.webbookingpro.com and cdn.webbookingpro.com. The booking system may use cookies or browser storage needed for the booking to work; their use is governed by the booking system provider.",
+        "The server secure.webbookingpro.com sends the session cookie PHPSESSID in its response (HttpOnly, Secure, no expiry date). When the booking page was loaded in the browser, no stored cookies were observed, and no data was stored in local storage (localStorage) or session storage (sessionStorage).",
+        "Google Maps and social networks open as separate websites and may set their own cookies."
       ]
     },
     {
