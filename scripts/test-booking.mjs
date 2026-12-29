@@ -83,7 +83,7 @@ for (const { name, ...options } of VIEWPORTS) {
       return { settings: window.wbpSettings ?? null, width: w ? Math.round(w.width) : 0, left: w ? Math.round(w.left) : -1, vw: document.documentElement.clientWidth };
     });
     const s = wbp.settings ?? {};
-    ok(s.hotelId === HOTEL_ID && s.language === bookingLang && s.darktheme === '0' && s.currency === 'EUR' && s.source === 'novi-web',
+    ok(s.hotelId === HOTEL_ID && s.language === bookingLang && s.darktheme === '0' && s.showProperty === '0' && s.currency === 'EUR' && s.source === 'novi-web',
       `${name} ${bookingPath.slice(BASE.length)}: wbpSettings ${JSON.stringify(s)}`);
     ok(wbp.width === wbp.vw && wbp.left === 0, `${name} ${bookingPath.slice(BASE.length)}: #wbproot je pune širine (${wbp.width} / ${wbp.vw} px)`);
 
