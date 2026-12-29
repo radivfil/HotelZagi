@@ -77,7 +77,11 @@ const expectedIds = modelOverview.flatMap((s) => s.entries).map((e) => e.id).fil
 ok(ids.join() === expectedIds.join(), `snimak ima svih ${expectedIds.length} objavljenih unosa, bez ${hidden.length} ponuda koje nisu na stranici`);
 const images = ids.flatMap((id) => snapshot.entries[id].groups.flatMap((g) => g.fields)).filter((f) => f.type === 'image' && f.src);
 ok(images.length && images.every((f) => existsSync(path.join(OUT, f.src))), `svih ${images.length} slika iz snimka postoji u dist/`);
-const leaked = readdirSync(DIST, { recursive: true }).filter((f) => /(^|[\\/])(admin|brief|src|\.env[^\\/]*|server\.mjs|model\.mjs|fields\.mjs|prijevodi\.json|baza\.json)([\\/]|$)/.test(f));
+const leaked = readdirSync(DIST, { recursive: true }).filter((f) => {
+  const n = String(f).split(path.sep).join('/');
+  if (n === 'admin' || n.startsWith('admin/')) return false; // Sveltia na /admin/, nije stari panel
+  return /(^|\/)(brief|src|\.env[^/]*|server\.mjs|model\.mjs|fields\.mjs|prijevodi\.json|baza\.json)(\/|$)/.test(n);
+});
 ok(!leaked.length, `dist/ nema izvornih datoteka panela, briefa ni .env ${leaked.join(', ')}`);
 
 // ---------------------------------------------------------------- 3) preglednik

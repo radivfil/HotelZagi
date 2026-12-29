@@ -120,7 +120,9 @@ Ukratko: `enabled: true` u `src/i18n/config.ts`, rječnik `src/i18n/ui/<kod>.ts`
 
 ## Admin panel (CMS)
 
-`npm run admin` → `http://localhost:4500`. Uređuje restoran, smještaj, wellness, ponude i jelovnik na tri jezika i označava prijevode koje treba ažurirati. Radi samo lokalno i nije dio objavljene stranice. Upute: [admin/README.md](admin/README.md). Raniji plan s Keystaticom: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
+Za osoblje hotela: Sveltia CMS na `/admin/` (prijava GitHub tokenom). Upute: [docs/UREDNIK.md](docs/UREDNIK.md).
+
+Stari lokalni panel: `npm run admin` → `http://localhost:4500`. Radi samo lokalno i nije na `/admin/`. Upute: [admin/README.md](admin/README.md). Raniji plan s Keystaticom: [docs/CMS-PLAN.md](docs/CMS-PLAN.md).
 
 ## Chatbot
 

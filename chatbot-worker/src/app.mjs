@@ -53,10 +53,11 @@ export function provjeriZahtjev(t, o = ZADANO) {
  * @param {{
  *   model: object, znanje: object, predlozak: string, cijene?: { ulaz: number, izlaz: number, cacheCitanje: number, cacheZapis: number },
  *   izvori: string[], sol: string, spremiste: { get: Function, set: Function, dodaj: Function },
- *   sada?: () => Date, zapis?: (o: object) => void, ogranicenja?: Partial<typeof ZADANO>
+ *   sada?: () => Date, zapis?: (o: object) => void, ogranicenja?: Partial<typeof ZADANO>,
+ *   dohvatiNovosti?: () => Promise<{ blok: string, cijene: string[] } | null>
  * }} o
  */
-export function createApp({ model, znanje, predlozak, cijene, izvori, sol, spremiste, sada = () => new Date(), zapis = (o) => console.log(JSON.stringify(o)), ogranicenja = {} }) {
+export function createApp({ model, znanje, predlozak, cijene, izvori, sol, spremiste, sada = () => new Date(), zapis = (o) => console.log(JSON.stringify(o)), ogranicenja = {}, dohvatiNovosti } = {}) {
   const o = { ...ZADANO, ...ogranicenja };
   const cijeneIspravne = cijene && ['ulaz', 'izlaz', 'cacheCitanje', 'cacheZapis'].every((k) => Number.isFinite(cijene[k]) && cijene[k] >= 0);
   // Stvaran model bez cijena ne smije raditi: mjesečni limit troška tada ne bi ništa značio
@@ -103,9 +104,23 @@ export function createApp({ model, znanje, predlozak, cijene, izvori, sol, sprem
 
     const poruke = tijelo.messages.map((p) => ({ role: p.role, content: p.text.trim() }));
     while (poruke[0]?.role === 'assistant') poruke.shift(); // razgovor modelu počinje pitanjem gosta
+    // Objave iz Aktualnog: dohvat sa stranice; ako ne uspije, ostaje ugrađeno znanje
+    let znanjeZahtjeva = znanje;
+    let dopustene = znanje.dopusteneCijene ?? [];
+    if (dohvatiNovosti) {
+      try {
+        const novosti = await dohvatiNovosti();
+        if (novosti?.blok) {
+          znanjeZahtjeva = { ...znanje, blok: `${znanje.blok}\n\n${novosti.blok}` };
+          dopustene = [...dopustene, ...(novosti.cijene ?? [])];
+        }
+      } catch {
+        /* ugrađeno znanje ostaje */
+      }
+    }
     let r;
     try {
-      r = await model.odgovori({ sustav: sastaviPrompt(predlozak, { znanje, lang, danas: sad.toISOString().slice(0, 10) }), poruke, maxIzlaz: o.maxIzlaz });
+      r = await model.odgovori({ sustav: sastaviPrompt(predlozak, { znanje: znanjeZahtjeva, lang, danas: sad.toISOString().slice(0, 10) }), poruke, maxIzlaz: o.maxIzlaz });
     } catch {
       zapis({ event: 'model', stop_reason: 'error', output_tokens: 0 });
       return json(503, { error: 'model', answer: poruka('model', lang, kontakti) }, h);
@@ -124,7 +139,7 @@ export function createApp({ model, znanje, predlozak, cijene, izvori, sol, sprem
       .replace(/[ \t]+\n/g, '\n')
       .trim();
     // Prazan odgovor ili cijena / neslužbeni kontakt u odgovoru: gost dobiva samo službene kontakte
-    if (!answer || problemi(answer, sluzbeni, znanje.dopusteneCijene ?? []).length) answer = poruka('nepoznato', lang, kontakti);
+    if (!answer || problemi(answer, sluzbeni, dopustene).length) answer = poruka('nepoznato', lang, kontakti);
     return json(200, { answer, book, remaining: Math.max(0, o.maxPitanja - pitanja) }, h);
   }
 

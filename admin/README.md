@@ -10,6 +10,8 @@ npm run test:admin     # provjera na privremenoj kopiji sadržaja
 
 Panel radi samo na računalu na kojem je pokrenut i zapisuje u `src/content/` i `public/uploads/`. Nema prijavu, pa ga ne izlažite na mrežu. Ne ulazi u `dist/` i ne objavljuje ništa. Za pregled na internetu postoji zaseban demo (vidi niže).
 
+Za osoblje hotela na webu služi Sveltia CMS na `/admin/` (`public/admin/`). Uputa: [docs/UREDNIK.md](../docs/UREDNIK.md). Stari lokalni panel ostaje u mapi `admin/` i nije dostupan na `/admin/`.
+
 ## Uređivanje
 
 1. Otvorite cjelinu i unos. Svako polje ima hrvatski, engleski i poljski stupac.

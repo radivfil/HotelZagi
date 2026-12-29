@@ -10,6 +10,7 @@ import path from 'node:path';
 import { anthropicModel, lazniModel, memorijskoSpremiste, offlineModel, ANTHROPIC_URL } from '../chatbot-worker/src/adapters.mjs';
 import { CIJENE, ZADANI_MODEL, createApp } from '../chatbot-worker/src/app.mjs';
 import { sastaviPrompt } from '../chatbot-worker/src/prompt.mjs';
+import { createNovostiDohvat, PREDMEMORIJ_MS } from '../chatbot-worker/src/novosti.mjs';
 import { TELEFON, problemi, znamenke } from '../chatbot-worker/src/zastita.mjs';
 import { privatniKontakt } from './lib/privatni-kontakt.mjs';
 
@@ -59,10 +60,10 @@ const predlozak = readFileSync(path.join(WORKER, 'prompt', 'system.md'), 'utf8')
 const IZVOR = 'https://hotel-zagi-pregled-g01w.pages.dev';
 const URL_CHAT = 'https://worker.test/api/chat';
 const zapisi = [];
-function napravi({ model = lazniModel(), cijene = CIJENE[ZADANI_MODEL], ogranicenja, sada } = {}) {
+function napravi({ model = lazniModel(), cijene = CIJENE[ZADANI_MODEL], ogranicenja, sada, dohvatiNovosti } = {}) {
   let vrijeme = new Date('2026-12-09T10:00:00Z');
   const spremiste = memorijskoSpremiste({ sada: () => vrijeme.getTime() });
-  const app = createApp({ model, znanje, predlozak, cijene, izvori: [IZVOR, 'http://localhost:4321'], sol: 'test-sol', spremiste, sada: sada ?? (() => vrijeme), zapis: (o) => zapisi.push(o), ogranicenja });
+  const app = createApp({ model, znanje, predlozak, cijene, izvori: [IZVOR, 'http://localhost:4321'], sol: 'test-sol', spremiste, sada: sada ?? (() => vrijeme), zapis: (o) => zapisi.push(o), ogranicenja, dohvatiNovosti });
   return { app, model, spremiste, pomakni: (ms) => (vrijeme = new Date(vrijeme.getTime() + ms)) };
 }
 const zahtjev = (tijelo, { origin = IZVOR, method = 'POST', ip = '203.0.113.7', url = URL_CHAT } = {}) =>
@@ -263,7 +264,58 @@ const uspjeh = (tekst) => ({ tijelo: { content: [{ type: 'thinking', thinking: '
   ok(/stay strictly within the wording of that entry/.test(s) && /always add a short sentence that reception should confirm it/.test(s) && /if you want to come with a pet, contact reception before booking/.test(s) && /do NOT answer "pets are welcome for an extra fee"/.test(s), 'upute: nepotvrđene stavke strogo po tekstu, uz potvrdu recepcije (primjer s ljubimcem)');
   ok(/Pets: the hotel is pet-friendly and pets are welcome/.test(s) && /contact reception before booking for conditions and any fees/.test(s) && /Do not state any specific fee/.test(s), 'upute: ljubimci su dobrodošli, uvjete i doplate potvrđuje recepcija');
   ok(p('hr').includes(`- Recepcija: ${recepcija}`) && p('en').includes(`- Reception: ${recepcija}`) && p('pl').includes(`- Recepcja: ${recepcija}`) && p('de').includes(`- Reception: ${recepcija}`), 'kontakti u uputama su označeni na jeziku stranice (hr, en, pl; ostalo en)');
+  ok(/published news item/.test(predlozak) && /only when answering about that same news item/.test(predlozak), 'upute: cijena iz objave vrijedi samo za tu objavu');
 }
+
+// ---------------------------------------------------------------- 5) objave iz Aktualnog
+{
+  const payload = {
+    posts: [
+      {
+        slug: 'vecera',
+        status: 'aktivno',
+        date: '2026-12-20',
+        category: 'dogadanje',
+        featured: false,
+        hr: { title: 'Večera uz živa glazbu', summary: 'Ulaznica za večeru iznosi 15 € po osobi.', body: ['Početak u 19 sati.'] },
+      },
+    ],
+  };
+  let pozivi = 0;
+  let sadaMs = 1_000_000;
+  const dohvati = async (url) => {
+    pozivi++;
+    if (!String(url).endsWith('/chatbot/novosti.json')) return new Response('ne', { status: 404 });
+    return new Response(JSON.stringify(payload), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  const kontakti = { telefoni: sluzbeni.telefoni, emailovi: sluzbeni.emailovi };
+  const dohvatiNovosti = createNovostiDohvat({ ishodiste: 'https://hotel-zagi-web.pages.dev', dohvati, sada: () => sadaMs, kontakti });
+  const model = lazniModel(() => 'Ulaznica za večeru iznosi 15 € po osobi.');
+  const { app } = napravi({ model, dohvatiNovosti });
+  const r = await pitaj(app, jedno('Ima li večera?'));
+  ok(pozivi === 1 && model.pozivi[0]?.sustav.includes('Večera uz živa glazbu') && model.pozivi[0]?.sustav.includes('15 €'), 'Worker: objave sa stranice ulaze u znanje modela');
+  ok(r.d.answer === 'Ulaznica za večeru iznosi 15 € po osobi.', 'Worker: cijena iz objave prolazi kad je u tekstu te objave');
+  await pitaj(app, jedno('Još o večeri?'));
+  ok(pozivi === 1, 'Worker: objave se spremaju oko 5 minuta');
+  sadaMs += PREDMEMORIJ_MS + 1;
+  await pitaj(app, jedno('Ponovno?'));
+  ok(pozivi === 2, 'Worker: nakon isteka predmemorije objave se ponovno dohvaćaju');
+  const drugaCijena = await pitaj(napravi({ model: lazniModel(() => 'Soba stoji 80 €.'), dohvatiNovosti }).app, jedno('Cijena sobe?'));
+  ok(/^Nemam potvrđenu/.test(drugaCijena.d.answer), 'Worker: cijena koja nije iz objave i dalje se blokira');
+}
+{
+  const model = lazniModel(() => 'Parking je besplatan.');
+  const pad = createNovostiDohvat({
+    ishodiste: 'https://hotel-zagi-web.pages.dev',
+    kontakti: { telefoni: sluzbeni.telefoni, emailovi: sluzbeni.emailovi },
+    dohvati: async () => {
+      throw new Error('mreža');
+    },
+  });
+  const r = await pitaj(napravi({ model, dohvatiNovosti: pad }).app, jedno('Parking?'));
+  ok(r.status === 200 && r.d.answer === 'Parking je besplatan.' && !model.pozivi[0]?.sustav.includes('Published news'), 'Worker: ako dohvat objava padne, ostaje ugrađeno znanje');
+}
+ok(readFileSync(path.join(WORKER, 'wrangler.toml'), 'utf8').includes('SITE_ORIGIN = "https://hotel-zagi-web.pages.dev"'), 'wrangler: zadano ishodište weba je hotel-zagi-web.pages.dev');
 
 console.log(`\n${failed ? '✗' : '✓'} Worker chatbota: ${passed} prolazi, ${failed} ne prolazi.`);
 process.exitCode = failed ? 1 : 0;

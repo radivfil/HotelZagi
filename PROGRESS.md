@@ -880,3 +880,12 @@ Prijedlozi i pitanja (ne raditi bez odobrenja):
 - `test:legal` pada na „nijedna stranica ne poziva druge poslužitelje”. Na stranicama rezervacije widget WebBookingPro sada učitava i `secure.webbookingpro.com` (bapi) i `cdn.webbookingpro.com` (slike soba), a iznimka u testu dopušta samo `booking.webbookingpro.com`. Booking nije diran na ovoj grani. Treba odlučiti hoće li se iznimka proširiti na te dvije domene, uz usklađivanje teksta o kolačićima (vidi gore, 20. 12.).
 - Na fotografiji z-74 vide se automobili. Registarske oznake su sitne i pod kutom, ali vrijedi isto pitanje kao za ZD-4 (G3).
 - Pitanje za hotel: tko uređuje objave za Aktualno i koje kategorije žele (sada: Novost, Ponuda, Događanje, Obavijest)?
+
+## Sveltia panel i novosti u chatbotu (29. 12. 2026.)
+
+Grana `2026-12-29-sveltia-panel` (od `main`). Ništa nije spojeno ni objavljeno.
+
+- Na `/admin/` je Sveltia CMS (CDN, verzija 0.266.0 kao na Bunčiću). Prijava samo GitHub tokenom. Cjeline: Restoran, Smještaj, Wellness, ponude, Aktualno, Jelovnik (placeholder do ~15. 1. 2027.) i baza chatbota, na hr/en/pl. SEO, kontakti, pravne stranice, rezervacija i cijene nisu izloženi.
+- Stari lokalni panel ostaje u `admin/`. `/admin-demo/` i dalje nastaje samo uz `DEMO_MODE=true`.
+- Lokalna baza chatbota pri buildu uključuje objavljene objave iz Aktualnog. Worker pri zahtjevu dohvaća `/chatbot/novosti.json` (ishodište `SITE_ORIGIN`), sprema oko 5 minuta i nastavlja s ugrađenim znanjem ako dohvat padne.
+- Nakon spajanja: Filip izrađuje GitHub token za osoblje; drugi asistent objavljuje Worker. Cjeloviti jelovnik i dalje čeka hotel.

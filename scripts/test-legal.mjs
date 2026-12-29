@@ -24,8 +24,8 @@ const ok = (problems, msg) => {
 
 await requireServer();
 const files = readdirSync(DIST, { recursive: true }).map((f) => f.split(path.sep).join('/'));
-// Demo panela (admin-demo/) nije stranica weba i nema podnožje; provjerava ga test:admin-demo
-const pages = files.filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.startsWith('admin-demo/'));
+// Demo panela (admin-demo/) i Sveltia (/admin/) nisu stranice weba i nemaju podnožje
+const pages = files.filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.startsWith('admin-demo/') && !f.startsWith('admin/'));
 const contentOf = (lang, key) => JSON.parse(readFileSync(path.join(ROOT, 'src', 'content', 'pages', lang, `${key}.json`), 'utf8'));
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 375, height: 812 } });

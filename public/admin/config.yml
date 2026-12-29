@@ -1,0 +1,615 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.266.0/schema/sveltia-cms.json
+# Sveltia CMS za Hotel Zagi. Uputa: docs/UREDNIK.md
+# Prijava samo tokenom (auth_methods: [token]), bez OAuth posrednika.
+# SEO, kontakti, pravne stranice, rezervacija i cijene nisu u panelu (osim skrivenih polja koja se čuvaju pri spremanju).
+
+backend:
+  name: github
+  repo: radivfil/HotelZagi
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: 'Sadržaj: nova stavka {{collection}} „{{slug}}”'
+    update: 'Sadržaj: izmjena {{collection}} „{{slug}}”'
+    delete: 'Sadržaj: brisanje {{collection}} „{{slug}}”'
+    uploadMedia: 'Sadržaj: nova datoteka {{path}}'
+    deleteMedia: 'Sadržaj: brisanje datoteke {{path}}'
+
+locale: hr
+
+i18n:
+  structure: multiple_folders
+  locales: [hr, en, pl]
+  default_locale: hr
+
+media_folder: public/uploads
+public_folder: /uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000
+      slugify_filename: true
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  # ---------------------------------------------------------------- Restoran
+  - name: restoran
+    label: Restoran
+    description: Tekstovi i fotografije stranice Restoran. SEO, brošura i jelovnik uređuju se drugdje.
+    i18n: true
+    media_folder: public/uploads/restaurant
+    public_folder: /uploads/restaurant
+    files:
+      - name: stranica
+        label: Stranica Restoran
+        file: src/content/restaurant/{{locale}}/page.json
+        i18n: true
+        fields:
+          - { name: seo, widget: hidden, i18n: true }
+          - name: hero
+            label: Vrh stranice
+            widget: object
+            i18n: true
+            fields:
+              - { name: eyebrow, label: Mali natpis iznad naslova, widget: string, required: false, i18n: true }
+              - { name: title, label: Naslov stranice, widget: string, i18n: true }
+              - { name: lead, label: Uvodna rečenica, widget: text, required: false, i18n: true }
+              - name: image
+                label: Velika fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, hint: 'Obavezno uz fotografiju, barem 3 znaka.', i18n: true }
+          - name: story
+            label: Naša priča
+            widget: object
+            i18n: true
+            fields:
+              - { name: id, widget: hidden, i18n: duplicate }
+              - { name: eyebrow, label: Mali natpis, widget: string, required: false, i18n: true }
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, i18n: true }
+              - { name: list, label: Popis, widget: list, required: false, i18n: true }
+              - name: image
+                label: Fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+              - { name: galleryHeading, label: Naslov iznad dodatnih fotografija, widget: string, required: false, i18n: true }
+              - name: gallery
+                label: Dodatne fotografije
+                widget: list
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+          - name: facts
+            label: Brojke
+            widget: list
+            i18n: true
+            fields:
+              - { name: value, label: Brojka, widget: string, i18n: true }
+              - { name: label, label: Opis brojke, widget: string, i18n: true }
+          - { name: dishes, widget: hidden, i18n: true }
+          - { name: specialities, widget: hidden, i18n: true }
+          - { name: offers, widget: hidden, i18n: true }
+          - name: catering
+            label: Proslave i catering
+            widget: object
+            i18n: true
+            fields:
+              - { name: id, widget: hidden, i18n: duplicate }
+              - { name: eyebrow, label: Mali natpis, widget: string, required: false, i18n: true }
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, i18n: true }
+              - { name: list, label: Popis, widget: list, required: false, i18n: true }
+              - name: image
+                label: Fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+              - { name: galleryHeading, widget: hidden, i18n: true }
+              - { name: gallery, widget: hidden, i18n: true }
+          - name: wine
+            label: Vino
+            widget: object
+            i18n: true
+            fields:
+              - { name: id, widget: hidden, i18n: duplicate }
+              - { name: eyebrow, label: Mali natpis, widget: string, required: false, i18n: true }
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, i18n: true }
+              - { name: list, widget: hidden, i18n: true }
+              - name: image
+                label: Fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+          - name: haccp
+            label: Sigurnost hrane
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, i18n: true }
+          - { name: brochure, widget: hidden, i18n: true }
+
+  # ---------------------------------------------------------------- Smještaj
+  - name: smjestaj
+    label: Smještaj
+    description: Stranica Smještaj i tipovi soba. Nove sobe se ne dodaju ovdje. Poveznice gumba i SEO ostaju skrivene.
+    i18n: true
+    media_folder: public/uploads/rooms
+    public_folder: /uploads/rooms
+    files:
+      - name: stranica
+        label: Stranica Smještaj
+        file: src/content/pages/{{locale}}/rooms.json
+        i18n: true
+        fields:
+          - { name: seo, widget: hidden, i18n: true }
+          - name: hero
+            label: Vrh stranice
+            widget: object
+            i18n: true
+            fields:
+              - { name: eyebrow, label: Mali natpis iznad naslova, widget: string, required: false, i18n: true }
+              - { name: title, label: Naslov stranice, widget: string, i18n: true }
+              - { name: lead, label: Uvodna rečenica, widget: text, required: false, i18n: true }
+              - name: image
+                label: Velika fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+          - { name: heroSlides, widget: hidden, i18n: true }
+          - { name: featureCardsIntro, widget: hidden, i18n: true }
+          - { name: featureCards, widget: hidden, i18n: true }
+          - { name: guestReviews, widget: hidden, i18n: true }
+          - name: intro
+            label: Uvod
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, i18n: true }
+          - { name: sections, widget: hidden, i18n: true }
+          - name: cta
+            label: Poziv na dnu stranice
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: text, label: Tekst, widget: text, i18n: true }
+              - name: primary
+                label: Prvi gumb
+                widget: object
+                i18n: true
+                fields:
+                  - { name: label, label: Tekst gumba, widget: string, i18n: true }
+                  - { name: href, widget: hidden, i18n: duplicate }
+              - name: secondary
+                label: Drugi gumb
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: label, label: Tekst gumba, widget: string, i18n: true }
+                  - { name: href, widget: hidden, i18n: duplicate }
+          - { name: updated, widget: hidden, i18n: true }
+          - { name: draft, widget: hidden, i18n: duplicate }
+
+  - name: sobe
+    label: Tipovi soba
+    label_singular: Soba
+    description: Naziv, opis i fotografije postojećih tipova soba. Tipovi se ne dodaju ni ne brišu.
+    folder: src/content/rooms
+    extension: json
+    format: json
+    create: false
+    delete: false
+    i18n: true
+    identifier_field: name
+    summary: '{{name}}'
+    sortable_fields: [order, name]
+    media_folder: public/uploads/rooms
+    public_folder: /uploads/rooms
+    fields:
+      - { name: order, label: Redoslijed na stranici, widget: number, value_type: int, min: 0, i18n: duplicate }
+      - { name: name, label: Naziv, widget: string, i18n: true }
+      - { name: summary, label: Kratki opis, widget: text, i18n: true }
+      - { name: description, label: Odlomci opisa, widget: list, required: false, i18n: true }
+      - { name: beds, label: Kreveti (samo potvrđeno), widget: string, required: false, i18n: true }
+      - { name: maxGuests, label: Najviše gostiju (samo potvrđeno), widget: number, value_type: int, min: 1, required: false, i18n: duplicate }
+      - { name: features, label: Sadržaji u sobi, widget: list, i18n: true }
+      - { name: includes, label: Ponuda uključuje, widget: list, required: false, i18n: true }
+      - name: image
+        label: Glavna fotografija
+        widget: object
+        required: false
+        i18n: true
+        hint: Samo ako fotografija prikazuje upravo taj tip sobe.
+        fields:
+          - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+          - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+      - name: gallery
+        label: Dodatne fotografije
+        widget: list
+        required: false
+        i18n: true
+        fields:
+          - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+          - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+      - { name: bookingRoomId, widget: hidden, i18n: duplicate }
+
+  # ---------------------------------------------------------------- Wellness
+  - name: wellness
+    label: Wellness
+    description: Tekstovi, sadržaji i radno vrijeme wellnessa. Brošura i SEO nisu u panelu.
+    i18n: true
+    media_folder: public/uploads/wellness
+    public_folder: /uploads/wellness
+    files:
+      - name: stranica
+        label: Stranica Wellness
+        file: src/content/wellness/{{locale}}/page.json
+        i18n: true
+        fields:
+          - { name: seo, widget: hidden, i18n: true }
+          - name: hero
+            label: Vrh stranice
+            widget: object
+            i18n: true
+            fields:
+              - { name: eyebrow, label: Mali natpis iznad naslova, widget: string, required: false, i18n: true }
+              - { name: title, label: Naslov stranice, widget: string, i18n: true }
+              - { name: lead, label: Uvodna rečenica, widget: text, required: false, i18n: true }
+              - name: image
+                label: Velika fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+          - { name: quote, label: Citat, widget: string, i18n: true }
+          - name: intro
+            label: Uvod
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, i18n: true }
+          - name: hours
+            label: Radno vrijeme
+            widget: list
+            i18n: true
+            hint: Upišite početak i kraj (npr. 11:00 i 22:00) i tekst prikaza na tom jeziku.
+            fields:
+              - { name: days, label: Dani, widget: string, i18n: true }
+              - { name: time, label: Prikaz na stranici (npr. 11 – 22 h), widget: string, i18n: true }
+              - { name: dayOfWeek, widget: hidden, i18n: duplicate }
+              - { name: opens, label: Od (SS:MM), widget: string, i18n: duplicate, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Upišite vrijeme u obliku 11:00.'] }
+              - { name: closes, label: Do (SS:MM), widget: string, i18n: duplicate, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', 'Upišite vrijeme u obliku 22:00.'] }
+          - name: saunasIntro
+            label: Saune
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: lead, label: Uvod, widget: text, required: false, i18n: true }
+          - name: relaxIntro
+            label: Ostali sadržaji
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: lead, label: Uvod, widget: text, required: false, i18n: true }
+          - name: facilities
+            label: Sadržaji wellnessa
+            widget: list
+            i18n: true
+            fields:
+              - { name: id, widget: hidden, i18n: duplicate }
+              - { name: name, label: Naziv, widget: string, i18n: true }
+              - { name: tagline, label: Slogan, widget: string, required: false, i18n: true }
+              - { name: paragraphs, label: Odlomci, widget: list, required: false, i18n: true }
+              - name: image
+                label: Fotografija
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                  - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+          - name: packages
+            label: Paketi
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: text, label: Tekst, widget: text, i18n: true }
+              - { name: items, label: Popis paketa, widget: list, i18n: true }
+          - name: thermalPackages
+            label: Paketi s toplicama
+            widget: object
+            required: false
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: text, label: Tekst, widget: text, i18n: true }
+              - { name: partners, label: Partneri, widget: list, i18n: true }
+          - name: booking
+            label: Rezervacija termina
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: text, label: Tekst, widget: text, i18n: true }
+          - { name: brochure, widget: hidden, i18n: true }
+
+  # ---------------------------------------------------------------- Ponude
+  - name: ponude
+    label: Aktualne ponude
+    label_singular: Ponuda
+    description: Ponude restorana (npr. nedjeljni švedski stol). Cijene se ne uređuju ovdje. Nova ponuda neka krene kao arhivirana dok nije spremna.
+    folder: src/content/restaurant-offers
+    extension: json
+    format: json
+    create: true
+    delete: false
+    i18n: true
+    slug: '{{title}}'
+    identifier_field: title
+    summary: '{{status}} · {{title}}'
+    sortable_fields: [order, title, status]
+    media_folder: public/uploads/restaurant
+    public_folder: /uploads/restaurant
+    fields:
+      - { name: id, label: Oznaka, widget: string, i18n: duplicate, hint: 'Ista na svim jezicima. Kod nove ponude ostavite isto kao naziv datoteke.' }
+      - name: type
+        label: Vrsta
+        widget: select
+        i18n: duplicate
+        options:
+          - { label: Švedski stol, value: svedski-stol }
+          - { label: Riblji švedski stol, value: riblji }
+          - { label: Sezonska, value: sezonski }
+          - { label: Blagdanska, value: blagdanski }
+          - { label: Ostalo, value: ostalo }
+        default: ostalo
+      - { name: title, label: Naslov, widget: string, i18n: true }
+      - { name: summary, label: Kratki opis, widget: text, i18n: true }
+      - { name: details, label: Popis jela ili pojedinosti, widget: list, required: false, i18n: true }
+      - name: image
+        label: Fotografija ili plakat
+        widget: object
+        required: false
+        i18n: true
+        fields:
+          - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+          - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+      - { name: gallery, widget: hidden, i18n: true }
+      - { name: prices, widget: hidden, i18n: true }
+      - name: schedule
+        label: Posluživanje
+        widget: object
+        required: false
+        i18n: true
+        fields:
+          - { name: days, label: Dani (npr. nedjeljom), widget: string, required: false, i18n: true }
+          - { name: time, label: Vrijeme (npr. 12:00 – 16:00), widget: string, required: false, i18n: true }
+      - { name: validFrom, label: Vrijedi od, widget: datetime, required: false, time_format: false, format: YYYY-MM-DD, i18n: duplicate }
+      - { name: validTo, label: Vrijedi do, widget: datetime, required: false, time_format: false, format: YYYY-MM-DD, i18n: duplicate, hint: 'Nakon tog datuma ponuda se sama skriva.' }
+      - name: status
+        label: Status
+        widget: select
+        i18n: duplicate
+        options:
+          - { label: Aktivno, value: aktivno }
+          - { label: Uskoro, value: uskoro }
+          - { label: Arhivirano (ne prikazuje se), value: arhivirano }
+        default: arhivirano
+      - { name: featured, label: Istaknuta ponuda (veliki blok), widget: boolean, default: false, required: false, i18n: duplicate }
+      - { name: order, label: Redoslijed (manji broj je prije), widget: number, value_type: int, min: 0, default: 0, i18n: duplicate }
+      - { name: example, widget: hidden, i18n: duplicate }
+
+  - name: ponude-naslovi
+    label: Naslovi bloka ponuda
+    description: Naslovi iznad aktualnih ponuda na stranici Restoran.
+    i18n: true
+    files:
+      - name: naslovi
+        label: Naslovi ponuda
+        file: src/content/restaurant/{{locale}}/page.json
+        i18n: true
+        fields:
+          - { name: seo, widget: hidden, i18n: true }
+          - { name: hero, widget: hidden, i18n: true }
+          - { name: story, widget: hidden, i18n: true }
+          - { name: facts, widget: hidden, i18n: true }
+          - { name: dishes, widget: hidden, i18n: true }
+          - { name: specialities, widget: hidden, i18n: true }
+          - name: offers
+            label: Naslovi bloka ponuda
+            widget: object
+            i18n: true
+            fields:
+              - { name: eyebrow, label: Mali natpis, widget: string, required: false, i18n: true }
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: lead, label: Uvod, widget: text, required: false, i18n: true }
+              - { name: soonHeading, label: Naslov za nadolazeće ponude, widget: string, i18n: true }
+              - { name: emptyText, label: Poruka kad nema ponuda, widget: text, i18n: true }
+          - { name: catering, widget: hidden, i18n: true }
+          - { name: wine, widget: hidden, i18n: true }
+          - { name: haccp, widget: hidden, i18n: true }
+          - { name: brochure, widget: hidden, i18n: true }
+
+  # ---------------------------------------------------------------- Aktualno
+  - name: aktualno
+    label: Aktualno / novosti
+    label_singular: Objava
+    description: Novosti, obavijesti i događanja na stranici Aktualno. Skrivena objava se ne prikazuje.
+    folder: src/content/news
+    extension: json
+    format: json
+    create: true
+    i18n: true
+    slug: '{{title}}'
+    identifier_field: title
+    summary: '{{date}} · {{status}} · {{title}}'
+    sortable_fields: [date, title, status]
+    media_folder: public/uploads/news
+    public_folder: /uploads/news
+    fields:
+      - name: status
+        label: Oznaka aktivnosti
+        widget: select
+        i18n: duplicate
+        options:
+          - { label: Aktivno (vidljivo), value: aktivno }
+          - { label: Završeno (vidljivo, oznaka „Završeno”), value: zavrseno }
+          - { label: Skriveno (ne prikazuje se), value: skriveno }
+        default: skriveno
+        hint: Nova objava neka ostane skrivena dok nisu spremni svi jezici.
+      - { name: date, label: Datum objave, widget: datetime, time_format: false, format: YYYY-MM-DD, i18n: duplicate, hint: 'Najnovije objave su prve.' }
+      - name: category
+        label: Kategorija
+        widget: select
+        i18n: duplicate
+        options:
+          - { label: Novost, value: novost }
+          - { label: Ponuda, value: ponuda }
+          - { label: Događanje, value: dogadanje }
+          - { label: Obavijest, value: obavijest }
+        default: novost
+      - { name: featured, label: Istaknuta objava (velika, na vrhu), widget: boolean, default: false, required: false, i18n: duplicate }
+      - { name: title, label: Naslov, widget: string, maxlength: 120, i18n: true, hint: 'Obavezno, od 3 do 120 znakova.' }
+      - { name: summary, label: Sažetak, widget: text, maxlength: 300, i18n: true, hint: 'Kratki opis na kartici, od 3 do 300 znakova.' }
+      - { name: body, label: Tekst objave (odlomci), widget: list, required: false, i18n: true }
+      - name: image
+        label: Naslovna fotografija
+        widget: object
+        required: false
+        i18n: true
+        fields:
+          - { name: src, label: Fotografija, widget: image, required: false, i18n: duplicate }
+          - { name: alt, label: Opis fotografije, widget: string, required: false, i18n: true, hint: 'Obavezno ako je fotografija odabrana, barem 3 znaka.' }
+
+  # ---------------------------------------------------------------- Jelovnik (placeholder)
+  - name: jelovnik
+    label: Jelovnik
+    description: >-
+      Cjeloviti jelovnik stiže oko 15. siječnja 2027. Do tada se ovdje uređuju istaknuta jela
+      i popis domaćih specijaliteta sa stranice Restoran. Ne izmišljajte jela ni cijene.
+    i18n: true
+    media_folder: public/uploads/restaurant
+    public_folder: /uploads/restaurant
+    files:
+      - name: jela
+        label: Jela i specijaliteti
+        file: src/content/restaurant/{{locale}}/page.json
+        i18n: true
+        fields:
+          - { name: seo, widget: hidden, i18n: true }
+          - { name: hero, widget: hidden, i18n: true }
+          - { name: story, widget: hidden, i18n: true }
+          - { name: facts, widget: hidden, i18n: true }
+          - name: dishes
+            label: Istaknuta jela
+            widget: object
+            i18n: true
+            fields:
+              - { name: heading, label: Naslov, widget: string, i18n: true }
+              - { name: lead, label: Uvod, widget: text, i18n: true }
+              - name: items
+                label: Jela
+                widget: list
+                i18n: true
+                fields:
+                  - { name: name, label: Naziv jela, widget: string, i18n: true }
+                  - { name: text, label: Opis, widget: text, i18n: true }
+                  - name: image
+                    label: Fotografija
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - { name: src, label: Fotografija, widget: image, i18n: duplicate }
+                      - { name: alt, label: Opis fotografije, widget: string, i18n: true }
+          - { name: specialities, label: Popis domaćih specijaliteta, widget: list, i18n: true }
+          - { name: offers, widget: hidden, i18n: true }
+          - { name: catering, widget: hidden, i18n: true }
+          - { name: wine, widget: hidden, i18n: true }
+          - { name: haccp, widget: hidden, i18n: true }
+          - { name: brochure, widget: hidden, i18n: true }
+
+  # ---------------------------------------------------------------- Chatbot
+  - name: chatbot
+    label: Chatbot
+    description: Pitanja i odgovori koje chatbot koristi. Opći odgovor (q033) ne brišite. Cijene i neslužbeni kontakti nisu dopušteni.
+    files:
+      - name: baza
+        label: Baza znanja
+        file: src/chatbot/knowledge/baza.json
+        fields:
+          - name: stavke
+            label: Pitanja
+            label_singular: Pitanje
+            widget: list
+            root: true
+            summary: '{{fields.id}} · {{fields.hr.pitanje}}'
+            fields:
+              - { name: id, label: Oznaka, widget: string, hint: 'Oblik q001. Ne mijenjajte postojeće oznake.' }
+              - { name: kategorija, widget: hidden }
+              - name: status
+                label: Status potvrde
+                widget: select
+                options: [Potvrđeno, Potvrditi s hotelom, čeka odgovor hotela]
+              - { name: izvor, widget: hidden }
+              - { name: datum_provjere, label: Datum provjere, widget: datetime, required: false, time_format: false, format: YYYY-MM-DD }
+              - { name: gumb_rezervacija, label: Uz odgovor prikaži gumb za rezervaciju, widget: boolean, required: false, default: false }
+              - name: hr
+                label: Hrvatski
+                widget: object
+                fields:
+                  - { name: pitanje, label: Pitanje, widget: string }
+                  - { name: odgovor, label: Odgovor, widget: text, required: false }
+                  - { name: kljucne_rijeci, label: Ključni izrazi, widget: list, required: false }
+              - name: en
+                label: Engleski
+                widget: object
+                fields:
+                  - { name: pitanje, label: Pitanje, widget: string, required: false }
+                  - { name: odgovor, label: Odgovor, widget: text, required: false }
+                  - { name: kljucne_rijeci, label: Ključni izrazi, widget: list, required: false }
+              - name: pl
+                label: Poljski
+                widget: object
+                fields:
+                  - { name: pitanje, label: Pitanje, widget: string, required: false }
+                  - { name: odgovor, label: Odgovor, widget: text, required: false }
+                  - { name: kljucne_rijeci, label: Ključni izrazi, widget: list, required: false }
+              - { name: pregled, widget: hidden }
