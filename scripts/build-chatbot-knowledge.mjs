@@ -40,7 +40,7 @@ const sluzbeniBlok = [
   '# Official hotel data',
   `${g.hotelName} (${g.legalName}), ${g.stars}-star hotel, open since ${g.foundedYear}.`,
   `Address: ${a.street}, ${a.postalCode} ${a.city}, ${a.region}, ${a.country}.`,
-  `Phones: reception ${g.phones.reception}; main line ${g.phones.main}; restaurant ${g.phones.restaurant}. E-mail: reception ${g.emails.reception}; general ${g.emails.info}; management ${g.emails.management}.`,
+  `Phones: reception ${g.phones.reception}; hotel ${g.phones.main}; restaurant ${g.phones.restaurant}. E-mail: reception ${g.emails.reception}; general ${g.emails.info}; management ${g.emails.management}.`,
   `Facts: ${f.rooms} rooms, ${f.beds} beds; restaurant seats ${f.restaurantSeats}; conference hall up to ${f.conferenceCapacity} people, small hall up to ${f.smallHallCapacity}; about ${f.distanceZagrebKm} km / ${f.distanceZagrebMin} minutes by car from Zagreb.`,
 ].join('\n');
 
