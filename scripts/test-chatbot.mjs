@@ -65,17 +65,69 @@ ok(['Bok', 'Dobar dan!', 'Hvala'].map((q) => bots.hr.ask(q).type).join() === 'gr
 if (!process.argv.includes('--questions')) {
   await requireServer();
   const browser = await chromium.launch();
+  // Način rada čita se sa same poslužene stranice, a ne iz okruženja testa
+  const served = await (await fetch(`${BASE}/hr/`)).text();
+  const attr = served.match(/data-chat="([^"]*)"/);
+  if (!attr) throw new Error('Poslužena stranica nema chatbot.');
+  const decode = (s) => s.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (_, e) => {
+    if (e[0] === '#') return String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
+    return { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>' }[e.toLowerCase()];
+  });
+  const API = JSON.parse(decode(attr[1])).api || '';
+  console.log(`ℹ chatbot: ${API ? `AI preko Workera ${API} (Worker je u testu lažan)` : 'samo lokalna baza'}`);
+  const workerOrigins = new Set([API, process.env.PUBLIC_CHATBOT_API_URL].filter(Boolean).map((u) => new URL(u).origin));
+  const mockedContexts = new WeakSet();
+  const AI_PREFIX = '[AI probni odgovor] ';
+
+  // Nijedan preglednik u ovom testu ne šalje prava pitanja Workeru ni Anthropic modelu
+  async function mockWorker(context) {
+    if (mockedContexts.has(context)) return;
+    mockedContexts.add(context);
+    await context.route(
+      (url) => workerOrigins.has(url.origin) || url.hostname === 'api.anthropic.com' || url.pathname === '/api/chat',
+      async (route) => {
+        const request = route.request();
+        const headers = {
+          'Access-Control-Allow-Origin': new URL(BASE).origin,
+          'Access-Control-Allow-Methods': 'POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'content-type',
+          'content-type': 'application/json; charset=utf-8',
+        };
+        if (!API || request.url() !== API) return route.abort('blockedbyclient');
+        if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+        const page = request.frame().page();
+        const body = request.postDataJSON();
+        page.chatCalls?.push({ method: request.method(), lang: body?.lang, question: body?.messages?.at(-1)?.text });
+        const mode = page.mockMode ?? 'ai';
+        if (mode === 'network') return route.abort('internetdisconnected');
+        if (mode === 'model') return route.fulfill({ status: 503, headers, body: JSON.stringify({ error: 'model', answer: 'AI trenutačno nije dostupan.' }) });
+        if (mode === 'server') return route.fulfill({ status: 500, headers, body: JSON.stringify({ error: 'server', answer: 'Greška poslužitelja.' }) });
+        if (mode === 'gateway') return route.fulfill({ status: 502, headers: { ...headers, 'content-type': 'text/plain' }, body: 'Bad Gateway' });
+        if (mode === 'offline') return route.fulfill({ status: 200, headers, body: JSON.stringify({ offline: true }) });
+        if (mode === 'limited' || mode === 'limited429') return route.fulfill({ status: mode === 'limited' ? 200 : 429, headers, body: JSON.stringify({ limited: 'daily', answer: 'Dosegnuto je ograničenje broja pitanja.' }) });
+        const lang = body.lang;
+        const question = body.messages.at(-1).text;
+        const reply = bots[lang].ask(question);
+        const text = reply.type === 'answer' ? reply.item.a : reply.type === 'greeting' ? 'Dobar dan!' : reply.type === 'thanks' ? 'Nema na čemu!' : forBrowser(entries, lang).fallback;
+        return route.fulfill({ status: 200, headers, body: JSON.stringify({ answer: AI_PREFIX + text, book: reply.type === 'answer' && reply.item.book === true }) });
+      },
+    );
+  }
   const screens = process.argv.includes('--screens');
   const shot = (page, name) => screens && page.screenshot({ path: path.join(ROOT, 'test-results', 'chatbot', `${name}.png`) });
 
   async function open(context, lang, slug = '') {
     await hideDevToolbar(context);
+    await mockWorker(context);
     const page = await context.newPage();
+    page.chatCalls = [];
     page.requests = [];
     page.errors = [];
     page.on('request', (r) => page.requests.push(r.url()));
     page.on('pageerror', (e) => page.errors.push(String(e)));
     await page.goto(`${BASE}/${lang}/${slug}`, { waitUntil: 'networkidle' });
+    const pageApi = await page.locator('[data-chat]').evaluate((el) => JSON.parse(el.dataset.chat).api || '');
+    if (pageApi !== API) throw new Error(`${lang}/${slug}: chatbot je postavljen na ${pageApi || 'lokalni način'}, a očekuje se ${API || 'lokalni način'}`);
     return page;
   }
   const ui = (page) => ({ toggle: page.locator('[data-chat-toggle]'), dialog: page.locator('[data-chat-dialog]'), input: page.locator('[data-chat-input]'), log: page.locator('[data-chat-log]'), last: page.locator('.chat__msg--bot').last() });
@@ -99,12 +151,12 @@ if (!process.argv.includes('--questions')) {
     await page.waitForFunction((t) => [...document.querySelectorAll('.chat__msg--bot')].at(-1).textContent.includes(t), ASK[lang][1]);
     await page.keyboard.type(OFF[lang]);
     await page.keyboard.press('Enter');
-    await page.waitForFunction((n) => document.querySelectorAll('.chat__msg--bot').length === n, 3);
+    await page.waitForFunction((n) => document.querySelectorAll('.chat__msg--bot:not(.chat__typing)').length === n, 3);
     const fallback = entries.find((e) => e.id === 'q033')[lang].odgovor;
     ok((await last.innerText()).includes(fallback) && (await last.locator('a[href="tel:+385992348086"]').count()) === 1 && (await last.locator('a[href="mailto:recepcija@zagi.hr"]').count()) === 1, `${lang} računalo: izvan teme kaže da ne zna i daje poveznice na recepciju`);
     await page.keyboard.type('<img src=x onerror=alert(1)>');
     await page.keyboard.press('Enter');
-    await page.waitForFunction((n) => document.querySelectorAll('.chat__msg--bot').length === n, 4);
+    await page.waitForFunction((n) => document.querySelectorAll('.chat__msg--bot:not(.chat__typing)').length === n, 4);
     ok((await log.locator('img').count()) === 0, `${lang} računalo: upisani HTML ostaje običan tekst`);
     await page.locator('.chat__questions button').first().click();
     await page.locator('.chat__book').waitFor();
@@ -114,8 +166,22 @@ if (!process.argv.includes('--questions')) {
     ok(await log.evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight < 2), `${lang} računalo: razgovor je pomaknut na zadnju poruku`);
     await shot(page, `${lang}-racunalo-razgovor`);
     const stored = await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length);
-    ok(page.requests.length === before && stored === 0, `${lang} računalo: pitanja se ne šalju na mrežu i ništa se ne sprema`);
-    ok(page.requests.every((u) => u.startsWith(new URL(BASE).origin) || /^(data|blob):/.test(u)), `${lang} računalo: nema zahtjeva prema drugim poslužiteljima`);
+    if (API) {
+      const sent = page.requests.slice(before);
+      const extra = await page.evaluate(async () => ({
+        databases: indexedDB.databases ? (await indexedDB.databases()).length : 0,
+        caches: window.caches ? (await caches.keys()).length : 0,
+      }));
+      const nothingStored = stored === 0 && (await context.cookies()).length === 0 && extra.databases === 0 && extra.caches === 0;
+      const calls = page.chatCalls;
+      ok(sent.length === 4 && sent.every((u) => u === API) && calls.length === 4 && calls.every((c) => c.method === 'POST' && c.lang === lang) && calls.map((c) => c.question).slice(0, 3).join('\n') === [ASK[lang][0], OFF[lang], '<img src=x onerror=alert(1)>'].join('\n') && nothingStored, `${lang} računalo: pitanja idu samo Workeru chatbota i ništa se ne sprema`);
+      const shown = await log.locator('.chat__msg--bot:not(.chat__typing)').allTextContents();
+      ok(shown.length === 5 && shown.slice(1).every((x) => x.includes(AI_PREFIX)), `${lang} računalo: prikazuju se odgovori AI Workera`);
+      ok(page.requests.every((u) => new URL(u).origin === new URL(BASE).origin || u === API || /^(data|blob):/.test(u)), `${lang} računalo: nema zahtjeva prema drugim poslužiteljima osim Workera chatbota`);
+    } else {
+      ok(page.requests.length === before && stored === 0, `${lang} računalo: pitanja se ne šalju na mrežu i ništa se ne sprema`);
+      ok(page.requests.every((u) => u.startsWith(new URL(BASE).origin) || /^(data|blob):/.test(u)), `${lang} računalo: nema zahtjeva prema drugim poslužiteljima`);
+    }
     // Okretanje uređaja / sužavanje prozora: razgovor ostaje, a način prikaza se mijenja
     const count = await log.locator('.chat__msg').count();
     const modes = [];
@@ -129,6 +195,46 @@ if (!process.argv.includes('--questions')) {
     ok(!(await dialog.isVisible()) && (await toggle.evaluate((el) => el === document.activeElement)), `${lang} računalo: Escape zatvara i vraća fokus na gumb`);
     ok(page.errors.length === 0, `${lang} računalo: nema JS grešaka ${page.errors.join(' | ')}`);
     await context.close();
+  }
+
+  // Kad AI ne može odgovoriti, odgovara lokalna baza; ograničenja broja pitanja ostaju vidljiva
+  if (API) {
+    for (const lang of LANGS) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await open(context, lang);
+      const { toggle, input, log, last } = ui(page);
+      await toggle.click();
+      await page.locator('.chat__questions button').first().waitFor();
+      const data = forBrowser(entries, lang);
+      const known = bots[lang].ask(ASK[lang][0]);
+      const expectedLocal = known.item.a;
+      const ask = async (mode, question) => {
+        page.mockMode = mode;
+        const count = await log.locator('.chat__msg--bot:not(.chat__typing)').count();
+        await input.fill(question);
+        await input.press('Enter');
+        await page.waitForFunction((n) => document.querySelectorAll('.chat__msg--bot:not(.chat__typing)').length === n + 1, count);
+        const parts = await last.evaluate((el) => [...el.querySelector('p').childNodes].slice(1).map((n) => n.textContent).join(''));
+        return parts.trim();
+      };
+      for (const [mode, label] of [['model', '503 greška modela'], ['server', '500'], ['gateway', '502 bez JSON-a'], ['network', 'mrežna greška'], ['offline', 'Worker bez ključa']]) {
+        const beforeCalls = page.chatCalls.length;
+        const got = await ask(mode, ASK[lang][0]);
+        const unknown = await ask(mode, OFF[lang]);
+        ok(page.chatCalls.length === beforeCalls + 2 && got === expectedLocal.replace(/\s+/g, ' ').trim() && unknown === data.fallback && (await last.locator('a[href="mailto:recepcija@zagi.hr"]').count()) === 1, `${lang} ${label}: odgovara lokalna baza ili upućuje na recepciju`);
+      }
+      for (const mode of ['limited', 'limited429']) {
+        const got = await ask(mode, ASK[lang][0]);
+        ok(got === 'Dosegnuto je ograničenje broja pitanja.', `${lang} ${mode}: prikazuje se poruka o ograničenju`);
+      }
+      const recovered = await ask('ai', ASK[lang][0]);
+      ok(recovered.startsWith(AI_PREFIX.trim()), `${lang}: kad AI ponovno radi, prikazuje se njegov odgovor`);
+      const stored = await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length);
+      ok(stored === 0 && (await context.cookies()).length === 0, `${lang} rezervni način: ništa se ne sprema`);
+      ok(page.requests.every((u) => new URL(u).origin === new URL(BASE).origin || u === API || /^(data|blob):/.test(u)), `${lang} rezervni način: nema zahtjeva prema drugim poslužiteljima`);
+      ok(page.errors.length === 0, `${lang} rezervni način: nema JS grešaka ${page.errors.join(' | ')}`);
+      await context.close();
+    }
   }
 
   // Gumb nikad ne prekriva rezervaciju, kontrole slidera ni slanje obrasca, na cijeloj duljini stranice
@@ -205,7 +311,7 @@ if (!process.argv.includes('--questions')) {
       await input.fill(q);
       await input.press('Enter');
     }
-    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot').length === 4);
+    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot:not(.chat__typing)').length === 4);
     // Playwright nema pravu virtualnu tipkovnicu: smanjuje se visualViewport, kao što to rade iOS i Android
     const keyboard = (height, top) => page.evaluate(([height, top]) => {
       Object.defineProperty(visualViewport, 'height', { configurable: true, get: () => height });
@@ -253,7 +359,7 @@ if (!process.argv.includes('--questions')) {
       await input.fill(q);
       await input.press('Enter');
     }
-    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot').length === 4);
+    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot:not(.chat__typing)').length === 4);
   };
   const near = (a, b) => Math.abs(a - b) <= 1;
   {
@@ -275,7 +381,7 @@ if (!process.argv.includes('--questions')) {
     ok((await log.evaluate((el) => el.scrollTop)) === 0, '390×844: starije poruke mogu se čitati uz otvorenu tipkovnicu');
     await input.fill('Imate li wifi?');
     await input.press('Enter');
-    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot').length === 5);
+    await page.waitForFunction(() => document.querySelectorAll('.chat__msg--bot:not(.chat__typing)').length === 5);
     ok((await state(page)).lastVisible, '390×844: nova poruka pomiče razgovor na kraj');
     await vv(page, null, null);
     s = await state(page);
