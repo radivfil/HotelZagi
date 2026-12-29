@@ -8,6 +8,7 @@ import znanje from '../generated/znanje.json' with { type: 'json' };
 import predlozak from '../prompt/system.md';
 import { anthropicModel, memorijskoSpremiste, offlineModel } from './adapters.mjs';
 import { CIJENE, ZADANI_MODEL, createApp } from './app.mjs';
+import { createNovostiDohvat, ZADANI_ISHODISTE } from './novosti.mjs';
 import { createUpit } from './upit.mjs';
 
 let app;
@@ -15,6 +16,7 @@ let upit;
 function izgradi(env) {
   const naziv = env.ANTHROPIC_MODEL || ZADANI_MODEL;
   const model = env.ANTHROPIC_API_KEY ? anthropicModel({ kljuc: env.ANTHROPIC_API_KEY, model: naziv, effort: 'low' }) : offlineModel;
+  const kontakti = { telefoni: znanje.kontakti.telefoni.map((t) => t.broj), emailovi: znanje.kontakti.emailovi.map((e) => e.adresa) };
   return createApp({
     model,
     znanje,
@@ -23,6 +25,7 @@ function izgradi(env) {
     izvori: String(env.DOPUSTENI_IZVORI ?? '').split(','),
     sol: String(env.SOL_IP ?? ''),
     spremiste: memorijskoSpremiste(),
+    dohvatiNovosti: createNovostiDohvat({ ishodiste: env.SITE_ORIGIN || ZADANI_ISHODISTE, kontakti }),
   });
 }
 

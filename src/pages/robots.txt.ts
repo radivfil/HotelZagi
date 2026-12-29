@@ -11,6 +11,6 @@ import { withBase } from '@/lib/url';
 export const GET: APIRoute = () => {
   const body = SITE.demo
     ? ['User-agent: *', 'Disallow: /', ''].join('\n')
-    : ['User-agent: *', 'Allow: /', `Disallow: ${withBase('/chatbot/')}`, '', `Sitemap: ${SITE.url}${withBase('/sitemap-index.xml')}`, ''].join('\n');
+    : ['User-agent: *', 'Allow: /', `Disallow: ${withBase('/chatbot/')}`, `Disallow: ${withBase('/admin/')}`, '', `Sitemap: ${SITE.url}${withBase('/sitemap-index.xml')}`, ''].join('\n');
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

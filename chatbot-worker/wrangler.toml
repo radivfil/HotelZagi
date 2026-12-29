@@ -20,5 +20,7 @@ fallthrough = true
 # Izvori (origin) kojima je dopušteno zvati /api/chat, odvojeni zarezom.
 # NAPOMENA: produkcijski izvor (npr. https://www.zagi.hr) dodaje se pri objavi.
 DOPUSTENI_IZVORI = "https://hotel-zagi-pregled-g01w.pages.dev,https://hotel-zagi-web.pages.dev,http://localhost:4321,http://localhost:4322,http://localhost:4323"
+# Ishodište weba s kojeg Worker dohvaća /chatbot/novosti.json. Kasnije: https://www.zagi.hr
+SITE_ORIGIN = "https://hotel-zagi-web.pages.dev"
 # Sol za sažetak IP adrese u dnevnom ograničenju (IP se nikad ne sprema). Za produkciju zamijeniti.
 SOL_IP = "razvoj-sol-samo-za-preview"

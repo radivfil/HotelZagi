@@ -224,8 +224,9 @@ try {
   // ---------------------------------------------------------------- 4) objava
   const dist = path.join(REPO, 'dist');
   if (existsSync(dist)) {
-    const leaked = readdirSync(dist, { recursive: true }).filter((f) => /(^|[\\/])admin([\\/]|$)|prijevodi\.json$/.test(f));
-    ok(leaked.length === 0, `dist/ ne sadrži panel ${leaked.join(', ')}`);
+    const leaked = readdirSync(dist, { recursive: true }).filter((f) => /(^|[\\/])(server\.mjs|model\.mjs|fields\.mjs|prijevodi\.json)$/.test(f));
+    ok(leaked.length === 0, `dist/ ne sadrži stari lokalni panel ${leaked.join(', ')}`);
+    ok(existsSync(path.join(dist, 'admin', 'index.html')) && existsSync(path.join(dist, 'admin', 'config.yml')), 'dist/admin/ je Sveltia CMS, ne stari panel');
   }
 } finally {
   await browser?.close();

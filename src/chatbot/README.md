@@ -1,6 +1,6 @@
 # Chatbot (faza 1)
 
-Odgovara isključivo gotovim odgovorima iz `knowledge/baza.json`. Pretraživanje radi u pregledniku gosta: nema AI modela, vanjskih usluga, kolačića ni spremanja razgovora. Kad ne nađe dovoljno dobro podudaranje, kaže da ne zna i uputi na recepciju.
+Odgovara isključivo gotovim odgovorima iz `knowledge/baza.json` i objavljenim objavama iz Aktualnog (naslov, datum, sažetak), koje se pri buildu dodaju u `/chatbot/<jezik>.json`. Pretraživanje radi u pregledniku gosta: nema AI modela, vanjskih usluga, kolačića ni spremanja razgovora. Kad ne nađe dovoljno dobro podudaranje, kaže da ne zna i uputi na recepciju.
 
 **Isključivanje:** `PUBLIC_CHATBOT_ENABLED=false` u `.env`. Tada na stranici nema gumba, prozora ni baze. Odjeljak o virtualnom asistentu na stranicama Privatnost treba pritom urediti ručno.
 

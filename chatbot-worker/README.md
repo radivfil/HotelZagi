@@ -10,6 +10,9 @@ Zaseban Cloudflare Worker koji odgovara na pitanja iz prozorčića chatbota pomo
 - Prozorčić (`src/chatbot/client.ts`) šalje razgovor (samo iz memorije otvorene stranice) na `POST /api/chat`.
 - Worker modelu šalje sustavske upute (`prompt/system.md`) s blokom znanja: potvrđena pitanja i odgovori,
   stavke „Potvrditi s hotelom” označene kao nepotvrđene, javni tekst weba i službeni kontakti iz `global.json`.
+  Pri zahtjevu dohvaća i objavljene objave s weba (`/chatbot/novosti.json`, ishodište `SITE_ORIGIN` u `wrangler.toml`,
+  zadano `https://hotel-zagi-web.pages.dev`). Objave se spremaju oko 5 minuta. Ako dohvat ne uspije, ostaje ugrađeno znanje.
+  Cijena iz objave smije proći samo u tekstu te objave.
   Upute se šalju kao cache blok, pa su ponovljeni pozivi jeftiniji.
 - Model odgovara samo iz znanja; cijene i raspoloživost ne daje, za rezervaciju dodaje oznaku `[[REZERVACIJA]]`,
   a Worker je uklanja i prozorčić pokazuje gumb za WebBooking.
