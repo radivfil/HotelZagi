@@ -185,6 +185,8 @@ try {
   await page.locator('[data-lang="hr"][data-path="body"]').fill('Tekst objave.');
   await page.locator('select[data-path="status"]').selectOption('aktivno');
   await page.locator('select[data-path="category"]').selectOption('obavijest');
+  // Prethodna obavijest ostaje vidljiva 6 sekundi; čeka se nova, nakon završetka ovog spremanja
+  await page.locator('#toast').evaluate((el) => { el.hidden = true; });
   await page.getByRole('button', { name: 'Spremi' }).click();
   await page.locator('#toast').waitFor();
   const uiPost = read('news/hr/novogodisnja-obavijest.json');
