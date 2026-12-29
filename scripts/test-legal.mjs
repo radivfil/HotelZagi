@@ -94,7 +94,7 @@ for (const [lang, slugs] of Object.entries(FORMS)) {
     await form.locator('[type="submit"]').click();
     if (await form.getAttribute('data-demo')) {
       await form.locator('[data-demo-box]').waitFor();
-      const to = slug === 'wellness' ? 'recepcija@zagi.hr' : 'info@zagi.hr';
+      const to = 'recepcija@zagi.hr';
       if (!(await form.locator('[data-mail-link]').getAttribute('href')).startsWith(`mailto:${to}?`)) errors.sent.push(`${at}: pogrešan primatelj`);
       if (requests.length) errors.sent.push(`${at}: ${requests}`);
     } else errors.sent.push(`${at}: obrazac više nije u demo načinu; uskladite tekst privatnosti i ovaj test`);
@@ -112,7 +112,7 @@ for (const [lang, slugs] of Object.entries(FORMS)) {
   await plain.close();
 }
 ok(errors.forms, 'obrasci: obavezna privola sa svrhom, poveznica na privatnost i zamka za spam');
-ok(errors.sent, 'obrasci u demu ništa ne šalju s weba, nego otvaraju e-mail na info@ ili recepcija@zagi.hr');
+ok(errors.sent, 'obrasci u demu ništa ne šalju s weba, nego otvaraju e-mail na recepcija@zagi.hr');
 await browser.close();
 
 // ---------------------------------------------------------------- osobni kontakt direktora (čita se iz briefa)
