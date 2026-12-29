@@ -20,7 +20,7 @@
   "capacity": [
     { "value": "60", "label": "people in the multimedia hall" },
     { "value": "30", "label": "people in the smaller room" },
-    { "value": "60", "label": "rooms for participants" }
+    { "value": "58", "label": "rooms for participants" }
   ],
   "equipment": ["Modern audio-visual equipment", "Projector and projection screen", "Free Wi-Fi", "Natural daylight", "Free parking for cars and coaches"],
   "layouts": [

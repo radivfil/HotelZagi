@@ -178,12 +178,12 @@
   {
     "id": "q004",
     "kategorija": "Smještaj",
-    "status": "Potvrditi s hotelom",
-    "izvor": "mail direktora, 9. 11. 2026. (vrste soba); zagi.hr/smjestaj; booknow (broj soba)",
-    "datum_provjere": "2026-12-07",
+    "status": "Potvrđeno",
+    "izvor": "mail direktora, 9. 11. 2026. (vrste soba); zagi.hr/smjestaj; booknow (broj soba); potvrdio Filip Radivojević, 27. 12. 2026.",
+    "datum_provjere": "2026-12-27",
     "hr": {
       "pitanje": "Koliko soba ima hotel i koje vrste soba nudite?",
-      "odgovor": "Hotel ima oko 58 do 60 moderno opremljenih soba. Gostima su na raspolaganju:\n• „King“ dvokrevetna soba s bračnim krevetom i balkonom\n• Standard dvokrevetna soba s bračnim krevetom\n• Standard „Twin“ dvokrevetna soba s odvojenim krevetima\n• „King“ trokrevetna soba s balkonom\n• Standard trokrevetna soba\n• Obiteljska soba (Family room)\n• Apartman\nAko niste sigurni koja bi vam soba najviše odgovarala, recepcija će vam rado pomoći.",
+      "odgovor": "Hotel ima 58 moderno opremljenih soba. Gostima su na raspolaganju:\n• „King“ dvokrevetna soba s bračnim krevetom i balkonom\n• Standard dvokrevetna soba s bračnim krevetom\n• Standard „Twin“ dvokrevetna soba s odvojenim krevetima\n• „King“ trokrevetna soba s balkonom\n• Standard trokrevetna soba\n• Obiteljska soba (Family room)\n• Apartman\nAko niste sigurni koja bi vam soba najviše odgovarala, recepcija će vam rado pomoći.",
       "kljucne_rijeci": [
         "sobe",
         "vrste soba",
@@ -199,7 +199,7 @@
     },
     "en": {
       "pitanje": "How many rooms does the hotel have and what types of rooms do you offer?",
-      "odgovor": "The hotel has around 58 to 60 modern rooms. Guests can choose from:\n• “King” double room with a double bed and balcony\n• Standard double room with a double bed\n• Standard “Twin” room with separate beds\n• “King” triple room with a balcony\n• Standard triple room\n• Family room\n• Apartment\nIf you are not sure which room would suit you best, reception will be happy to help.",
+      "odgovor": "The hotel has 58 modern rooms. Guests can choose from:\n• “King” double room with a double bed and balcony\n• Standard double room with a double bed\n• Standard “Twin” room with separate beds\n• “King” triple room with a balcony\n• Standard triple room\n• Family room\n• Apartment\nIf you are not sure which room would suit you best, reception will be happy to help.",
       "kljucne_rijeci": [
         "rooms",
         "room types",
@@ -215,7 +215,7 @@
     },
     "pl": {
       "pitanje": "Ile pokoi ma hotel i jakie rodzaje pokoi są dostępne?",
-      "odgovor": "Hotel ma około 58–60 nowocześnie wyposażonych pokoi. Do dyspozycji gości są:\n• pokój dwuosobowy „King” z łóżkiem małżeńskim i balkonem\n• pokój dwuosobowy Standard z łóżkiem małżeńskim\n• pokój dwuosobowy Standard „Twin” z oddzielnymi łóżkami\n• pokój trzyosobowy „King” z balkonem\n• pokój trzyosobowy Standard\n• pokój rodzinny (Family room)\n• apartament\nJeśli nie są Państwo pewni, który pokój będzie najlepszy, recepcja chętnie pomoże.",
+      "odgovor": "Hotel ma 58 nowocześnie wyposażonych pokoi. Do dyspozycji gości są:\n• pokój dwuosobowy „King” z łóżkiem małżeńskim i balkonem\n• pokój dwuosobowy Standard z łóżkiem małżeńskim\n• pokój dwuosobowy Standard „Twin” z oddzielnymi łóżkami\n• pokój trzyosobowy „King” z balkonem\n• pokój trzyosobowy Standard\n• pokój rodzinny (Family room)\n• apartament\nJeśli nie są Państwo pewni, który pokój będzie najlepszy, recepcja chętnie pomoże.",
       "kljucne_rijeci": [
         "pokoje",
         "rodzaje pokoi",
@@ -1330,12 +1330,12 @@
   {
     "id": "q027",
     "kategorija": "Kongresna dvorana",
-    "status": "Potvrditi s hotelom",
-    "izvor": "zagi.hr/kongresna-dvorana (55); zagi.hr/o-nama (60)",
-    "datum_provjere": "2026-12-07",
+    "status": "Potvrđeno",
+    "izvor": "zagi.hr/kongresna-dvorana (55); zagi.hr/o-nama (60); potvrdio Filip Radivojević, 27. 12. 2026.",
+    "datum_provjere": "2026-12-27",
     "hr": {
       "pitanje": "Koliki je kapacitet kongresne dvorane?",
-      "odgovor": "Multifunkcionalna dvorana prima oko 55 do 60 osoba. Točan broj za raspored sjedenja koji vam odgovara hotel će potvrditi na upit.",
+      "odgovor": "Multifunkcionalna dvorana prima 60 osoba. Točan broj za raspored sjedenja koji vam odgovara hotel će potvrditi na upit.",
       "kljucne_rijeci": [
         "kapacitet dvorane",
         "koliko osoba stane u dvoranu",
@@ -1347,7 +1347,7 @@
     },
     "en": {
       "pitanje": "What is the capacity of the conference hall?",
-      "odgovor": "The multifunctional hall holds around 55 to 60 people. The hotel will confirm the exact number for your preferred seating layout on request.",
+      "odgovor": "The multifunctional hall holds 60 people. The hotel will confirm the exact number for your preferred seating layout on request.",
       "kljucne_rijeci": [
         "hall capacity",
         "people in the hall",
@@ -1360,7 +1360,7 @@
     },
     "pl": {
       "pitanje": "Ile osób mieści sala konferencyjna?",
-      "odgovor": "Wielofunkcyjna sala mieści około 55–60 osób. Dokładną liczbę dla wybranego ustawienia miejsc hotel potwierdzi na zapytanie.",
+      "odgovor": "Wielofunkcyjna sala mieści 60 osób. Dokładną liczbę dla wybranego ustawienia miejsc hotel potwierdzi na zapytanie.",
       "kljucne_rijeci": [
         "pojemność sali",
         "ile osób w sali",

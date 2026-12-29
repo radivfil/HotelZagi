@@ -20,7 +20,7 @@
   "capacity": [
     { "value": "60", "label": "osoba u multimedijskoj dvorani" },
     { "value": "30", "label": "osoba u manjoj dvorani" },
-    { "value": "60", "label": "soba za sudionike" }
+    { "value": "58", "label": "soba za sudionike" }
   ],
   "equipment": ["Suvremena audio-video oprema", "Projektor i projekcijsko platno", "Besplatan Wi-Fi", "Prirodno dnevno svjetlo", "Besplatan parking za automobile i autobuse"],
   "layouts": [

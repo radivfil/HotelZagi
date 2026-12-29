@@ -20,7 +20,7 @@
   "capacity": [
     { "value": "60", "label": "osób w sali multimedialnej" },
     { "value": "30", "label": "osób w mniejszej sali" },
-    { "value": "60", "label": "pokoi dla uczestników" }
+    { "value": "58", "label": "pokoi dla uczestników" }
   ],
   "equipment": ["Nowoczesny sprzęt audio-wideo", "Projektor i ekran projekcyjny", "Bezpłatne Wi-Fi", "Naturalne światło dzienne", "Bezpłatny parking dla samochodów i autokarów"],
   "layouts": [
